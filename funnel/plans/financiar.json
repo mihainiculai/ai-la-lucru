@@ -35,7 +35,7 @@
       "give": "Soldul, încasările așteptate cu scadențe, plățile către furnizori și plățile fixe, cu date, fără nume și IBAN",
       "get": "Tabel pe săptămâni, săptămânile cu sold sub prag și trei mutări de discutat, cu ce e presupus marcat",
       "prompt": "Ești analist financiar și construiești prognoza de cash-flow pe [13] săptămâni pentru o firmă din România, de la [data]. Mai jos: soldul de azi [sumă] lei, încasările așteptate (Client A, sumă, scadență), plățile către furnizori cu scadențe și plățile fixe (salarii, rate, chirii, taxe), fiecare cu data dată de mine. Sumele sunt [cu / fără] TVA; nu schimba asta.\n1. Tabel pe săptămâni: sold inițial | încasări | plăți | sold final. Arată adunările.\n2. Săptămânile cu sold sub [prag] lei și ce plăți le produc.\n3. Trei mutări de discutat (o plată amânată, un client de urmărit), fără să alegi tu.\nFolosește doar datele lipite: nu inventa încasări sau date de plată. Scrie „PRESUPUS” la ce ai estimat.\n\nDate: [lipește, fără nume și IBAN]",
-      "check": "Compară soldul din prima săptămână cu extrasul și adună singur o săptămână; verifică fiecare dată marcată „PRESUPUS”.",
+      "check": "Compară soldul din prima săptămână cu extrasul și adună tu o săptămână; verifică fiecare dată marcată „PRESUPUS”.",
       "saves": "Estimare: cam 1–2 ore la fiecare actualizare",
       "lesson": 6,
       "course": "La curs, prognoza se actualizează singură în fiecare luni, din exporturile tale, iar tu citești doar săptămânile strânse."
@@ -56,7 +56,7 @@
       "pain": "Conducerea citește o pagină, nu 12 tabele, iar tu rescrii nota de fiecare dată, cu alt ton și alte cifre.",
       "give": "Cifrele lunii și comentariul tău brut, fără nume de clienți, plus pentru cine scrii",
       "get": "Nota sub 200 de cuvinte, cinci întrebări probabile cu răspuns din cifre și tabelul cu sursa fiecărei cifre",
-      "prompt": "Ești director financiar și pregătești nota de o pagină pentru [directorul general / conducere] despre rezultatele lunii [luna]. Cititorul nu citește tabele mari. Mai jos ai cifrele și comentariul meu brut.\n1. Nota, sub 200 de cuvinte, fără jargon: titlu cu concluzia, 3 mesaje principale cu câte o cifră, apoi „Ce propun” și „Ce am nevoie de la voi”.\n2. Cinci întrebări probabile ale cititorului, fiecare cu răspunsul din cifrele date sau „NU AM DATE”.\n3. Tabel: cifra din notă | unde o găsesc în datele mele, ca s-o pot verifica.\nNu inventa cifre, cauze sau comparații. Arată calculele. Marchează ce ai dedus, nu citit.\n\nCifre: [lipește, fără nume de clienți]\nComentariu brut: [lipește]",
+      "prompt": "Ești director financiar și pregătești nota de o pagină pentru [directorul general / conducere] despre rezultatele lunii [luna]. Cititorul nu citește tabele mari. Mai jos ai cifrele și comentariul meu brut.\n1. Nota, sub 200 de cuvinte, fără jargon: titlu cu concluzia, 3 mesaje principale cu câte o cifră, apoi „Ce propun” și „De ce am nevoie de la voi”.\n2. Cinci întrebări probabile ale cititorului, fiecare cu răspunsul din cifrele date sau „NU AM DATE”.\n3. Tabel: cifra din notă | unde o găsesc în datele mele, ca s-o pot verifica.\nNu inventa cifre, cauze sau comparații. Arată calculele. Marchează ce ai dedus, nu citit.\n\nCifre: [lipește, fără nume de clienți]\nComentariu brut: [lipește]",
       "check": "Verifică fiecare cifră din notă în tabelul-sursă și șterge orice cauză pe care n-ai dat-o tu.",
       "saves": "Estimare: cam 45 de minute la fiecare notă",
       "lesson": 1,

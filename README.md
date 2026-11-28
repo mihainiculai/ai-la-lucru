@@ -23,9 +23,11 @@ Then open http://127.0.0.1:5180/.
 | `firma.html` | Pack for when the company pays: an email to the boss and a proforma | The "pe firmă" link next to the price, or the checkout |
 | `board.html` | The original design board where the owners picked sections | Direct link only |
 
-`<job>` is one of `avocat`, `contabil`, `marketing`, `antreprenor`, `hr`, `vanzari`, `manager`, `consultant`, `achizitii`, `financiar`, `imobiliare` or `altceva`.
+`<job>` is one of `avocat`, `contabil`, `marketing`, `antreprenor`, `hr`, `vanzari`, `manager`, `consultant`, `achizitii`, `financiar`, `imobiliare`, `profesor` or `altceva`.
 
 To add a job: write `funnel/plans/<job>.json` (see `funnel/plans/SPEC.md`), add its entry to `demos.js` and to `PROFS` in `funnel.js`, add it to the picker, the dialog chips, the `?pentru=` check and `LEDE` in `index.html` and to the key list in `tools/embed_plans.py`, then run `embed_plans.py` and `bump_assets.py`. Then write its blocks in `funnel/emails.md` (A0, A1, A2, A3, A5, H1, B2), each one right before the matching `altceva` block; the A0 block is copied from the plan file.
+
+The picker shows 11 jobs plus "Altceva" (a 4×3 grid). `achizitii` has a plan, demos and e-mail blocks but no card: it is reachable only by link (`?pentru=achizitii`, `plan.html?p=achizitii`). To list a new job, take another one off the grid the same way.
 
 ## Where things live
 

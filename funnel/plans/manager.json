@@ -16,15 +16,15 @@
       "check": "Compară fiecare stare cu actualizarea originală și cu termenele din plan; unde actualizarea e vagă, întreabă omul înainte să trimiți.",
       "saves": "Estimare: cam 45 de minute la fiecare raport",
       "lesson": 6,
-      "course": "La curs, actualizările se strâng singure și raportul îți așteaptă gata în fiecare joi, iar tu doar îl verifici."
+      "course": "La curs, actualizările se strâng singure și raportul te așteaptă gata în fiecare joi, iar tu doar îl verifici."
     },
     {
       "title": "Discuția de feedback pregătită în fapte, nu în impresii",
       "pain": "Amâni conversația cu un coleg pentru că nu știi cum s-o începi fără să sune a reproș sau a învinuire.",
       "give": "Ce s-a întâmplat, în fapte, ce vrei să se schimbe și un lucru care a mers bine, fără numele colegului",
-      "get": "Faptele separate de interpretări, un deschis de 3–4 propoziții, 5 întrebări și acordul de final",
-      "prompt": "Ești un coach pentru manageri. Mă pregătesc pentru o discuție de feedback cu [Coleg A], rol [rol], pe care îl conduc de [perioadă]. Situația: [ce s-a întâmplat, în fapte: ce, când, ce efect a avut]. Ce vreau să se schimbe: [comportamentul dorit]. Ce a mers bine: [exemplu concret].\n1. Reformulează situația în fapte observabile, fără etichete sau presupuneri despre intenții. Spune-mi unde am scris interpretări.\n2. Un deschis de conversație de 3–4 propoziții, în ordinea: situația, efectul, întrebarea mea către el sau ea.\n3. 5 întrebări deschise pentru partea în care ascult.\n4. Un acord de final: ce se schimbă, până când, când ne mai uităm la asta.\nNu inventa fapte, nu scrie amenințări sau concluzii despre performanță și nu da sfaturi juridice. Marchează ce ar trebui să verific cu HR.",
-      "check": "Citește deschisul cu voce tare: orice etichetă („nepăsător”, „mereu”) o înlocuiești cu un fapt cu dată. Cazurile sensibile le discuți cu HR.",
+      "get": "Faptele separate de interpretări, o deschidere de 3–4 propoziții, 5 întrebări și acordul de final",
+      "prompt": "Ești un coach pentru manageri. Mă pregătesc pentru o discuție de feedback cu [Coleg A], rol [rol], pe care îl conduc de [perioadă]. Situația: [ce s-a întâmplat, în fapte: ce, când, ce efect a avut]. Ce vreau să se schimbe: [comportamentul dorit]. Ce a mers bine: [exemplu concret].\n1. Reformulează situația în fapte observabile, fără etichete sau presupuneri despre intenții. Spune-mi unde am scris interpretări.\n2. O deschidere a conversației de 3–4 propoziții, în ordinea: situația, efectul, întrebarea mea către el sau ea.\n3. 5 întrebări deschise pentru partea în care ascult.\n4. Un acord de final: ce se schimbă, până când, când ne mai uităm la asta.\nNu inventa fapte, nu scrie amenințări sau concluzii despre performanță și nu da sfaturi juridice. Marchează ce ar trebui să verific cu HR.",
+      "check": "Citește deschiderea cu voce tare: orice etichetă („nepăsător”, „mereu”) o înlocuiești cu un fapt cu dată. Cazurile sensibile le discuți cu HR.",
       "saves": "Estimare: cam 30 de minute la fiecare discuție",
       "lesson": 3,
       "course": "La curs, felul tău de a da feedback devine o rețetă pe care o aplici la fel de atent de fiecare dată."
@@ -45,7 +45,7 @@
       "pain": "Primești un proiect cu o dată limită și un brief de o pagină, iar planul îl scrii de la zero într-un Excel în care ceva tot lipsește.",
       "give": "Brieful, data limită, rolurile din echipă, disponibilitatea lor și constrângerile",
       "get": "Etape, sarcini cu dependențe, drumul critic, 5 riscuri ale proiectului și întrebările fără răspuns",
-      "prompt": "Ești un manager de proiect experimentat și mă ajuți să planific un proiect fără să-l uit pe jumătate. Proiectul: [descriere în 3–5 rânduri]. Data limită: [data]. Echipa: [număr] oameni, cu rolurile [roluri], disponibili [procent sau ore pe săptămână]. Constrângeri: [buget, aprobări, concedii].\n1. Împarte proiectul în 5–8 etape, iar fiecare etapă în sarcini cu verb de acțiune.\n2. Tabel: etapă | sarcină | rol | durata estimată | depinde de.\n3. Drumul critic: sarcinile care mută data limită dacă întârzie.\n4. 5 riscuri specifice proiectului, cu semnalul că riscul s-a produs și ce faci atunci.\n5. Cinci întrebări la care nu poți răspunde fără mine.\nDurata estimată e doar o ipoteză: marcheaz-o ca atare și nu o prezenta ca fapt. Nu inventa resurse sau aprobări. Verifică dacă planul încape între azi și data limită și spune unde nu.",
+      "prompt": "Ești un manager de proiect experimentat și mă ajuți să planific un proiect fără să uit jumătate din el. Proiectul: [descriere în 3–5 rânduri]. Data limită: [data]. Echipa: [număr] oameni, cu rolurile [roluri], disponibili [procent sau ore pe săptămână]. Constrângeri: [buget, aprobări, concedii].\n1. Împarte proiectul în 5–8 etape, iar fiecare etapă în sarcini cu verb de acțiune.\n2. Tabel: etapă | sarcină | rol | durata estimată | depinde de.\n3. Drumul critic: sarcinile care mută data limită dacă întârzie.\n4. 5 riscuri specifice proiectului, cu semnalul că riscul s-a produs și ce faci atunci.\n5. Cinci întrebări la care nu poți răspunde fără mine.\nDurata estimată e doar o ipoteză: marcheaz-o ca atare și nu o prezenta ca fapt. Nu inventa resurse sau aprobări. Verifică dacă planul încape între azi și data limită și spune unde nu.",
       "check": "Treci prin drumul critic cu echipa: duratele sunt ipoteze pe care cei care lucrează le corectează. Adună zilele și compară cu data limită.",
       "saves": "Estimare: cam 2 ore la un proiect nou",
       "lesson": 8,

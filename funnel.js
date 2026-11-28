@@ -40,6 +40,7 @@
     achizitii: { label: 'Achiziții', of: 'achiziții', plural: 'oameni de achiziții' },
     financiar: { label: 'Financiar', of: 'analist financiar', plural: 'oameni din financiar' },
     imobiliare: { label: 'Imobiliare', of: 'agent imobiliar', plural: 'agenți imobiliari' },
+    profesor: { label: 'Profesor', of: 'profesor', plural: 'profesori' },
     altceva: { label: 'Altceva', of: 'birou', plural: 'profesioniști' },
   };
 

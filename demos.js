@@ -85,7 +85,7 @@ window.DEMOS = {
       steps: ['Citește rezultatele', 'Calculează costul pe client', 'Compară cu bugetul', 'Marchează ce nu merge'],
       noun: 'campanii verificate', caption: 'raport_noiembrie.xlsx',
       head: ['Campanie', 'Buget', 'Cost/client', 'Stare'], okLabel: 'În regulă',
-      rows: [['Black Friday', '2.000 lei', '18 lei', 'ok'], ['Newsletter', '400 lei', '9 lei', 'ok'], ['Retargeting', '1.500 lei', '64 lei', 'Cost/client: 64 lei (media: 18)'], ['Căutare Google', '1.200 lei', '21 lei', 'ok'], ['Lead ads', '800 lei', '—', 'Zero conversii din 12 nov.'], ['Brand', '600 lei', '24 lei', 'ok'], ['Webinar', '300 lei', '15 lei', 'ok'], ['E-mail clienți', '200 lei', '11 lei', 'ok']],
+      rows: [['Black Friday', '2.000 lei', '18 lei', 'ok'], ['Newsletter', '400 lei', '9 lei', 'ok'], ['Retargeting', '1.500 lei', '64 lei', 'Cost/client: 64 lei (media celorlalte: 16)'], ['Căutare Google', '1.200 lei', '21 lei', 'ok'], ['Lead ads', '800 lei', '—', 'Zero conversii din 12 nov.'], ['Brand', '600 lei', '24 lei', 'ok'], ['Webinar', '300 lei', '15 lei', 'ok'], ['E-mail clienți', '200 lei', '11 lei', 'ok']],
       sum: 'Celelalte 6 campanii: în regulă',
       result: ['Două campanii de verificat', ', găsite în 40 de secunde. La una pare stricat pixelul, nu campania.'],
     },
@@ -143,7 +143,7 @@ window.DEMOS = {
       steps: ['Citește CV-urile', 'Extrage cerințele', 'Compară cu fișa postului', 'Marchează ce lipsește'],
       noun: 'CV-uri citite', caption: 'triere_candidati.xlsx',
       head: ['Candidat', 'Experiență', 'Engleză', 'Stare'], okLabel: 'Îndeplinește cerințele',
-      rows: [['Candidat A', '4 ani', 'B2', 'ok'], ['Candidat B', '6 ani', 'C1', 'ok'], ['Candidat C', '1 an', 'B2', 'Experiență: 1 an (cerut: minimum 3)'], ['Candidat D', '5 ani', 'B2', 'ok'], ['Candidat E', '3 ani', 'B1', 'ok'], ['Candidat F', '4 ani', '—', 'Nivelul de engleză nu apare'], ['Candidat G', '7 ani', 'C1', 'ok'], ['Candidat H', '3 ani', 'B2', 'ok']],
+      rows: [['Candidat A', '4 ani', 'B2', 'ok'], ['Candidat B', '6 ani', 'C1', 'ok'], ['Candidat C', '1 an', 'B2', 'Experiență: 1 an (cerut: minimum 3)'], ['Candidat D', '5 ani', 'B2', 'ok'], ['Candidat E', '3 ani', 'B2', 'ok'], ['Candidat F', '4 ani', '—', 'Nivelul de engleză nu apare'], ['Candidat G', '7 ani', 'C1', 'ok'], ['Candidat H', '3 ani', 'B2', 'ok']],
       sum: 'Ceilalți 6 candidați: cerințele sunt îndeplinite',
       result: ['Două CV-uri de lămurit', ', găsite în 40 de secunde. De mână, cam o oră de citit; la 100 de CV-uri la un anunț, o zi întreagă.'],
     },
@@ -164,7 +164,7 @@ window.DEMOS = {
       parts: ['În oferta pentru Client A: ', { bad: '8.000 de lei cu o reducere de 15% înseamnă 7.000 de lei', why: 0 }, '. Iar la 10.000 de lei fără TVA, ', { bad: 'TVA de 21% este 2.500 de lei', why: 1 }, ', deci totalul e 12.500.'],
       why: [
         ['Calcul greșit', '15% din 8.000 înseamnă 1.200, deci prețul e 6.800 de lei. Cu 7.000 ai cere 200 de lei în plus față de reducerea promisă. AI-ul ghicește cifre care par plauzibile.'],
-        ['TVA greșit', '21% din 10.000 înseamnă 2.100, deci totalul e 12.100. Cu 2.500 de lei, factura diferă de ofertă și te sună contabila. Refă calculele cu un instrument de calcul.'],
+        ['TVA greșit', '21% din 10.000 înseamnă 2.100, deci totalul e 12.100. Cu 2.500 de lei, factura diferă de ofertă și te sună contabilitatea. Refă calculele cu un instrument de calcul.'],
       ],
     },
     agent: {
@@ -187,7 +187,7 @@ window.DEMOS = {
       a: ['Bună,', 'Salut, Dan,'],
       b: ['Am observat că ai probleme cu respectarea termenelor.', 'Modulul de raportare a ajuns la test pe 14, nu pe 7 cum stabilisem, a doua oară în două luni.'],
       c: ['Te rog să fii mai atent pe viitor.', 'Pentru livrarea următoare, hai să punem o verificare la jumătatea drumului, miercuri.'],
-      d: [['Cu stimă.'], ['Spune-mi cum vezi tu,', 'Mihaela']],
+      d: [['Cu stimă,'], ['Spune-mi cum vezi tu,', 'Mihaela']],
     },
     lie: {
       parts: ['Lansarea e planificată joi, ', { bad: '30 februarie', why: 0 }, '. Din cele 24 de sarcini, 18 sunt închise, adică ', { bad: '65% din proiect', why: 1 }, '.'],
@@ -317,6 +317,34 @@ window.DEMOS = {
       rows: [['Proprietatea A', '98.000 euro', '3', 'ok'], ['Proprietatea B', '104.500 euro', '3', 'ok'], ['Proprietatea C', '129.000 euro', '3', 'Peste buget: 129.000 (maximum 110.000)'], ['Proprietatea D', '89.900 euro', '3', 'ok'], ['Proprietatea E', '107.000 euro', '4', 'ok'], ['Proprietatea F', '95.000 euro', '2', 'Are 2 camere (cerut: minimum 3)'], ['Proprietatea G', '109.000 euro', '3', 'ok'], ['Proprietatea H', '101.000 euro', '3', 'ok']],
       sum: 'Celelalte 6 proprietăți: se potrivesc cu cerințele',
       result: ['Două proprietăți de scos din listă', ', găsite în 40 de secunde. De mână, cam o oră de comparat; cu tot portofoliul, o după-amiază.'],
+    },
+  },
+  profesor: {
+    title: 'Trei exemple pentru profesori',
+    how0: 'Ceri un mesaj pentru un părinte',
+    ctx: {
+      ask: '„Scrie-i părintelui despre notele de la matematică.”',
+      chips: ['Notele lui', 'Ce vezi la oră', 'Cum scriu eu'],
+      a: ['Bună ziua,', 'Bună seara, doamna Popescu,'],
+      b: ['Vă informăm că elevul întâmpină dificultăți la matematică și vă recomandăm să acordați mai multă atenție temelor.', 'Fiul dumneavoastră are la matematică notele 5, 6 și 4 din ultimele trei săptămâni, toate la fracții. La teste greșește mai ales transformările, iar temele le face doar pe jumătate.'],
+      c: ['Vă mulțumim pentru înțelegere și colaborare.', 'Propun să vorbim zece minute joi, după ora 14:00, și să stabilim împreună două exerciții pentru acasă. Vă scriu și ce a mers bine la ultimul test.'],
+      d: [['Cu stimă,'], ['Toate cele bune,', 'Mihaela, prof. de matematică']],
+    },
+    lie: {
+      parts: ['Am programat lucrarea scrisă pe ', { bad: 'joi, 31 aprilie', why: 0 }, '. Cele cinci note, 6, 8, 9, 7 și 10, dau media ', { bad: '8,4', why: 1 }, '.'],
+      why: [
+        ['Dată care nu există', 'Aprilie are 30 de zile. AI-ul nu se uită în calendar: scrie ce sună bine, iar elevii primesc anunțul pentru o zi inexistentă.'],
+        ['Calcul greșit', '6 + 8 + 9 + 7 + 10 = 40, iar 40 : 5 = 8, nu 8,4. Fără un instrument de calcul, AI-ul ghicește o cifră care arată plauzibil.'],
+      ],
+    },
+    agent: {
+      title: 'Opt lucrări, cu punctajele verificate.',
+      steps: ['Citește lucrările', 'Extrage punctajele', 'Adună subiectele', 'Marchează diferențele'],
+      noun: 'lucrări citite', caption: 'verificare_punctaje.xlsx',
+      head: ['Elev', 'Total trecut', 'Suma pe subiecte', 'Stare'], okLabel: 'Punctaj corect',
+      rows: [['Elev A', '72', '72', 'ok'], ['Elev B', '85', '85', 'ok'], ['Elev C', '64', '69', 'Totalul 64, subiectele dau 69'], ['Elev D', '90', '90', 'ok'], ['Elev E', '58', '58', 'ok'], ['Elev F', '81', '—', 'Subiectul II nu are punctaj'], ['Elev G', '69', '69', 'ok'], ['Elev H', '95', '95', 'ok']],
+      sum: 'Ceilalți 6 elevi: punctajul se potrivește',
+      result: ['Două lucrări de reverificat', ', găsite în 40 de secunde. De mână, cam 45 de minute de adunat; la 100 de lucrări, o după-amiază întreagă. Notele rămân ale tale.'],
     },
   },
   altceva: {

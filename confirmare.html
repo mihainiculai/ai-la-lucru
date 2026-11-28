@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="funnel.css?v=202611281900">
+<link rel="stylesheet" href="funnel.css?v=202611282130">
 <style>
 .hero { display: grid; gap: var(--sp-6); padding-block: var(--sp-12) var(--sp-10); }
 .seal { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); }
@@ -73,7 +73,7 @@ textarea.input { min-height: 112px; resize: vertical; line-height: 1.5; }
         <ol class="next">
           <li class="now"><span class="n" aria-hidden="true">1</span><div><span class="when">Acum</span><h3 class="h3">Pune sesiunile în calendar</h3><p>Toate cele 10, marțea și joia, 19:00–20:30. Pe iPhone și în Outlook, descarcă fișierul; pe Android, folosește Google Calendar.</p><div class="cluster"><a class="btn sm" id="ics" href="ai-la-lucru-sesiuni.ics">Adaugă în calendar</a><a class="btn ghost sm" id="gcal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=AI%20la%20lucru%3A%20sesiune%20live&amp;dates=20270202T170000Z%2F20270202T183000Z&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DTU%2CTH%3BCOUNT%3D10&amp;details=Linkul%20de%20Zoom%20vine%20pe%20e-mail%20cu%20o%20zi%20%C3%AEnainte.">Adaugă în Google Calendar</a></div><p class="muted tiny" id="inapp" hidden>Ești în aplicația Facebook sau Instagram? Deschide pagina în browser, din meniul cu trei puncte, ca să adaugi sesiunile.</p></div></li>
           <li><span class="n" aria-hidden="true">2</span><div><span class="when" id="invWhen">Azi</span><h3 class="h3" id="invTitle">Factura, pe e‑mail</h3><p id="invText">Dacă nu o vezi în inbox, uită-te în Promoții sau Spam.</p></div></li>
-          <li><span class="n" aria-hidden="true">3</span><div><span class="when">Înainte de start</span><h3 class="h3">Ghidul video și contul Claude</h3><p>Cu o săptămână înainte de start primești, pe același e‑mail, invitația în contul Claude plătit de noi (abonamentul e inclus 2 luni). Apoi urmezi ghidul video, instalezi Claude și verificăm împreună că totul merge.</p></div></li>
+          <li><span class="n" aria-hidden="true">3</span><div><span class="when">Înainte de start</span><h3 class="h3">Ghidul video și contul Claude</h3><p>Înainte de prima sesiune primești, pe același e‑mail, invitația în contul Claude plătit de noi (abonamentul e inclus 2 luni). Apoi urmezi ghidul video, instalezi Claude și verificăm împreună că totul merge.</p></div></li>
           <li><span class="n" aria-hidden="true">4</span><div><span class="when">Marți, 2 februarie, 19:00</span><h3 class="h3">Prima sesiune live</h3><p>Linkul de Zoom vine pe e‑mail cu o zi înainte. Dacă lipsești, primești înregistrarea.</p></div></li>
         </ol>
       </div>
@@ -115,7 +115,7 @@ textarea.input { min-height: 112px; resize: vertical; line-height: 1.5; }
   </div>
 </footer>
 
-<script src="funnel.js?v=202611281900"></script>
+<script src="funnel.js?v=202611282130"></script>
 <script>
 (function () {
   const F = window.Funnel, C = F.COHORT, { $ } = F;
@@ -124,7 +124,7 @@ textarea.input { min-height: 112px; resize: vertical; line-height: 1.5; }
   if (first) $('#title').textContent = `Bine ai venit în grupă, ${first}.`;
   if (!o.email && !o.method) {
     // opened directly, without an enrolment in this browser: don't tell a stranger they're enrolled
-    $('#title').textContent = 'Nu găsim nicio înscriere făcută de pe acest dispozitiv.';
+    $('#title').textContent = 'Nu găsim nicio înscriere făcută de pe acest dispozitiv.'; document.title = 'Nu găsim înscrierea | AI la lucru';
     document.querySelector('.seal').hidden = true; document.querySelectorAll('main > section').forEach((sec, i) => { if (i) sec.hidden = true; });
     const l = $('#lede'); l.textContent = 'Dacă te-ai înscris, confirmarea și factura sunt în e‑mail. Dacă nu, ';
     const a = document.createElement('a'); a.href = 'inscriere.html'; a.className = 'link'; a.style.whiteSpace = 'nowrap'; a.textContent = 'îți poți rezerva locul aici'; l.append(a, '.');
@@ -132,9 +132,9 @@ textarea.input { min-height: 112px; resize: vertical; line-height: 1.5; }
     $('#bank').hidden = false;
     $('#bankAmount').textContent = F.lei(o.plan === 'rate' ? C.rate : C.price);
     $('#bankRef').textContent = 'AI la lucru, ' + ((o.firm || o.name || '').trim() || 'numele tău');
-    $('#title').textContent = first ? `Locul tău e rezervat, ${first}.` : 'Locul tău e rezervat.';
+    $('#title').textContent = first ? `Locul tău e rezervat, ${first}.` : 'Locul tău e rezervat.'; document.title = 'Locul tău e rezervat | AI la lucru';
     $('#lede').textContent = `Proforma ajunge pe e‑mail${o.email ? ', la ' + o.email + ',' : ''} în cel mult o zi lucrătoare. Îți păstrăm locul 3 zile lucrătoare, dar nu mai târziu de 31 ianuarie.`;
-    $('#invWhen').textContent = 'În 3 zile lucrătoare';
+    $('#invWhen').textContent = 'După ce plătești';
     $('#invTitle').textContent = 'Plata prin transfer';
     $('#invText').textContent = 'Plătești proforma din contul firmei sau al tău. Când primim plata, îți trimitem factura.';
   } else if (o.email) {

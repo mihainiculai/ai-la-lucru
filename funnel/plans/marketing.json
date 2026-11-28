@@ -42,7 +42,7 @@
     },
     {
       "title": "Obiecțiile clienților, din review-uri, în reclame",
-      "pain": "Ai sute de review-uri pe eMAG și Google și tichete la suport, dar textele de campanie se scriu tot din ce credeți voi despre produs.",
+      "pain": "Ai sute de review-uri pe eMAG și Google și tichete la suport, dar textele de campanie se scriu tot din ce crezi tu despre produs.",
       "give": "50–200 de review-uri sau tichete, fără nume, e-mailuri, telefoane sau numere de comandă",
       "get": "Teme numărate, citate exacte, obiecțiile dinainte de cumpărare și 10 formulări cu citatul-sursă",
       "prompt": "Ești specialist în voice of customer. Mai jos sunt [număr] review-uri și tichete de suport pentru [produs / serviciu], anonimizate.\n1. Tabel: temă | de câte ori apare (numără, nu estima) | 2 citate exacte, cuvânt cu cuvânt | tip (beneficiu, obiecție, teamă, comparație cu alternativa).\n2. Top 5 obiecții de dinainte de cumpărare, cu formularea clienților.\n3. 10 formulări pentru reclame și landing page, construite din cuvintele clienților, fiecare cu citatul-sursă.\n4. Ce nu acoperă review-urile: întrebări la care nu ai răspuns din text.\nNu scrie recenzii sau testimoniale noi, nu parafraza citatele și nu inventa teme care nu apar în text. Pune review-urile ambigue la „neclar”. Separă ce arată textele de interpretările tale.\n[review-urile lipite aici]",

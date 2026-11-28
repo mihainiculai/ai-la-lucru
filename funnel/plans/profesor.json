@@ -1,0 +1,67 @@
+{
+  "of": "profesor",
+  "promise": "Cinci sarcini din munca ta de profesor: lecția, testul, fișa pe trepte, feedbackul și mesajul către părinți. Tu decizi, AI-ul pregătește.",
+  "today": {
+    "title": "Încearcă azi: planul lecției, pornit din programă",
+    "why": "Ai oricum o lecție de pregătit. În 10 minute ai planul pe minute, obiectivele și întrebările de verificare, toate din programa ta.",
+    "prompt": "Ești profesor de [disciplina] în România, la clasa a [număr]-a. Pregătești lecția „[titlul lecției]”, de [durata] minute. Mai jos sunt fragmentul din programa școlară pentru această lecție și notițele mele despre clasă: ce știu elevii, unde se încurcă de obicei.\n1. Plan pe minute: captare, explicație, exersare, verificare, temă. La fiecare etapă: ce face profesorul, ce fac elevii.\n2. Maximum 3 obiective, formulate pentru elevi („la final vei ști să…”).\n3. 5 întrebări de verificare a înțelegerii, cu răspunsul așteptat.\n4. 3 greșeli frecvente la tema asta, cu o idee de corectare.\nFolosește doar fragmentul de programă de mai jos; nu cita programa din memorie. Nu inventa date, exemple din manuale sau surse: scrie „DE VERIFICAT”. Fără numele școlii și al elevilor.\n\nProgramă: [lipește aici]\nClasa: [notițe, fără nume]"
+  },
+  "tasks": [
+    {
+      "title": "Planul lecției, pornit din fragmentul de programă",
+      "pain": "Programa o ai, manualul la fel, dar planul îl scrii seara, de la zero, pentru fiecare lecție, deși structura se repetă.",
+      "give": "Fragmentul de programă pentru lecție, durata și notițe despre clasă, fără nume de elevi",
+      "get": "Plan pe minute, 3 obiective, 5 întrebări de verificare cu răspuns și 3 greșeli frecvente cu idei de corectare",
+      "prompt": "Ești profesor de [disciplina] în România, la clasa a [număr]-a. Pregătești lecția „[titlul lecției]”, de [durata] minute. Mai jos sunt fragmentul din programa școlară pentru această lecție și notițele mele despre clasă: ce știu elevii, unde se încurcă de obicei.\n1. Plan pe minute: captare, explicație, exersare, verificare, temă. La fiecare etapă: ce face profesorul, ce fac elevii.\n2. Maximum 3 obiective, formulate pentru elevi („la final vei ști să…”).\n3. 5 întrebări de verificare a înțelegerii, cu răspunsul așteptat.\n4. 3 greșeli frecvente la tema asta, cu o idee de corectare.\nFolosește doar fragmentul de programă de mai jos; nu cita programa din memorie. Nu inventa date, exemple din manuale sau surse: scrie „DE VERIFICAT”. Fără numele școlii și al elevilor.\n\nProgramă: [lipește aici]\nClasa: [notițe, fără nume]",
+      "check": "Compară obiectivele cu programa și rezolvă tu răspunsurile; șterge orice exemplu sau sursă pe care n-o recunoști.",
+      "saves": "Estimare: cam 30–40 de minute la fiecare lecție nouă",
+      "lesson": 3,
+      "course": "La curs, felul tău de a construi o lecție devine o rețetă: lipești fragmentul de programă și primești prima versiune."
+    },
+    {
+      "title": "Testul cu barem, cu punctajele adunate la total",
+      "pain": "Testul ți-l scrii în seara dinaintea lui, iar baremul care nu iese la 100 de puncte îl afli abia când corectezi.",
+      "give": "Fragmentul de programă, tema, durata, numărul de subiecte și ce ai predat efectiv, fără nume de elevi",
+      "get": "Test cu punctaj pe cerințe, barem cu puncte parțiale și tabel de control cu suma arătată pas cu pas",
+      "prompt": "Ești profesor de [disciplina] și pregătești un test de [durata] minute pentru clasa a [număr]-a, la tema [tema]. Mai jos sunt fragmentul de programă și ce am predat efectiv.\n1. Test cu [3] subiecte, de la ușor la greu, cu cerințe clare și punctajul fiecărei cerințe.\n2. Barem: răspunsul corect la fiecare cerință, punctajul parțial pe pași și totalul.\n3. Tabel de control: subiect | cerință | punctaj, cu suma arătată pas cu pas. Suma trebuie să fie [100 de puncte / 90 + 10 din oficiu].\nNu include nimic ce nu am predat. Rezolvă tu fiecare cerință și scrie „DE VERIFICAT” unde nu ești sigur. Nu inventa surse sau citate. Nu acorda note elevilor. Fără numele școlii și al elevilor.\n\nProgramă: [lipește aici]\nPredat la clasă: [temele]",
+      "check": "Rezolvă tu testul după barem și adună singur punctajele: totalul trebuie să iasă exact cât ai cerut. Verifică ce n-ai predat.",
+      "saves": "Estimare: cam 1 oră la fiecare test nou",
+      "lesson": 5,
+      "course": "La curs, măsori cât de des greșește AI-ul la baremuri și construiești verificarea care prinde totalul greșit."
+    },
+    {
+      "title": "Fișa de lucru în trei trepte, pe aceeași temă",
+      "pain": "În aceeași clasă unii termină în 10 minute, alții nu încep, iar o fișă pentru fiecare nivel înseamnă o seară în plus.",
+      "give": "Tema predată, fragmentul de programă sau notițele tale și nivelul clasei, fără nume de elevi",
+      "get": "Fișă cu 3 trepte (consolidare, clasă, aprofundare), un model rezolvat și rezolvările separate",
+      "prompt": "Ești profesor de [disciplina] la clasa a [număr]-a și pregătești o fișă de lucru pe tema [tema], în trei trepte, pentru aceeași oră. Mai jos e ce am predat (fragment de programă sau notițe).\n1. Treapta 1, de consolidare: 5 exerciții simple, cu un model rezolvat.\n2. Treapta 2, la nivelul clasei: 5 exerciții, fără model.\n3. Treapta 3, de aprofundare: 3 probleme cu raționament în mai mulți pași.\n4. Rezolvările tuturor exercițiilor, separate de fișă.\nFolosește doar ce am predat. Nu inventa date, texte sau surse; scrie „DE VERIFICAT” unde nu ești sigur. Nu împarți tu elevii pe trepte: asta decid eu. Fără numele școlii și al elevilor.\n\nPredat: [lipește aici]",
+      "check": "Rezolvă tu exercițiile din fiecare treaptă și compară cu rezolvările date. Nivelul fiecărui elev îl stabilești tu.",
+      "saves": "Estimare: cam 45 de minute la fiecare fișă",
+      "lesson": 8,
+      "course": "La curs, legi pașii: din lecția ta ies fișa, testul și baremul, iar tu aprobi fiecare pas."
+    },
+    {
+      "title": "Feedback la lucrări, cu punctajele verificate",
+      "pain": "La a 20-a lucrare adunarea punctelor se face din ochi, iar o greșeală de total ajunge în catalog și la părinte.",
+      "give": "Baremul și tabelul cu punctajele acordate de tine pe cerințe, cu Elev A, B etc., fără nume",
+      "get": "Tabel cu totalul recalculat, lucrările cu diferențe și câte un comentariu scurt pentru fiecare elev",
+      "prompt": "Ești profesor de [disciplina] și verifici lucrările clasei a [număr]-a după baremul de mai jos. Lucrările sunt anonimizate: Elev A, Elev B etc. Pentru fiecare ai punctajul pe cerințe, așa cum l-am acordat eu.\n1. Tabel: elev | punctaj pe cerințe | totalul trecut de mine | totalul recalculat de tine, cu suma arătată | se potrivește (da / nu).\n2. Lucrările în care un punctaj depășește maximul din barem sau lipsește.\n3. Pentru fiecare elev, un comentariu de maximum 40 de cuvinte: ce a făcut bine, ce să exerseze, doar pe baza punctajelor.\nNu acorda note și nu schimba punctajele: nota o hotărăsc eu. Nu inventa date despre elevi. Marchează ce nu poți verifica. Fără numele școlii.\n\nBarem: [lipește aici]\nPunctaje: [lipește tabelul, fără nume]",
+      "check": "Recalculează totalul pentru 3–4 lucrări și deschide lucrările marcate. Nota o dai tu, după lucrarea originală.",
+      "saves": "Estimare: cam 1–2 ore la fiecare set de 25 de lucrări",
+      "lesson": 2,
+      "course": "La curs, agentul citește tot tabelul de punctaje din fișier, iar tu primești doar lucrările de reverificat."
+    },
+    {
+      "title": "Mesajul către părinte, din fapte și în vocea ta",
+      "pain": "Părintele trebuie anunțat despre note, dar mesajul fie sună ca un reproș, fie ca o circulară, iar timp pentru el nu ai.",
+      "give": "Faptele (note, absențe, ce ai observat), ce poți oferi și două mesaje scrise de tine, fără nume",
+      "get": "Mesaj sub 120 de cuvinte: faptele, propunerea, rugămintea și cum vă vedeți, fără reproșuri",
+      "prompt": "Ești profesor de [disciplina] și scrii un mesaj către părintele elevului [Elev A], din clasa a [număr]-a. Situația, în fapte: [ex.: notele 5, 6 și 4 în ultimele 3 săptămâni, temele făcute pe jumătate]. Ce pot oferi: [ore de recuperare, program]. Cum scriu eu: [lipește 2 mesaje trimise de mine, fără nume].\nScrie mesajul: maximum 120 de cuvinte, la dumneavoastră, politicos și cald, în ordinea: faptele, ce propun, ce rugăminte am, cum ne vedem. Fără reproșuri, etichete sau presupuneri despre elev sau familie.\nFolosește doar faptele de mai sus. Nu inventa note, absențe, termene sau motive; unde lipsește ceva, scrie „DE COMPLETAT”. Nu menționa alți elevi. Numele le adaug eu la final. Fără numele școlii. Marchează ce nu e clar.",
+      "check": "Verifică fiecare notă, dată și ofertă din mesaj cu catalogul și cu programul tău. Numele le adaugi tu și tu trimiți mesajul.",
+      "saves": "Estimare: cam 10–15 minute la fiecare mesaj dificil",
+      "lesson": 1,
+      "course": "La curs, asistentul îți știe felul de a scrie părinților și regulile școlii, așa că lipești doar faptele."
+    }
+  ],
+  "rule": "Nu lipi în chat numele elevilor, notele pe nume, situații medicale sau de familie, nici numele școlii. Scrie Elev A, Elev B. În ChatGPT și Claude, oprește din setări antrenarea pe conversațiile tale."
+}

@@ -31,7 +31,7 @@
     },
     {
       "title": "Facturile neîncasate și mesajele de reamintire",
-      "pain": "Clienții plătesc târziu, iar tu afli cine îți datorează și cât abia când lipsesc banii din cont sau te întreabă contabila.",
+      "pain": "Clienții plătesc târziu, iar tu afli cine îți datorează și cât abia când lipsesc banii din cont sau te întreabă contabilitatea.",
       "give": "Exportul facturilor emise din SmartBill sau Oblio, cu încasările, clienții codați și fără CUI",
       "get": "Restanțele grupate după vechime, totalul de încasat și câte un mesaj de reamintire pentru fiecare client",
       "prompt": "Ești controller pentru o firmă mică din România. Mai jos am exportul facturilor emise din [SmartBill / Oblio], cu încasările, pe ultimele [3] luni. Clienții sunt codați: Client A, Client B. Azi e [data].\n1. Tabel cu facturile neîncasate sau cu rest de plată: client | factură | scadență | zile de întârziere | rest de plată, grupate: nescadente, 1–15 zile, 16–45 de zile, peste 45.\n2. Totalul de încasat pe fiecare grupă, luat din export.\n3. Pentru fiecare client cu restanțe, un mesaj de cel mult 60 de cuvinte, cu facturile și sumele exacte: prietenos sub 15 zile, ferm între 16 și 45, foarte ferm peste 45.\nNu recalcula TVA și nu adăuga penalități sau amenințări pe care nu le-am scris. Dacă unele rânduri par duplicate sau stornate, spune-mi care.\n\n[lipește rândurile din export, cu capul de tabel]",
@@ -43,7 +43,7 @@
     {
       "title": "Recenzia de o stea și reclamația, în vocea firmei",
       "pain": "Un client nervos scrie seara, tu răspunzi la cald sau amâni trei zile, iar recenzia lui de pe Google rămâne acolo.",
-      "give": "Recenzia sau reclamația, ce s-a întâmplat de fapt, regulile tale de retur și ce ești dispus să oferi",
+      "give": "Recenzia sau reclamația, ce s-a întâmplat de fapt, regulile tale de retur și ce poți oferi",
       "get": "Un e-mail calm sub 150 de cuvinte și un răspuns scurt pentru recenzia publică",
       "prompt": "Răspunzi de relația cu clienții într-o firmă românească de [domeniul tău]. Tonul nostru: [ex.: direct, cald, fără limbaj de corporație]. Mai jos am reclamația unui client și ce s-a întâmplat de fapt.\n\nReclamația: [lipește textul, cu Client A în loc de nume]\nCe s-a întâmplat: [faptele, pe scurt]\nCe pot oferi: [ex.: înlocuire, reparație, discount, nimic în plus]\n\nScrie două variante: un e-mail de cel mult 150 de cuvinte și un răspuns public de cel mult 60 de cuvinte pentru recenzie. Recunoaște ce am greșit, fără scuze lungi, și spune clar pasul următor. În răspunsul public nu pomeni detalii despre comandă, sume sau datele clientului.\n\nNu oferi nimic în afară de ce am scris și nu admite vină pentru lucruri pe care nu le-am confirmat. Dacă reclamația atinge garanția sau un drept legal al clientului, spune-mi să verific înainte să trimit.",
       "check": "Verifică dacă răspunsul promite doar ce ai scris tu; la retur sau garanție, citește OUG 34/2014 și OUG 140/2021 pe legislatie.just.ro.",
@@ -53,7 +53,7 @@
     },
     {
       "title": "Facturile primite în SPV, verificate înainte să plătești",
-      "pain": "Facturile furnizorilor vin în SPV și le plătești din reflex; de un preț sau de o cantitate greșită afli abia când te sună contabila.",
+      "pain": "Facturile furnizorilor vin în SPV și le plătești din reflex; de un preț sau de o cantitate greșită afli abia când te sună contabilitatea.",
       "give": "Lista facturilor primite (furnizor codat, produs, cantitate, preț, scadență) și ce ai comandat sau convenit",
       "get": "Diferențele față de comandă, facturile dublate și ordinea plăților după scadență",
       "prompt": "Ești controller pentru o firmă mică din România și verifici facturile primite în e-Factura înainte de plată. Mai jos ai două liste:\nA) facturile primite: furnizor (codat Furnizor A, Furnizor B), număr, dată, produs sau serviciu, cantitate, preț unitar, total cu TVA, scadență;\nB) ce am comandat sau convenit cu fiecare furnizor: oferta, comanda sau prețul din contract.\n1. Tabel: factură | furnizor | ce diferă față de B (preț, cantitate, produs) | diferența în lei | sigur / neclar.\n2. Facturile care par dublate sau pentru care nu găsești nimic în B.\n3. Facturile corecte, ordonate după scadență, cu totalul de plată pe fiecare săptămână.\nCompară doar ce e în cele două liste. Nu inventa prețuri sau condiții și nu face presupuneri despre TVA. Unde lipsește informația, scrie „neclar”.\n\nA) [lipește lista din SmartBill, Oblio sau SPV]\nB) [lipește comenzile sau prețurile convenite]",

@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
-<script>if (/[?&]pentru=(avocat|contabil|marketing|antreprenor|hr|vanzari|manager|consultant|achizitii|financiar|imobiliare)\b/.test(location.search)) document.documentElement.classList.add("ad-variant");</script>
+<script>if (/[?&]pentru=(avocat|contabil|marketing|antreprenor|hr|vanzari|manager|consultant|achizitii|financiar|imobiliare|profesor)\b/.test(location.search)) document.documentElement.classList.add("ad-variant");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"AI la lucru","description":"Curs live de AI în română pentru profesioniști: 10 sesiuni în 5 săptămâni, teme cu feedback scris și un proiect din munca ta.","inLanguage":"ro","provider":{"@type":"Organization","name":"LUCID LABS S.R.L."},"offers":{"@type":"Offer","price":"2190","priceCurrency":"RON","availability":"https://schema.org/InStock","validThrough":"2027-01-31T23:59:00+02:00","category":"Paid"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","startDate":"2027-02-02","endDate":"2027-03-04","courseSchedule":{"@type":"Schedule","repeatFrequency":"P1W","byDay":["https://schema.org/Tuesday","https://schema.org/Thursday"],"startTime":"19:00","endTime":"20:30","duration":"PT1H30M","repeatCount":5},"instructor":[{"@type":"Person","name":"Ștefan Uifalean"},{"@type":"Person","name":"Mihai Niculai"}]}}</script>
 <style>
 /* =========================================================
@@ -840,6 +840,12 @@ a { text-underline-offset: 3px; }
 @media (min-width: 600px) { .fit { align-items: stretch; } }
 /* Lessons side by side are the same height, with the result line on the same baseline */
 @media (min-width: 900px) { .lessons { align-items: stretch; } .lesson .outcome { margin-top: auto; } .lesson .more + .outcome { margin-top: auto; } }
+/* Between phone and desktop: three job cards per row, footer lists side by side, founders with room for the text */
+@media (min-width: 600px) and (max-width: 899px) {
+  .picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) and (max-width: 1199px) { .founders { gap: var(--sp-8); } .founder { grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-5); } .founder .photo-box span { font-size: 40px; } }
 </style>
 </head>
 <body>
@@ -870,7 +876,7 @@ a { text-underline-offset: 3px; }
       </div>
       <div class="hero-photos">
         <figure><div class="photo-box" aria-hidden="true"><span>Ș</span></div><figcaption><b><a class="li-link" href="https://www.linkedin.com/in/uifaleanstefan/" target="_blank" rel="noopener">Ștefan Uifalean<span class="sr-only"> pe LinkedIn (se deschide într-o filă nouă)</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.45h-4v-5.72c0-1.36-.03-3.12-1.9-3.12-1.9 0-2.2 1.49-2.2 3.02v5.82h-4z"/></svg></a></b><ul class="creds"><li>Inginer în inteligență artificială<span>Adobe</span></li><li>Master în inteligență artificială<span>Bocconi, Milano</span></li><li>Fondator<span>Lucid Labs</span></li></ul></figcaption></figure>
-        <figure><div class="photo-box" aria-hidden="true"><span>M</span></div><figcaption><b><a class="li-link" href="https://www.linkedin.com/in/mihai-niculai/" target="_blank" rel="noopener">Mihai Niculai<span class="sr-only"> pe LinkedIn (se deschide într-o filă nouă)</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.45h-4v-5.72c0-1.36-.03-3.12-1.9-3.12-1.9 0-2.2 1.49-2.2 3.02v5.82h-4z"/></svg></a></b><ul class="creds"><li>Inginer în inteligență artificială<span>Adobe</span></li><li>Master în inteligență artificială<span>Facultatea de Cibernetică, ASE București</span></li><li>Creatorul Singularity<span>agentul AI intern al Adobe</span></li></ul></figcaption></figure>
+        <figure><div class="photo-box" aria-hidden="true"><span>M</span></div><figcaption><b><a class="li-link" href="https://www.linkedin.com/in/mihai-niculai/" target="_blank" rel="noopener">Mihai Niculai<span class="sr-only"> pe LinkedIn (se deschide într-o filă nouă)</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.45h-4v-5.72c0-1.36-.03-3.12-1.9-3.12-1.9 0-2.2 1.49-2.2 3.02v5.82h-4z"/></svg></a></b><ul class="creds"><li>Inginer în inteligență artificială<span>Adobe</span></li><li>Master în inteligență artificială<span>Facultatea de Cibernetică, ASE București</span></li><li>Creatorul Singularity<span>agentul AI intern de la Adobe</span></li></ul></figcaption></figure>
       </div>
     </div>
   </section>
@@ -883,7 +889,7 @@ a { text-underline-offset: 3px; }
         <div class="yes"><h3 class="h3">Da, dacă</h3>
           <ul>
             <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Lucrezi cu documente, e-mailuri și clienți, iar treburile repetitive îți mănâncă ore întregi</li>
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Folosești ChatGPT cel mult așa: întrebi, copiezi, lipești</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Folosești ChatGPT doar atât: întrebi, copiezi, lipești</li>
             <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Poți pune deoparte cam 6&nbsp;ore pe săptămână, 5&nbsp;săptămâni la rând</li>
           </ul></div>
         <div class="no"><h3 class="h3">Nu, dacă</h3>
@@ -913,9 +919,9 @@ a { text-underline-offset: 3px; }
           <button class="opt" aria-pressed="false" data-prof="vanzari"><span class="dot" aria-hidden="true"></span><span><b>Vânzări</b><small>Oferte, follow-up, pipeline</small></span></button>
           <button class="opt" aria-pressed="false" data-prof="manager"><span class="dot" aria-hidden="true"></span><span><b>Manager</b><small>Echipă, proiecte, rapoarte</small></span></button>
           <button class="opt" aria-pressed="false" data-prof="consultant"><span class="dot" aria-hidden="true"></span><span><b>Consultant</b><small>Propuneri, analize, prezentări</small></span></button>
-          <button class="opt" aria-pressed="false" data-prof="achizitii"><span class="dot" aria-hidden="true"></span><span><b>Achiziții</b><small>Furnizori, oferte, comenzi</small></span></button>
           <button class="opt" aria-pressed="false" data-prof="financiar"><span class="dot" aria-hidden="true"></span><span><b>Financiar</b><small>Bugete, rapoarte, cash-flow</small></span></button>
           <button class="opt" aria-pressed="false" data-prof="imobiliare"><span class="dot" aria-hidden="true"></span><span><b>Imobiliare</b><small>Anunțuri, clienți, vizionări</small></span></button>
+          <button class="opt" aria-pressed="false" data-prof="profesor"><span class="dot" aria-hidden="true"></span><span><b>Profesor</b><small>Lecții, teste, feedback</small></span></button>
           <button class="opt" aria-pressed="false" data-prof="altceva" id="optOther"><span class="dot" aria-hidden="true"></span><span><b>Altceva</b><small>Exemple generale de birou</small></span></button>
         </div>
       </div>
@@ -923,7 +929,7 @@ a { text-underline-offset: 3px; }
       <div class="demo-body" id="carouselStep" hidden>
         <div class="demo-head">
           <h2 id="demoTitle">Trei exemple din munca de birou</h2>
-          <button class="change" id="changeProf">Schimbă<span class="wide-only"> meseria</span></button>
+          <button class="change" id="changeProf" aria-label="Schimbă meseria">Schimbă<span class="wide-only"> meseria</span></button>
         </div>
         <p class="demo-note" id="demoNote" hidden>Nu e meseria ta în listă? La curs lucrezi pe cazuri din munca ta.</p>
         <div class="carousel-top">
@@ -998,12 +1004,12 @@ a { text-underline-offset: 3px; }
       <ul class="dlg-points">
         <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Pentru fiecare sarcină: ce îi dai AI-ului, ce primești și ce verifici</span></li>
         <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Textul pentru AI e gata scris. Îl copiezi și îl folosești.</span></li>
-        <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Îl vezi imediat și îl primești și pe e‑mail</span></li>
+        <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Planul îl vezi imediat și îl primești și pe e‑mail</span></li>
       </ul>
     </div>
     <form class="plan-form" id="planForm" novalidate>
       <fieldset class="dlg-prof" id="dlgProf" hidden aria-describedby="dlgProf-err"><legend>Cu ce te ocupi?</legend><div class="dlg-chips">
-        <label><input type="radio" name="dprof" value="avocat">Avocat</label><label><input type="radio" name="dprof" value="contabil">Contabil</label><label><input type="radio" name="dprof" value="marketing">Marketing</label><label><input type="radio" name="dprof" value="antreprenor">Antreprenor</label><label><input type="radio" name="dprof" value="hr">HR</label><label><input type="radio" name="dprof" value="vanzari">Vânzări</label><label><input type="radio" name="dprof" value="manager">Manager</label><label><input type="radio" name="dprof" value="consultant">Consultant</label><label><input type="radio" name="dprof" value="achizitii">Achiziții</label><label><input type="radio" name="dprof" value="financiar">Financiar</label><label><input type="radio" name="dprof" value="imobiliare">Imobiliare</label><label><input type="radio" name="dprof" value="altceva">Altceva</label>
+        <label><input type="radio" name="dprof" value="avocat">Avocat</label><label><input type="radio" name="dprof" value="contabil">Contabil</label><label><input type="radio" name="dprof" value="marketing">Marketing</label><label><input type="radio" name="dprof" value="antreprenor">Antreprenor</label><label><input type="radio" name="dprof" value="hr">HR</label><label><input type="radio" name="dprof" value="vanzari">Vânzări</label><label><input type="radio" name="dprof" value="manager">Manager</label><label><input type="radio" name="dprof" value="consultant">Consultant</label><label><input type="radio" name="dprof" value="financiar">Financiar</label><label><input type="radio" name="dprof" value="imobiliare">Imobiliare</label><label><input type="radio" name="dprof" value="profesor">Profesor</label><label><input type="radio" name="dprof" value="altceva">Altceva</label>
       </div><span class="dlg-err" id="dlgProf-err" aria-live="polite"></span></fieldset>
       <div class="dlg-field"><label for="leadEmail">E-mail</label><input class="dlg-input" id="leadEmail" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" required aria-describedby="leadEmail-err"><span class="dlg-err" aria-live="polite" id="leadEmail-err"></span></div>
       <div class="dlg-row">
@@ -1012,7 +1018,7 @@ a { text-underline-offset: 3px; }
       </div>
       <div class="dlg-field" id="leadJobField" hidden><label for="leadJob">Meseria ta <span class="dlg-opt">(opțional)</span></label><input class="dlg-input" id="leadJob" name="job" maxlength="40" autocomplete="organization-title" enterkeyhint="next" placeholder="De exemplu: medic, arhitect, profesor"></div>
       <label class="dlg-tick" id="phoneTick" hidden><input type="checkbox" id="leadCall"><span>Vreau să vorbim despre curs la telefon sau pe WhatsApp. Pot renunța oricând.</span></label>
-      <label class="dlg-tick"><input type="checkbox" id="leadConsent"><span id="leadConsentText">Vreau și e-mailurile despre curs: exemple din munca mea, programa și data de start.</span></label>
+      <label class="dlg-tick"><input type="checkbox" id="leadConsent"><span id="leadConsentText">Vreau și e-mailurile despre curs: în primele două săptămâni, câte un exemplu la două zile, apoi programa și data de start.</span></label>
       <button class="btn" type="submit" id="planSubmit">Trimite-mi planul</button>
       <p class="dlg-fine">Planul îl primești oricum. Te poți dezabona oricând, cu un clic. <a href="#" class="inline-link">Confidențialitate</a></p>
       <p class="dlg-buy">Te-ai hotărât deja? <a href="inscriere.html" class="inline-link" data-cta="dialog">Rezervă-ți direct locul</a></p>
@@ -1028,7 +1034,7 @@ a { text-underline-offset: 3px; }
         <div class="steps">
           <div class="step"><span class="n">1</span><h3 class="h3">Marți și joi, live</h3><p>Câte 90 de minute de exemple și întrebări. Dacă lipsești, primești înregistrarea.</p></div>
           <div class="step"><span class="n">2</span><h3 class="h3">O temă după fiecare sesiune</h3><p>1–2 ore, pe un caz din munca ta. Dacă te blochezi, ne scrii în grup.</p></div>
-          <div class="step"><span class="n">3</span><h3 class="h3">Feedback la fiecare temă</h3><p>Scris, înainte de sesiunea următoare.</p></div>
+          <div class="step"><span class="n">3</span><h3 class="h3">Feedback la fiecare temă</h3><p>Îl primești în scris, înainte de sesiunea următoare.</p></div>
         </div>
         <p class="week-total"><b>Cam 6&nbsp;ore pe săptămână</b><span>3&nbsp;ore live și două teme de 1–2&nbsp;ore, făcute când îți convine.</span></p>
       </div>
@@ -1038,10 +1044,10 @@ a { text-underline-offset: 3px; }
           <thead><tr><th scope="col"><span class="sr-only">Ziua</span></th><th scope="col">Noi</th><th scope="col">Tu</th></tr></thead>
           <tbody>
             <tr><th scope="row">Luni</th><td data-l="Noi">Feedback la tema de joi</td><td data-l="Tu" class="off">Zi liberă</td></tr>
-            <tr class="live"><th scope="row">Marți</th><td colspan="2" class="both"><b>Sesiune live, împreună</b><span>19:00–20:30. Dacă lipsești, primești înregistrarea.</span></td></tr>
+            <tr class="live"><th scope="row">Marți</th><td colspan="2" class="both"><b>Sesiune live, împreună</b><span>19:00–20:30, online.</span></td></tr>
             <tr><th scope="row">Miercuri</th><td data-l="Noi">Răspundem în grup</td><td data-l="Tu">Faci tema, 1–2&nbsp;ore</td></tr>
             <tr class="live"><th scope="row">Joi</th><td colspan="2" class="both"><b>Sesiune live, împreună</b><span>19:00–20:30. Până atunci primești feedback la tema de marți.</span></td></tr>
-            <tr><th scope="row">Vineri</th><td data-l="Noi">Răspundem în grup</td><td data-l="Tu">Începi a doua temă</td></tr>
+            <tr><th scope="row">Vineri</th><td data-l="Noi">Răspundem în grup</td><td data-l="Tu">Începi tema de joi</td></tr>
             <tr><th scope="row">Sâmbătă</th><td data-l="Noi">Răspundem și în weekend</td><td data-l="Tu">Lucrezi la temă</td></tr>
             <tr><th scope="row">Duminică</th><td data-l="Noi">Răspundem și în weekend</td><td data-l="Tu">Predai tema până seara</td></tr>
           </tbody>
@@ -1057,7 +1063,7 @@ a { text-underline-offset: 3px; }
         <h2 class="display h2">Ce înveți în 5 săptămâni</h2>
         <p class="lede">Fiecare temă devine o piesă din proiectul tău final.</p>
       </div>
-      <div class="tabs phase-tabs" role="tablist" aria-label="Etapele cursului" id="phaseTabs"></div>
+      <div class="tabs phase-tabs" role="tablist" aria-label="Săptămânile cursului" id="phaseTabs"></div>
       <div class="lessons" id="lessons" role="tabpanel" aria-labelledby="ph0"></div>
     </div>
   </section>
@@ -1080,20 +1086,20 @@ a { text-underline-offset: 3px; }
         <h2 class="display h2">Tot ce plătești, spus de la început.</h2>
         <p class="lede">15 ore live, 10 teme corectate de noi și un proiect dus la capăt, din munca ta.</p>
         <ul class="incl">
-          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>10 sesiuni live, cu înregistrări 6&nbsp;luni</li>
+          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>10 sesiuni live, cu înregistrări păstrate 6&nbsp;luni</li>
           <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Feedback scris la fiecare temă</li>
           <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Abonamentul Claude inclus, 2 luni</li>
           <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Un mediu de exersare, cu date de test</li>
           <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Ne scrii direct, din ziua în care te înscrii</li>
-          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Proiectul final și certificatul AI la lucru</li>
+          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Proiectul final și certificatul „AI la lucru”</li>
         </ul>
       </div>
       <div class="price-card">
         <div class="price">2.190&nbsp;lei</div>
-        <p class="price-sub">TVA inclus. Sau 2 rate lunare de 1.095&nbsp;de&nbsp;lei, fără niciun cost în plus. Factură pe tine sau <a class="inline-link" href="firma.html">pe firmă</a>.</p>
+        <p class="price-sub">TVA inclus. Sau 2 rate lunare de 1.095&nbsp;de&nbsp;lei, fără niciun cost în plus. Factură pe numele tău sau <a class="inline-link" href="firma.html">pe firmă</a>.</p>
         <a class="btn" href="inscriere.html" data-cta="pret">Rezervă-ți locul</a>
         <p class="not-ready"><button type="button" class="text-btn" data-plan-open>Încă te gândești? Primește gratuit planul pentru meseria ta</button></p>
-        <div class="fine"><span>Plată securizată și drept de retragere în 14 zile.</span><span>Prima sesiune: marți, 2&nbsp;februarie 2027. Înscrierile se închid pe 31&nbsp;ianuarie. Sunt 20&nbsp;de&nbsp;locuri.</span></div>
+        <div class="fine"><span>Plată securizată. Drept de retragere în 14 zile de la înscriere, pentru persoane fizice.</span><span>Prima sesiune: marți, 2&nbsp;februarie 2027. Înscrierile se închid pe 31&nbsp;ianuarie. Sunt 20&nbsp;de&nbsp;locuri.</span></div>
       </div>
     </div>
   </section>
@@ -1113,7 +1119,7 @@ a { text-underline-offset: 3px; }
   <section class="section closing" id="final" data-screen data-theme="petrol">
     <div class="wrap">
       <h2 class="display h2">Ne vedem în februarie?</h2>
-      <p class="lede">Douăzeci de locuri, cinci săptămâni și un mod de lucru cu AI care îți rămâne și după curs.</p>
+      <p class="lede">Douăzeci de locuri, cinci săptămâni și un mod de a lucra cu AI pe care îl păstrezi și după curs.</p>
       <a class="btn" href="inscriere.html" data-cta="final">Rezervă-ți locul</a>
       <p class="not-ready"><button type="button" class="text-btn" id="planOpen2" data-plan-open>Încă te gândești? Primește gratuit planul pentru meseria ta</button></p>
       <div class="signoff"><span class="faces" aria-hidden="true"><span>Ș</span><span>M</span></span><p><b>Ștefan Uifalean și Mihai Niculai</b><small>Ingineri în inteligență artificială la Adobe</small></p></div>
@@ -1134,12 +1140,12 @@ a { text-underline-offset: 3px; }
 </footer>
 
 <aside class="sticky-bar" id="stickyBar" aria-label="Preț și înscriere" inert>
-  <span class="info"><b>2.190&nbsp;lei</b><span>sau 2&nbsp;rate de 1.095&nbsp;lei</span></span>
+  <span class="info"><b>2.190&nbsp;lei</b><span>sau 2&nbsp;rate de 1.095&nbsp;de&nbsp;lei</span></span>
   <a class="btn sm" href="inscriere.html" data-cta="bar">Rezervă-ți locul</a>
 </aside>
 
-<script src="demos.js?v=202611281900"></script>
-<script src="funnel.js?v=202611281900"></script>
+<script src="demos.js?v=202611282130"></script>
+<script src="funnel.js?v=202611282130"></script>
 <script>
 (() => {
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1446,22 +1452,22 @@ a { text-underline-offset: 3px; }
     ['5', 'Cât de des greșește AI-ul', 'Numeri greșelile pe cazuri din munca ta și înveți să le reduci.', 'un asistent testat pe 20 de cazuri'],
     ['6', 'Sarcini care pornesc singure', 'AI-ul se apucă de lucru la o oră fixă sau când primești un anumit e-mail.', 'o sarcină săptămânală care merge fără tine'],
     ['7', 'O aplicație pe care doar o descrii', 'În 20 de minute îți arătăm cum e făcută o aplicație. Apoi îți faci una mică, pentru munca ta.', 'o aplicație folosită și de altcineva'],
-    ['8', 'Când treaba e mai mare', 'Pe unii pași îi fac agenții, la alții decizi tu. Și povestea lui Singularity, cel mai folosit agent intern de la Adobe.', 'proiectul final, pus cap la cap'],
+    ['8', 'Când treaba e mai mare', 'Pe unii pași îi fac agenții, la alții decizi tu. Afli și povestea lui Singularity, cel mai folosit agent intern de la Adobe.', 'proiectul final, pus cap la cap'],
     ['9', 'Două drumuri', 'Îți duci proiectul în firma în care lucrezi sau în propria afacere.', 'proiectul final, cu cifre concrete'],
     ['10', 'Ziua prezentărilor', 'Fiecare își prezintă proiectul și primește feedback de la noi și de la colegi.', 'un mod de lucru cu AI care îți rămâne'],
   ];
   // what each lesson teaches, concretely
   const LEARN = {
     1: ['De ce AI-ul inventează uneori și cum recunoști un răspuns ghicit', 'Îi scrii o singură dată cine ești, cum lucrezi și ce ton folosești, ca să nu le mai repeți la fiecare conversație', 'Îi dai documentele tale de referință (modele, reguli, liste de prețuri) într-un proiect Claude', 'Îl testezi pe 3 sarcini din munca ta și compari cu ce făceai înainte'],
-    2: ['Diferența dintre un chat și un agent care lucrează direct în fișierele tale', 'Cum citești planul agentului și ce corectezi înainte să-l aprobi', 'Îi dai un dosar cu fișiere și primești înapoi un tabel sau un document terminat', 'Ce verifici tu la final, ca să nu-ți scape nimic'],
+    2: ['Diferența dintre un chat și un agent care lucrează direct cu fișierele tale', 'Cum citești planul agentului și ce corectezi înainte să-l aprobi', 'Îi dai un dosar cu fișiere și primești înapoi un tabel sau un document terminat', 'Ce verifici tu la final, ca să nu-ți scape nimic'],
     3: ['Alegi o sarcină pe care o faci des și o scrii pas cu pas, cu un exemplu bun și unul prost', 'O transformi într-un skill Claude: o rețetă pe care AI-ul o urmează la fel de fiecare dată', 'O testezi pe 5 cazuri reale și o corectezi acolo unde greșește', 'O dai unui coleg, gata de folosit'],
-    4: ['Conectezi Claude la e-mail, calendar și la documentele din Google Drive sau OneDrive', 'Stabilești ce face singur și pentru ce îți cere aprobarea. Nimic nu pleacă fără acordul tău.', 'Anonimizezi datele clienților și afli ce cont îți trebuie ca să lucrezi cu ele după curs', 'Faci o automatizare între două aplicații, de exemplu din e-mail într-un tabel'],
+    4: ['Conectezi Claude la e-mail, la calendar și la documentele din Google Drive sau OneDrive', 'Stabilești ce face singur și pentru ce îți cere aprobarea. Nimic nu pleacă fără acordul tău.', 'Anonimizezi datele clienților și afli ce cont îți trebuie ca să lucrezi cu ele după curs', 'Faci o automatizare între două aplicații, de exemplu din e-mail într-un tabel'],
     5: ['Strângi 20 de cazuri din munca ta la care știi deja răspunsul corect', 'Numeri de câte ori greșește AI-ul și ce fel de greșeli face', 'Schimbi instrucțiunile sau rețeta și măsori din nou', 'Decizi ce lași pe mâna lui și ce verifici de fiecare dată'],
     6: ['Programezi o sarcină la oră fixă, de exemplu raportul de luni dimineață', 'O pornești automat când vine un anumit e-mail sau apare un fișier nou', 'Primești rezultatul pe e-mail sau într-un document, gata de verificat', 'Afli imediat când ceva nu a mers'],
     7: ['Cum e făcută o aplicație simplă, pe înțeles și fără cod', 'Descrii ce vrei, iar Claude o construiește: un formular, un calculator sau un tabel de urmărire', 'O dai cuiva care n-a văzut-o și o repari după ce îți spune ce nu merge', 'O publici și le trimiți colegilor linkul'],
     8: ['Împarți un proces mare în pași: ce fac agenții și unde decizi tu', 'Mai mulți agenți care își predau lucrul unul altuia', 'Cum a fost construit Singularity la Adobe: ce a mers și ce nu', 'Pui cap la cap proiectul final'],
-    9: ['Dacă ești angajat: cum îi prezinți proiectul șefului și cum îl folosește echipa', 'Dacă ai firma ta: cum devine un proces al firmei sau un serviciu nou', 'Calculezi orele și banii economisiți, cu cifre din munca ta', 'Scrii regulile de date și de verificare pentru cei care îl vor folosi'],
-    10: ['Îți prezinți proiectul în 5 minute, pe un caz real', 'Primești feedback de la noi și de la colegi', 'Îți salvezi ce ai construit și afli cum continui pe contul tău Claude', 'Primești certificatul AI la lucru, dacă ai predat proiectul'],
+    9: ['Dacă lucrezi într-o firmă: cum îi prezinți proiectul șefului și cum îl folosește echipa', 'Dacă ai firma ta: cum devine un proces al firmei sau un serviciu nou', 'Calculezi orele și banii economisiți, cu cifre din munca ta', 'Scrii regulile de date și de verificare pentru cei care îl vor folosi'],
+    10: ['Îți prezinți proiectul în 5 minute, pe un caz real', 'Primești feedback de la noi și de la colegi', 'Îți salvezi ce ai construit și afli cum continui pe contul tău Claude', 'Primești certificatul „AI la lucru”, dacă ai predat proiectul'],
   };
   const DATES = [['2 februarie', '4 februarie'], ['9 februarie', '11 februarie'], ['16 februarie', '18 februarie'], ['23 februarie', '25 februarie'], ['2 martie', '4 martie']];
   const WEEK_DATES = ['2 și 4 februarie', '9 și 11 februarie', '16 și 18 februarie', '23 și 25 februarie', '2 și 4 martie'];
@@ -1533,7 +1539,7 @@ a { text-underline-offset: 3px; }
     ['Pot plăti în rate sau din bugetul firmei?', 'Da. Plătești 2.190 de lei integral sau în 2 rate de 1.095 de lei. Dacă plătește firma, alegi factura pe firmă la înscriere sau ceri o proformă. Pe pagina „Pachetul pentru firmă” găsești și un e-mail gata scris pentru șef. Pentru 2–5 colegi din aceeași firmă avem un preț special; scrie-ne și îl stabilim împreună.'],
     ['Ce se întâmplă dacă lipsesc la o sesiune?', 'Primești înregistrarea a doua zi și faci tema la fel; feedbackul vine ca de obicei. Înregistrările rămân disponibile 6 luni.'],
     ['Pot lucra cu documentele clienților mei?', 'Da, cu reguli clare. La curs lucrăm doar cu documente anonimizate: nu lipești nume, CNP-uri, adrese sau numere de dosar, ci le înlocuiești cu [Client A]. Contul în care lucrezi la curs e plătit de noi, iar conversațiile din el nu sunt folosite la antrenarea modelelor. Pentru documente reale ale clienților, după curs, îți trebuie un cont al firmei tale, cu contract de prelucrare a datelor. Despre asta vorbim în lecția 4.'],
-    ['Ce este Claude și de ce nu ChatGPT?', 'Claude e un asistent AI, la fel ca ChatGPT. L-am ales pentru că, după testele noastre, acum are cele mai bune unelte pentru agenți și automatizări. Abonamentul Claude e inclus în preț, pentru 2 luni: îți dăm acces la un cont Claude plătit de noi, pe adresa ta de e-mail, cu o săptămână înainte de start și până la trei săptămâni după ultima sesiune. Principiile pe care le înveți se aplică și în ChatGPT.'],
+    ['Ce e Claude și de ce nu ChatGPT?', 'Claude e un asistent AI, la fel ca ChatGPT. L-am ales pentru că, după testele noastre, acum are cele mai bune unelte pentru agenți și automatizări. Abonamentul Claude e inclus în preț, pentru 2 luni: îți dăm acces la un cont Claude plătit de noi, pe adresa ta de e-mail, cu o săptămână înainte de start și până la trei săptămâni după ultima sesiune. Principiile pe care le înveți se aplică și în ChatGPT.'],
     ['Ce e mediul de exersare?', 'Un spațiu pregătit de noi, cu documente de test: contracte, facturi, extrase, e-mailuri și rapoarte inventate, dar realiste. Acolo încerci agenții fără să atingi datele tale sau ale clienților, apoi treci la cazurile din munca ta.'],
   ];
   const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
@@ -1602,7 +1608,7 @@ a { text-underline-offset: 3px; }
 
   /* ---------- Funnel glue ---------- */
   if (F && !F.enrollOpen()) {
-    $$('a[href="inscriere.html"]').forEach(a => { a.textContent = 'Intră pe lista pentru grupa următoare'; a.setAttribute('href', '#final'); a.addEventListener('click', e => { e.preventDefault(); openPlan(true); }); });
+    $$('a[href="inscriere.html"]').forEach(a => { if (a.classList.contains('btn')) a.textContent = 'Anunță-mă la grupa următoare'; a.setAttribute('href', '#final'); a.addEventListener('click', e => { e.preventDefault(); openPlan(true); }); });
     const sb = $('#stickyBar .info span'); if (sb) sb.textContent = 'Înscrierile s-au închis';
   }
   if (F) {
@@ -1623,6 +1629,7 @@ a { text-underline-offset: 3px; }
     achizitii: 'Zece sesiuni live în 5 săptămâni, pentru oameni de achiziții: cereri de ofertă, comenzi și livrări, cu un AI pe care înveți să-l verifici. Nu trebuie să fii din IT.',
     financiar: 'Zece sesiuni live în 5 săptămâni, pentru oameni din financiar: abateri, bugete și cash-flow, cu un AI pe care înveți să-l verifici. Nu trebuie să fii din IT.',
     imobiliare: 'Zece sesiuni live în 5 săptămâni, pentru agenți imobiliari: anunțuri, cereri și vizionări, cu un AI pe care înveți să-l verifici. Nu trebuie să fii din IT.',
+    profesor: 'Zece sesiuni live în 5 săptămâni, pentru profesori: lecții, teste și mesaje către părinți, cu un AI pe care înveți să-l verifici. Nu trebuie să fii din IT.',
   };
   if (LEDE[pentru]) {
     $('#top .lede').textContent = LEDE[pentru];

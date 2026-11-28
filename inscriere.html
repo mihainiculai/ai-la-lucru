@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="funnel.css?v=202611281900">
+<link rel="stylesheet" href="funnel.css?v=202611282130">
 <style>
 .co { display: grid; gap: var(--sp-6); padding-block: var(--sp-6) var(--sp-12); }
 .co-head { display: flex; flex-direction: column; gap: var(--sp-2); }
@@ -124,9 +124,9 @@
         </section>
 
         <section class="card step-block" id="sec-plan" aria-labelledby="h-plan">
-          <div class="step-head"><h2 id="h-plan" tabindex="-1"><span class="n" aria-hidden="true">2</span>Integral sau în rate</h2><button class="step-edit" type="button" data-edit="1">Modifică<span class="sr-only"> integral sau în rate</span></button><p class="step-sum" id="sum2"></p></div>
+          <div class="step-head"><h2 id="h-plan" tabindex="-1"><span class="n" aria-hidden="true">2</span>Integral sau în rate</h2><button class="step-edit" type="button" data-edit="1">Modifică<span class="sr-only"> modalitatea de plată: integral sau în rate</span></button><p class="step-sum" id="sum2"></p></div>
           <div class="step-body"><div class="step-inner">
-          <div class="choices" role="radiogroup" aria-labelledby="h-plan">
+          <div class="choices" role="radiogroup" aria-label="Integral sau în rate">
             <label class="choice"><input type="radio" name="plan" value="integral" checked><span class="dot" aria-hidden="true"></span><span><b>Integral</b><small>O singură plată</small></span><span class="side">2.190 lei</span></label>
             <label class="choice"><input type="radio" name="plan" value="rate"><span class="dot" aria-hidden="true"></span><span><b>În 2 rate</b><small>1.095 de lei acum și 1.095 de lei peste o lună. Cu cardul, a doua rată se debitează automat. Același total, fără dobândă sau comision.</small></span><span class="side">2 × 1.095 lei</span></label>
           </div>
@@ -137,7 +137,7 @@
         <section class="card step-block" id="sec-inv" aria-labelledby="h-inv">
           <div class="step-head"><h2 id="h-inv" tabindex="-1"><span class="n" aria-hidden="true">3</span>Factura</h2><button class="step-edit" type="button" data-edit="2">Modifică<span class="sr-only"> factura</span></button><p class="step-sum" id="sum3"></p></div>
           <div class="step-body"><div class="step-inner">
-          <div class="seg" role="radiogroup" aria-label="Factura pe">
+          <div class="seg" role="radiogroup" aria-label="Factura se emite pe">
             <label><input type="radio" name="who" value="pf" checked>Pe mine</label>
             <label><input type="radio" name="who" value="firma">Pe firmă</label>
           </div>
@@ -163,9 +163,9 @@
         </section>
 
         <section class="card step-block" id="sec-pay" aria-labelledby="h-pay">
-          <div class="step-head"><h2 id="h-pay" tabindex="-1"><span class="n" aria-hidden="true">4</span>Cum plătești</h2><button class="step-edit" type="button" data-edit="3">Modifică<span class="sr-only"> cum plătești</span></button><p class="step-sum" id="sum4"></p></div>
+          <div class="step-head"><h2 id="h-pay" tabindex="-1"><span class="n" aria-hidden="true">4</span>Cum plătești</h2><button class="step-edit" type="button" data-edit="3">Modifică<span class="sr-only"> metoda de plată</span></button><p class="step-sum" id="sum4"></p></div>
           <div class="step-body"><div class="step-inner">
-          <div class="choices" role="radiogroup" aria-labelledby="h-pay">
+          <div class="choices" role="radiogroup" aria-label="Metoda de plată">
             <label class="choice"><input type="radio" name="method" value="card" checked><span class="dot" aria-hidden="true"></span><span><b>Card</b><small>Visa, Mastercard, Apple Pay sau Google Pay, pe pagina securizată Stripe</small></span></label>
             <label class="choice"><input type="radio" name="method" value="transfer"><span class="dot" aria-hidden="true"></span><span><b>Transfer bancar</b><small>Proforma ajunge pe e‑mail în cel mult o zi lucrătoare, iar noi îți păstrăm locul 3 zile lucrătoare, dar nu mai târziu de 31 ianuarie.</small></span></label>
           </div>
@@ -221,7 +221,7 @@
   </div>
 </footer>
 
-<script src="funnel.js?v=202611281900"></script>
+<script src="funnel.js?v=202611282130"></script>
 <script>
 (function () {
   const F = window.Funnel, C = F.COHORT, { $, $$ } = F;
@@ -261,7 +261,7 @@
   const now = q.get('azi') ? Date.parse(q.get('azi')) : Date.now();
   const startTs = Date.parse(C.sessions[0] + 'T19:00:00+02:00'), day = 864e5;
   const earlyShown = () => form.who.value === 'pf' && now >= startTs - 22 * day;
-  const earlyRequired = () => form.who.value === 'pf' && now >= startTs - 15 * day;
+  const earlyRequired = () => form.who.value === 'pf' && now >= startTs - 14 * day;
   function syncLegal() {
     const firma = form.who.value === 'firma', rate = form.plan.value === 'rate', transfer = form.method.value === 'transfer';
     $('#earlyTick').hidden = !earlyShown();
@@ -356,7 +356,7 @@
     }
     if (k === 2) ['addr', 'city', 'county', 'cui', 'firm', 'faddr'].forEach(id => { const el = $('#' + id); if (!el.required) { setErr(id, ''); return; } if (id === 'cui') { const ok = F.cuiOk(el.value); setErr(id, ok ? '' : el.value.trim() ? 'CUI-ul nu pare corect. Verifică cifrele.' : MSG.cui); if (!ok && !first) first = el; return; } check(id, el.value.trim().length > 1); });
     if (k === 3) {
-      if (earlyRequired() && !$('#early').checked) { $('#early-err').textContent = 'Cursul începe în mai puțin de 14 zile, așa că trebuie să bifezi căsuța de mai sus.'; if (!first) first = $('#early'); } else $('#early-err').textContent = '';
+      if (earlyRequired() && !$('#early').checked) { $('#early-err').textContent = 'Cursul începe în mai puțin de 14 zile. Bifează căsuța de mai sus ca să poți începe odată cu grupa.'; if (!first) first = $('#early'); } else $('#early-err').textContent = '';
       const t = $('#terms').checked; $('#terms-err').textContent = t ? '' : 'Bifează căsuța de mai sus ca să accepți termenii și condițiile.'; if (!t && !first) first = $('#terms');
     }
     return first;
