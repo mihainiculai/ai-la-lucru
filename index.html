@@ -849,6 +849,8 @@ a { text-underline-offset: 3px; }
 .week-total b { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-l); letter-spacing: -0.015em; }
 @media (min-width: 900px) { .week-total { margin-top: var(--sp-10); max-width: 440px; } }
 @media (min-width: 600px) { .fit { align-items: stretch; } }
+/* Lessons side by side are the same height, with the result line on the same baseline */
+@media (min-width: 900px) { .lessons { align-items: stretch; } .lesson .outcome { margin-top: auto; } .lesson .more + .outcome { margin-top: auto; } }
 </style>
 </head>
 <body>
@@ -1532,7 +1534,11 @@ a { text-underline-offset: 3px; }
       const os = document.createElement('span'); const ob = document.createElement('b'); ob.textContent = 'Rezultat: '; os.append(ob, document.createTextNode(l[3] + '.')); o.appendChild(os);
       const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'more-btn'; mb.setAttribute('aria-expanded', String(learnOpen)); mb.setAttribute('aria-controls', 'learn-' + k);
       mb.innerHTML = '<span>Ce înveți concret</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
-      mb.addEventListener('click', () => { const on = !c.classList.contains('open'); c.classList.toggle('open', on); mb.setAttribute('aria-expanded', String(on)); more.inert = !on; });
+      // side by side, the two lessons of a week open and close together, so the cards stay the same height
+      mb.addEventListener('click', () => {
+        const on = !c.classList.contains('open'), paired = getComputedStyle(lessonsEl).gridTemplateColumns.trim().split(/\s+/).length > 1;
+        (paired ? [...lessonsEl.querySelectorAll('.lesson')].filter(x => x.querySelector('.more-btn')) : [c]).forEach(card => { card.classList.toggle('open', on); card.querySelector('.more-btn').setAttribute('aria-expanded', String(on)); card.querySelector('.more').inert = !on; });
+      });
       if (learnOpen) c.classList.add('open');
       const more = document.createElement('div'); more.className = 'more'; more.id = 'learn-' + k; more.inert = !learnOpen;
       const ul = document.createElement('ul'); (LEARN[k] || []).forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); }); more.appendChild(ul);
