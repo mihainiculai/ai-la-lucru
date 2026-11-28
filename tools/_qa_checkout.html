@@ -4,11 +4,15 @@
 <script>
 // Headless checkout test (msedge --headless=new --dump-dom): fills the 4 steps and checks the saved order.
 (async () => {
-  const out = [], log = (k, v) => out.push(k + '=' + v), f = document.getElementById('f'), sl = ms => new Promise(r => setTimeout(r, ms));
+  let f = document.getElementById('f');
+  const out = [], log = (k, v) => out.push(k + '=' + v), sl = ms => new Promise(r => setTimeout(r, ms));
   const load = async (path, before) => {
     let html = await (await fetch(path, { cache: 'no-store' })).text();
-    html = html.replace('<head>', '<head><base href="/"><script>window.requestAnimationFrame = cb => setTimeout(() => cb(performance.now()), 16);' + (before || '') + '<\/script>');
-    f.srcdoc = html; await new Promise(r => f.addEventListener('load', r, { once: true })); await sl(500);
+    html = html.replace('<head>', '<head><base href="/"><script>window.requestAnimationFrame = cb => setTimeout(() => cb(performance.now()), 16); history.replaceState(null, "", "' + path + '");' + (before || '') + '<\/script>');
+    const nf = document.createElement('iframe'); nf.id = 'f'; nf.width = 390; nf.height = 844; nf.style.border = '0'; f.replaceWith(nf); f = nf;
+    // document.write instead of srcdoc: the page keeps a real same-origin URL, so replaceState and new URL(location) work
+    const done = new Promise(r => f.addEventListener('load', r, { once: true })), doc = f.contentDocument;
+    doc.open(); doc.write(html); doc.close(); await done; await sl(500);
     return [f.contentWindow, f.contentDocument];
   };
   try {

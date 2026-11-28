@@ -45,7 +45,7 @@ Written 27 November 2026 and revised the same day after funnel review 1 (`review
 
 ## Segmentation notes per profession
 
-The lab gives us `meserie`. The four optional one-tap questions in the research (hours per week, what to take off your plate, who pays, prior AI use) add the `platitor` and `ore_saptamana` fields when they exist. Where an email changes per profession, the variants are written out in full.
+The lab gives us `meserie`. The hr, vanzari and manager blocks were added on 28 November 2026, after funnel review 1, and have not been through a native-speaker or domain review yet. The four optional one-tap questions in the research (hours per week, what to take off your plate, who pays, prior AI use) add the `platitor` and `ore_saptamana` fields when they exist. Where an email changes per profession, the variants are written out in full.
 
 | Segment | What matters most to them | Where it shows up |
 |---|---|---|
@@ -53,6 +53,9 @@ The lab gives us `meserie`. The four optional one-tap questions in the research 
 | **contabil** | Client data in SPV, statements and payroll (CNP, IBAN, salaries). Rates and deadlines that change every year. Month-end volume. The year-end closing in February and March. | A0, A2 (rates and deadlines change), A3, A5, B2, B4 (the year-end closing) |
 | **marketing** | Brand voice, speed, client reports. Copyright on images and invented statistics. Customer lists fall under GDPR. | A0, A1, A2, A5, B2 |
 | **antreprenor** | Time and cost. Usually pays personally or through their own company, so the company invoice matters. Customer messages go out in their name. | A0, A5, A7 (company invoice), B2, C2 |
+| **hr** | Candidate and employee personal data (CVs, timesheets, medical papers, salaries). Decisions about people stay with a human, and screening criteria must not discriminate. | A0, A1, A2, A3, A5, H1, B2 |
+| **vanzari** | Numbers in offers (discounts, VAT, margin). Client contacts and special prices in CRM exports. Nothing promised in the firm's name that was not agreed. | A0, A1, A2, A3, A5, H1, B2 |
+| **manager** | Usually employed, so the firm's AI policy comes first and the employer often pays. Team names, salaries and reviews stay out of the chat. | A0, A1, A2, A3, A5 (ask about the approved account), H1, B2, A7/A8 (the company pack) |
 | **altceva** | Usually employed, so often the employer pays. Needs permission from the company's AI policy. | A0, A5 (ask about the firm's policy), A7/A8 (the company pack) |
 | **platitor = firma** (any profession) | Needs a document to forward to the manager or HR. | A7, A8, B4, C2: P.S. with `{{link_firma}}` |
 
@@ -188,6 +191,80 @@ Celelalte patru sarcini din plan:
 5. Facturile primite în SPV, verificate înainte să plătești
 [/DACĂ]
 
+[DACĂ meserie = hr]
+Planul are cinci sarcini din munca ta de HR: anunțul, CV-urile, întrebările angajaților, pontajul și primele 30 de zile. Tu decizi, AI-ul pregătește.
+
+Dacă ai timp pentru una singură azi, începe cu prima: anunțul și grila de evaluare. Ai oricum un post deschis. În 10 minute ai anunțul, grila și întrebările de interviu, toate pornite din notițele tale.
+
+Copiază textul de mai jos într-o conversație nouă:
+
+---
+Ești specialist în recrutare în România. Pregătești anunțul pentru postul [titlul postului] într-o firmă [domeniu, mărime], la [oraș / remote / hibrid]. Mai jos e fișa postului sau notițele mele despre ce face omul în primele 6 luni.
+1. Anunț de maximum 180 de cuvinte, cu „Ce faci”, „Ce ne trebuie” și „Ce oferim”, la [tu / dumneavoastră]. Cerințele obligatorii separate de cele dorite, maximum 5 la fiecare.
+2. Grilă de evaluare: 5 criterii, fiecare cu ce arată un candidat slab, unul bun și unul foarte bun.
+3. 6 întrebări de interviu legate de criterii, fiecare cu ce urmărești în răspuns.
+Fără formulări care exclud după vârstă, sex, stare civilă sau etnie. Nu inventa salariu, beneficii sau program: scrie „DE COMPLETAT”. Marchează ce nu e clar în notițe.
+
+Fișa postului / notițe: [lipește aici]
+---
+
+Celelalte patru sarcini din plan:
+2. Prima triere a CV-urilor, pe criteriile postului
+3. Răspunsul pentru angajat, din regulamentul intern
+4. Pontajul lunii, verificat înainte de statul de plată
+5. Planul pentru primele 30 de zile ale angajatului nou
+[/DACĂ]
+
+[DACĂ meserie = vanzari]
+Planul are cinci sarcini din munca ta de vânzări, de la follow-up și pipeline la caiete de sarcini și negocieri. AI-ul pregătește, tu decizi.
+
+Dacă ai timp pentru una singură azi, începe cu prima: follow-up cu un motiv real. Notițele din CRM le ai deja, iar în 15 minute afli cine merită sunat azi și ai mesajele scrise.
+
+Copiază textul de mai jos într-o conversație nouă:
+
+---
+Ești om de vânzări B2B în România și scrii mesaje de follow-up pentru ofertele trimise care au rămas fără răspuns. Tonul meu: [ex.: la „dumneavoastră”, direct, cald, fără limbaj de corporație]. Azi e [data]. Mai jos sunt notițele din CRM pentru [5–10] oferte deschise: client (codat Client A, Client B), ce am oferit, data ofertei, ultimul contact, ce a spus clientul, valoarea.
+1. Tabel: client | zile de la ofertă | ultimul contact | prioritate (mare / medie / mică) | motivul priorității, din notițe.
+2. Pentru fiecare ofertă, un mesaj de cel mult 70 de cuvinte, cu un motiv real să scriu acum (o întrebare a clientului, un termen, o informație nouă), nu „revin la oferta mea”. Un singur pas următor, concret.
+3. La ofertele fără niciun motiv în notițe, scrie „NU AM MOTIV”, fără mesaj.
+Nu inventa promisiuni, reduceri, termene sau lucruri spuse de client. Nu presa. Marchează ce presupui.
+
+Notițele: [lipește din CRM, fără nume, telefoane sau CUI]
+---
+
+Celelalte patru sarcini din plan:
+2. Notițele din apel, transformate în minută și pași următori
+3. Raportul de pipeline pentru ședința de luni
+4. Cerere de ofertă sau caiet de sarcini: ce cere, ce acoperi
+5. Cererea de reducere: cât poți da fără să pierzi marja
+[/DACĂ]
+
+[DACĂ meserie = manager]
+Planul are cinci sarcini din săptămâna unui manager de echipă, de la raportul de status la feedback, oferte și buget, cu texte gata de lipit.
+
+Dacă ai timp pentru una singură azi, începe cu prima: raportul de status, din actualizările echipei. Actualizările le ai deja prin e-mail și chat, iar în câteva minute vezi ce întârzie înainte să te întrebe cineva.
+
+Copiază textul de mai jos într-o conversație nouă:
+
+---
+Ești managerul de proiect care pregătește raportul de status pentru [conducere / client]. Mai jos sunt actualizările primite de la echipă pentru proiectul [nume proiect], numele fiind înlocuite cu roluri (Dezvoltator 1, Designer, Achiziții), plus planul inițial: etape, termene, buget.
+1. Tabel: etapă | stare (verde / galben / roșu) | ce s-a făcut | ce urmează | termen din plan.
+2. Trei secțiuni separate: „Ce e livrat”, „Ce întârzie și de ce”, „Ce am nevoie de la conducere”.
+3. Riscurile care apar în actualizări, nu cele generale, fiecare cu citatul din care reiese.
+4. Un e-mail de status sub 150 de cuvinte, fără jargon.
+Nu inventa procente de realizare, termene sau cauze. Dacă o actualizare e vagă („merge bine”), spune că nu poți stabili starea. Marchează ce ai dedus, nu citit.
+
+Plan: [lipește planul]
+Actualizări: [lipește actualizările]
+---
+
+Celelalte patru sarcini din plan:
+2. Discuția de feedback pregătită în fapte, nu în impresii
+3. Ofertele de la furnizori, puse pe aceleași criterii
+4. Planul proiectului, de la brief la etape și riscuri
+5. Bugetul proiectului: abaterile, explicate pentru financiar
+[/DACĂ]
+
 [DACĂ meserie = altceva]
 [DACĂ meserie_text există] Ne-ai spus că lucrezi ca {{meserie_text}}. Am ales sarcinile de birou pe care le are aproape oricine. [/DACĂ]
 
@@ -296,6 +373,42 @@ Apoi află ce s-a întâmplat cu comanda, ce poate oferi firma și cum vorbește
 „Comanda a întârziat două zile: așteptam o piesă de la furnizor. Trebuia să te anunțăm. Ți-am trimis pe e-mail un cod de 15% la următoarea comandă, cu transport gratuit.”
 [/DACĂ]
 
+[DACĂ meserie = hr]
+Pe site, în primul exemplu, AI-ului i se cere un mesaj pentru un candidat care nu a trecut mai departe. Prima variantă sună așa:
+
+„Vă mulțumim pentru interesul acordat și pentru timpul dedicat procesului de selecție. Vă dorim mult succes în continuare.”
+
+E mesajul pe care îl trimite orice firmă, iar candidatul nu află nimic din el.
+
+Apoi află cum a mers interviul, ce reguli are firma și cum scrii tu. Același AI scrie:
+
+„Ai fost la al doilea interviu, pe 12 noiembrie, pentru postul de contabil. Am ales un candidat cu experiență în Saga. Îți păstrăm CV-ul șase luni, dacă ești de acord. Îți scriu și două puncte din interviu: ce a mers bine și ce am fi vrut mai mult.”
+[/DACĂ]
+
+[DACĂ meserie = vanzari]
+Pe site, în primul exemplu, AI-ului i se cere un mesaj pentru un client care nu a răspuns la ofertă. Prima variantă sună așa:
+
+„Revin în legătură cu oferta trimisă. Ați apucat să o analizați? Rămân la dispoziția dvs. pentru orice clarificări.”
+
+Clientul nu are la ce să răspundă, așa că nu răspunde.
+
+Apoi primește oferta clientului și află ce poți oferi și cum scrii. Același AI scrie:
+
+„Oferta pentru 40 de licențe e valabilă până vineri. Ai întrebat de integrarea cu programul de facturare; ți-am atașat un ghid de două pagini. Putem ține prețul până luni, dacă hotărâți cu echipa. Ne sunăm joi, zece minute?”
+[/DACĂ]
+
+[DACĂ meserie = manager]
+Pe site, în primul exemplu, AI-ului i se cere un mesaj pentru un coleg care a întârziat din nou o livrare. Prima variantă sună așa:
+
+„Am observat că ai probleme cu respectarea termenelor. Te rog să fii mai atent pe viitor.”
+
+Colegul citește un reproș și nu află ce are de schimbat.
+
+Apoi află ce s-a întâmplat, ce vrei să se schimbe și cum vorbești tu. Același AI scrie:
+
+„Modulul de raportare a ajuns la test pe 14, nu pe 7 cum stabilisem, a doua oară în două luni. Pentru livrarea următoare, hai să punem o verificare la jumătatea drumului, miercuri.”
+[/DACĂ]
+
 [DACĂ meserie = altceva]
 Pe site, în primul exemplu, AI-ului i se cere un răspuns pentru un coleg care întreabă când e gata raportul. Prima variantă sună așa:
 
@@ -335,6 +448,9 @@ Dacă scrii des același fel de mesaj, nu porni de la zero de fiecare dată. Și
 [DACĂ meserie = contabil] mesajele pentru documentele lipsă. [/DACĂ]
 [DACĂ meserie = marketing] raportul de campanii, de ce s-a mișcat CPA-ul. [/DACĂ]
 [DACĂ meserie = antreprenor] întrebările clienților care se tot repetă. [/DACĂ]
+[DACĂ meserie = hr] anunțul de angajare și grila de evaluare. [/DACĂ]
+[DACĂ meserie = vanzari] follow-up pe ofertele rămase fără răspuns. [/DACĂ]
+[DACĂ meserie = manager] raportul de status al proiectului. [/DACĂ]
 [DACĂ meserie = altceva] firul de e-mailuri pe care trebuie să-l închizi. [/DACĂ]
 
 Deschide o conversație nouă, lipește textul din plan și adaugă la final:
@@ -393,6 +509,24 @@ A scris clientei „am verificat: masa ta ajunge mâine”. Nu verificase nimic:
 A mai promis că poate returna masa în 14 zile, cu toți banii înapoi. Masa era făcută pe dimensiunile ei, iar la produsele făcute după măsurile clientului dreptul de retragere nu se aplică (OUG 34/2014). Ce promite asistentul în numele firmei e greu de retras.
 [/DACĂ]
 
+[DACĂ meserie = hr]
+A programat interviurile pe „luni, 31 noiembrie”. Noiembrie are 30 de zile, iar candidații ar fi primit invitații pentru o zi care nu există.
+
+A mai scris că 25% din cele 40 de CV-uri înseamnă 12 candidați. Înseamnă 10.
+[/DACĂ]
+
+[DACĂ meserie = vanzari]
+A scris în ofertă că 8.000 de lei cu o reducere de 15% înseamnă 7.000 de lei. Înseamnă 6.800: clientul ar fi primit o reducere cu 200 de lei mai mică decât cea promisă.
+
+A mai calculat TVA de 21% la 10.000 de lei ca fiind 2.500 de lei. Sunt 2.100, deci totalul e 12.100, nu 12.500.
+[/DACĂ]
+
+[DACĂ meserie = manager]
+A pus lansarea pe „joi, 30 februarie”. Februarie are cel mult 29 de zile.
+
+A mai scris că 18 sarcini închise din 24 înseamnă 65% din proiect. Înseamnă 75%.
+[/DACĂ]
+
 [DACĂ meserie = altceva]
 A pus ședința de buget pe „marți, 31 iunie”. Iunie are 30 de zile.
 
@@ -436,6 +570,18 @@ Sarcina 1 din plan, raportul de campanii, e construită exact pe asta: AI-ul î�
 
 [DACĂ meserie = antreprenor]
 Sarcina 1 din plan, întrebările care se tot repetă, e construită exact pe asta: AI-ul răspunde doar din regulile tale, nu scrie „am verificat comanda” și lasă la tine tot ce ține de bani.
+[/DACĂ]
+
+[DACĂ meserie = hr]
+Sarcina 3 din plan, răspunsul pentru angajat, e construită exact pe asta: AI-ul răspunde doar din regulamentul pe care i-l dai, iar unde textul nu acoperă întrebarea scrie „DE VERIFICAT CU HR”.
+[/DACĂ]
+
+[DACĂ meserie = vanzari]
+Sarcina 5 din plan, cererea de reducere, e construită exact pe asta: AI-ul îți arată formulele, iar tu refaci marja în Excel pentru un scenariu înainte să pleci cu oferta.
+[/DACĂ]
+
+[DACĂ meserie = manager]
+Sarcina 3 din plan, ofertele de la furnizori, e construită exact pe asta: AI-ul îți arată calculul costului total și scrie „NU SE MENȚIONEAZĂ” acolo unde oferta nu spune nimic.
 [/DACĂ]
 
 [DACĂ meserie = altceva]
@@ -491,6 +637,18 @@ A citit rezultatele a opt campanii, a calculat costul pe client și l-a comparat
 A citit opt cereri de ofertă, a căutat prețurile în lista firmei și a scris ofertele. A marcat două: bucătăria cerută de familia Stan, la care lipsesc dimensiunile, și rafturile pentru o grădiniță care le vrea în 2 săptămâni, deși termenul firmei e de 6. Celelalte șase oferte așteptau doar să le citești și să le trimiți.
 [/DACĂ]
 
+[DACĂ meserie = hr]
+A citit opt CV-uri și le-a comparat cu cerințele din fișa postului. Șase îndeplineau cerințele. A marcat două: Candidatul C, cu 1 an de experiență în loc de minimum 3, și Candidatul F, la care nivelul de engleză nu apare.
+[/DACĂ]
+
+[DACĂ meserie = vanzari]
+A citit opt oferte deschise și a verificat în CRM ultimul contact și termenele. Șase erau urmărite la zi. A marcat două: Client C, o ofertă de 38.000 de lei fără niciun contact de 47 de zile, și Client F, cu oferta expirată din 15 noiembrie.
+[/DACĂ]
+
+[DACĂ meserie = manager]
+A citit opt actualizări de la echipă și a comparat termenele cu planul proiectului. Șase sarcini erau pe plan. A marcat două: testarea, cu termen pe 18 decembrie, după lansarea din 15, și instruirea, fără niciun termen.
+[/DACĂ]
+
 [DACĂ meserie = altceva]
 A citit opt e-mailuri, a găsit cererile de întâlnire și le-a verificat în calendarul tău. A marcat două: întâlnirea cu un coleg, care se suprapunea cu o ședință, și cererea unei colege, fără nicio oră. Celelalte șase erau gata de confirmat.
 [/DACĂ]
@@ -510,6 +668,9 @@ Cum recunoști o sarcină bună pentru un agent? Bifează trei lucruri:
 [DACĂ meserie = contabil] Sarcina 2, reconcilierea extrasului cu e-Factura. Acum o faci în chat, câte 100 de linii lipite. La curs, agentul ia tot extrasul și lista din e-Factura din fișiere. [/DACĂ]
 [DACĂ meserie = marketing] Sarcina 4, obiecțiile clienților din review-uri. Acum o faci în chat, cu cel mult 200 de texte lipite. La curs, agentul citește tot exportul. [/DACĂ]
 [DACĂ meserie = antreprenor] Sarcina 3, facturile neîncasate din SmartBill sau Oblio. Acum o faci în chat, cu exportul lipit de mână. La curs, agentul lucrează direct pe fișier. [/DACĂ]
+[DACĂ meserie = hr] Sarcina 2, prima triere a CV-urilor. Acum o faci în chat, cu câte 10–20 de CV-uri anonimizate. La curs, agentul citește tot dosarul de CV-uri din fișiere. [/DACĂ]
+[DACĂ meserie = vanzari] Sarcina 3, raportul de pipeline. Acum o faci în chat, cu exportul din CRM lipit de mână. La curs, agentul lucrează direct pe export. [/DACĂ]
+[DACĂ meserie = manager] Sarcina 5, abaterile de buget. Acum o faci în chat, cu tabelul lipit. La curs, agentul lucrează direct pe fișierul Excel al bugetului. [/DACĂ]
 [DACĂ meserie = altceva] Sarcina 5, exportul încâlcit din Excel. Acum o faci în chat, pe un eșantion. La curs, agentul lucrează pe tot fișierul. [/DACĂ]
 
 Și o regulă care nu se negociază: agentul marchează, tu decizi. Nimic nu pleacă la un client fără acordul tău. La curs vorbim în lecția 4 despre ce are voie să facă singur și ce nu.
@@ -618,6 +779,18 @@ Listele de clienți și exporturile din CRM sunt date personale, deci intră sub
 Comenzile au nume, adrese și telefoane. Pentru stoc și rapoarte AI-ul nu are nevoie de niciunul dintre ele. Pentru mesajele către clienți, numele le pui tu la final.
 [/DACĂ]
 
+[DACĂ meserie = hr]
+CV-urile, pontajele și actele medicale sunt date personale ale candidaților și ale angajaților, deci intră sub GDPR. Pentru triere scoți numele, contactul, adresa și fotografia și lucrezi cu Candidat A, Candidat B. Pentru pontaj scrii Angajat 1, Angajat 2. Actele medicale și salariile pe nume nu ajung în chat. Iar AI-ul doar pregătește: cine e chemat la interviu și cine nu hotărăști tu.
+[/DACĂ]
+
+[DACĂ meserie = vanzari]
+Exporturile din CRM au nume, telefoane și CUI-uri, iar ofertele au prețuri speciale și marje. Înainte să lipești ceva, codezi clienții (Client A, Client B) și ștergi datele de contact. Marjele și prețurile negociate le folosești doar cu acordul firmei.
+[/DACĂ]
+
+[DACĂ meserie = manager]
+Începe cu punctul 4: întreabă dacă firma are deja un cont de AI aprobat și ce date ai voie să pui în el. Până afli, numele din echipă devin roluri, iar salariile, evaluările și ofertele confidențiale de la furnizori rămân în afara chatului.
+[/DACĂ]
+
 [DACĂ meserie = altceva]
 Dacă lucrezi într-o firmă, începe cu punctul 4. Multe firme au deja reguli despre ce instrumente AI ai voie să folosești și cu ce date. E mai ușor să le afli acum decât după.
 [/DACĂ]
@@ -645,7 +818,7 @@ Salut, {{prenume}},
 
 Îți scriu de o săptămână și jumătate și încă nu ți-am spus cine suntem, în afară de cele două rânduri de pe site.
 
-Mihai e inginer AI la Adobe și are un master în inteligență artificială la ASE. A creat Singularity, cel mai folosit agent AI intern de la Adobe.
+Mihai e inginer AI la Adobe și are un master în inteligență artificială la Facultatea de Cibernetică, Statistică și Informatică Economică. A creat Singularity, cel mai folosit agent AI intern de la Adobe.
 
 [OPȚIONAL, DE LA MIHAI: 2–3 propoziții cu un detaliu real despre cum a pornit Singularity sau ce face pentru colegi. Doar lucruri care pot fi spuse public.]
 
@@ -779,6 +952,18 @@ Sarcina 4, obiecțiile clienților din review-uri. După Black Friday și Crăci
 Sarcina 3, facturile neîncasate. Rulează-o pe ultimele trei luni: în zece minute vezi cine îți datorează bani înainte să înceapă anul.
 [/DACĂ]
 
+[DACĂ meserie = hr]
+Sarcina 5, planul pentru primele 30 de zile ale angajatului nou. Dacă ai pe cineva care începe în ianuarie, pregătește-i acum planul, lista pentru IT și e-mailul de bun venit. Dacă nu, rulează textul pentru ultimul om angajat: vezi repede ce ar fi trebuit să fie gata din prima zi.
+[/DACĂ]
+
+[DACĂ meserie = vanzari]
+Sarcina 3, raportul de pipeline. Rulează-l pe exportul de la sfârșit de an: vezi ce oferte au rămas fără activitate și pe cine suni în prima săptămână din ianuarie.
+[/DACĂ]
+
+[DACĂ meserie = manager]
+Sarcina 4, planul proiectului. Dacă ai un proiect care pornește în ianuarie, fă-i acum etapele, dependențele și riscurile. Duratele rămân ipoteze, pe care le corectezi cu echipa când se întoarce.
+[/DACĂ]
+
 [DACĂ meserie = altceva]
 Sarcina 4, aceleași întrebări de la colegi, același răspuns corect. Alege procedura despre care ești întrebat cel mai des și pregătește-ți acum răspunsurile. În prima săptămână din ianuarie te vor întreba mulți aceleași lucruri.
 [/DACĂ]
@@ -843,6 +1028,9 @@ Dacă ai o întrebare înainte să te hotărăști, răspunde-mi direct aici.
   - contabil: Ce poate construi un contabil în 5 săptămâni
   - marketing: Ce poți construi în marketing în 5 săptămâni
   - antreprenor: Ce poate construi un antreprenor în 5 săptămâni
+  - hr: Ce poți construi în HR în 5 săptămâni
+  - vanzari: Ce poți construi în vânzări în 5 săptămâni
+  - manager: Ce poate construi un manager în 5 săptămâni
   - altceva: Ce poți construi în 5 săptămâni, din munca ta
 - **Preview:** Un proiect final pornit de la o sarcină pe care o faci deja în fiecare săptămână.
 
@@ -887,6 +1075,33 @@ Comenzile zilei, de la primire la confirmare.
 - Lecția 4: confirmările pleacă doar după ce le aprobi.
 - Lecția 7: o aplicație mică, pe care doar o descrii, pentru ce nu găsești de-a gata.
 - La final: în fiecare dimineață, comenzile verificate, problemele marcate și confirmările gata de aprobat.
+[/DACĂ]
+
+[DACĂ meserie = hr]
+Recrutarea pentru un post, de la anunț la lista scurtă.
+- Lecția 1: un asistent care știe cum scrie firma anunțuri și cum le răspunzi tu candidaților.
+- Lecția 2: un agent care citește CV-urile anonimizate și le compară cu criteriile postului.
+- Lecția 3: rețeta ta de triere, aceeași la fiecare post nou.
+- Lecția 4: regulile pentru datele candidaților, adică ce intră și ce nu.
+- La final: tabelul de triere, cu citatul din CV la fiecare criteriu, și mesajele pentru candidați, gata de verificat. Pe cine chemi la interviu hotărăști tu.
+[/DACĂ]
+
+[DACĂ meserie = vanzari]
+Săptămâna ta de follow-up și pipeline.
+- Lecția 1: un asistent care le scrie clienților cum le scrii tu.
+- Lecția 2: un agent care citește exportul din CRM și marchează ofertele oprite.
+- Lecția 3: rețeta ta de follow-up, aceeași în fiecare săptămână.
+- Lecția 6: raportul de pipeline se pregătește singur, vinerea.
+- La final: în fiecare luni, ofertele blocate, mesajele de follow-up gata de aprobat și raportul pentru ședință.
+[/DACĂ]
+
+[DACĂ meserie = manager]
+Raportul de status al proiectului tău.
+- Lecția 1: un asistent care îți cunoaște proiectul și felul în care îi scrii conducerii.
+- Lecția 2: un agent care citește actualizările echipei și le compară cu planul.
+- Lecția 5: verificarea termenelor și a cifrelor, ca raportul să nu spună „în grafic” când două etape întârzie.
+- Lecția 6: raportul se pregătește singur, în aceeași zi a săptămânii.
+- La final: raportul săptămânal cu ce e livrat, ce întârzie și ce ai nevoie de la conducere, în câteva minute de verificat.
 [/DACĂ]
 
 [DACĂ meserie = altceva]
@@ -1562,7 +1777,7 @@ Dacă ai o problemă cu plata sau ai nevoie de câteva zile în plus, răspunde-
 **Contact fields**
 
 - `prenume` (fallback: none; write "Salut," without the name)
-- `meserie`: avocat, contabil, marketing, antreprenor, altceva. Plus `meserie_text` for what an "altceva" visitor typed. `{{meserie}}` in the A0 subject shows "avocat", "contabil", "marketing" or "antreprenor"; altceva has its own subject ("munca de birou", matching the plan title). `meserie_text` appears only in the altceva block of A0, as typed, never lowercased.
+- `meserie`: avocat, contabil, marketing, antreprenor, hr, vanzari, manager, altceva. Plus `meserie_text` for what an "altceva" visitor typed. `{{meserie}}` in the A0 subject shows "avocat", "contabil", "marketing", "antreprenor", "HR" (for hr), "vânzări" (for vanzari) or "manager"; altceva has its own subject ("munca de birou", matching the plan title). `meserie_text` appears only in the altceva block of A0, as typed, never lowercased.
 - `marketing` (true / false), from the dialog tick or the later opt-in on plan.html, stored with the consent text version, the source (lab / price / closing / plan) and the timestamp
 - Optional, from the plan-page questions: `platitor` (eu / firma), `ore_saptamana`, `foloseste_ai`
 - Buyers: `plan` (integral / rate), `nume_firma`, `data_rata_2` (payment date + 1 month, capped at the last day of that month, exactly as the checkout shows it; the Stripe schedule uses the same date), `prezenta_sesiuni`, `data_limita_retragere` (payment date + 14 days), `cerere_incepere` (true / false, the checkout's express request to start early)

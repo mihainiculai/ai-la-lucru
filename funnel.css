@@ -66,9 +66,9 @@ h2, h3 { text-wrap: balance; }
 [data-theme] { background: var(--sec-bg); color: var(--text); --line: color-mix(in srgb, var(--text) 12%, transparent); --control-line: color-mix(in srgb, var(--text) 55%, transparent); }
 [data-theme="cream"]  { --sec-bg: #F7F3EC; --surface: color-mix(in srgb, #1B4651 6%, #FFFFFF); --card: #FFFFFF; --text: #191F21; --text-2: #4F595B; --accent: var(--main); --on-accent: #FFFFFF; --hl: #F1DDB4; --success: #2B7A3B; --error: #B3261E; }
 [data-theme="white"]  { --sec-bg: #FFFFFF; --surface: color-mix(in srgb, #1B4651 6%, #FFFFFF); --card: #FFFFFF; --text: #191F21; --text-2: #4F595B; --accent: var(--main); --on-accent: #FFFFFF; --hl: #F1DDB4; --success: #2B7A3B; --error: #B3261E; }
-[data-theme="sand"]   { --sec-bg: #F2E5CC; --surface: color-mix(in srgb, #1B4651 6%, #FFFFFF); --card: #FFFFFF; --text: #191F21; --text-2: #4D5452; --accent: var(--main); --on-accent: #FFFFFF; --hl: #E9C988; --success: #2B7A3B; --error: #B3261E; }
+[data-theme="sand"]   { --sec-bg: #EFE8DB; --surface: color-mix(in srgb, #1B4651 6%, #FFFFFF); --card: #FFFFFF; --text: #191F21; --text-2: #4D5452; --accent: var(--main); --on-accent: #FFFFFF; --hl: #E9C988; --success: #2B7A3B; --error: #B3261E; }
 [data-theme="petrol"] { --sec-bg: var(--main); --surface: color-mix(in srgb, #F7F3EC 7%, var(--main)); --card: color-mix(in srgb, #F7F3EC 12%, var(--main)); --text: #F4EFE6; --text-2: color-mix(in srgb, #F4EFE6 88%, var(--main)); --accent: #E3B566; --on-accent: #0F1C24; --hl: #6A5A2E; --success: #9AD8AE; --error: #FFA59E; }
-[data-theme="ink"]    { --sec-bg: #141B1C; --surface: #1C2627; --card: #212C2E; --text: #F4EFE6; --text-2: #BEC2BD; --accent: #E3B566; --on-accent: #0F1C24; --hl: #5C4E2A; --success: #9AD8AE; --error: #FFA59E; }
+[data-theme="ink"]    { --sec-bg: #0E2329; --surface: #16313A; --card: #1A3740; --text: #F4EFE6; --text-2: #BCC6C6; --accent: #E3B566; --on-accent: #0F1C24; --hl: #5C4E2A; --success: #9AD8AE; --error: #FFA59E; }
 
 /* ---------- Primitives ---------- */
 .stack { display: flex; flex-direction: column; gap: var(--gap, var(--sp-4)); }
@@ -177,3 +177,8 @@ h2, h3 { text-wrap: balance; }
 @keyframes show-in { from { opacity: 0; transform: translateY(-4px); } }
 #rowTotalRate:not([hidden]), #pfFields:not([hidden]), #firmFields:not([hidden]), #earlyTick:not([hidden]), #rateNote:not([hidden]),
 #optin:not([hidden]), #bonusLine:not([hidden]), #shareMail:not([hidden]), #proDone:not([hidden]), #bank:not([hidden]), #wishErr:not(:empty) { animation: show-in var(--d-panel) var(--ease-decelerate) both; }
+
+/* Themed browser surfaces, same as the landing page */
+html { accent-color: var(--main); caret-color: var(--main); }
+::selection { background: #F1DDB4; color: #191F21; }
+[data-theme="ink"] ::selection, [data-theme="petrol"] ::selection { background: #E3B566; color: #0F1C24; }

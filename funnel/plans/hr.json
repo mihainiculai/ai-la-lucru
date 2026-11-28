@@ -1,0 +1,67 @@
+{
+  "of": "HR",
+  "promise": "Cinci sarcini din munca ta de HR: anunțul, CV-urile, întrebările angajaților, pontajul și primele 30 de zile. Tu decizi, AI-ul pregătește.",
+  "today": {
+    "title": "Încearcă azi: anunțul și grila de evaluare",
+    "why": "Ai oricum un post deschis. În 10 minute ai anunțul, grila și întrebările de interviu, toate pornite din notițele tale.",
+    "prompt": "Ești specialist în recrutare în România. Pregătești anunțul pentru postul [titlul postului] într-o firmă [domeniu, mărime], la [oraș / remote / hibrid]. Mai jos e fișa postului sau notițele mele despre ce face omul în primele 6 luni.\n1. Anunț de maximum 180 de cuvinte, cu „Ce faci”, „Ce ne trebuie” și „Ce oferim”, la [tu / dumneavoastră]. Cerințele obligatorii separate de cele dorite, maximum 5 la fiecare.\n2. Grilă de evaluare: 5 criterii, fiecare cu ce arată un candidat slab, unul bun și unul foarte bun.\n3. 6 întrebări de interviu legate de criterii, fiecare cu ce urmărești în răspuns.\nFără formulări care exclud după vârstă, sex, stare civilă sau etnie. Nu inventa salariu, beneficii sau program: scrie „DE COMPLETAT”. Marchează ce nu e clar în notițe.\n\nFișa postului / notițe: [lipește aici]"
+  },
+  "tasks": [
+    {
+      "title": "Anunțul de angajare, grila și întrebările de interviu",
+      "pain": "Fișa postului e veche, anunțul seamănă cu al tuturor, iar fiecare intervievator întreabă altceva și compară pe ochi.",
+      "give": "Fișa postului sau notițele șefului despre ce face omul în primele 6 luni, plus orașul și forma de lucru",
+      "get": "Anunț sub 180 de cuvinte, grilă cu 5 criterii pe 3 niveluri și 6 întrebări de interviu cu ce urmărești",
+      "prompt": "Ești specialist în recrutare în România. Pregătești anunțul pentru postul [titlul postului] într-o firmă [domeniu, mărime], la [oraș / remote / hibrid]. Mai jos e fișa postului sau notițele mele despre ce face omul în primele 6 luni.\n1. Anunț de maximum 180 de cuvinte, cu „Ce faci”, „Ce ne trebuie” și „Ce oferim”, la [tu / dumneavoastră]. Cerințele obligatorii separate de cele dorite, maximum 5 la fiecare.\n2. Grilă de evaluare: 5 criterii, fiecare cu ce arată un candidat slab, unul bun și unul foarte bun.\n3. 6 întrebări de interviu legate de criterii, fiecare cu ce urmărești în răspuns.\nFără formulări care exclud după vârstă, sex, stare civilă sau etnie. Nu inventa salariu, beneficii sau program: scrie „DE COMPLETAT”. Marchează ce nu e clar în notițe.\n\nFișa postului / notițe: [lipește aici]",
+      "check": "Șterge din anunț orice salariu sau beneficiu neconfirmat și orice criteriu care exclude după vârstă sau sex; citește-l ca un candidat.",
+      "saves": "Estimare: cam 1 oră la fiecare post deschis",
+      "lesson": 3,
+      "course": "La curs, felul tău de a scrie anunțuri și grile devine o rețetă pe care o rulezi la fiecare post nou."
+    },
+    {
+      "title": "Prima triere a CV-urilor, pe criteriile postului",
+      "pain": "Primești 100 de CV-uri la un anunț, le citești pe sărite, iar la al 60-lea nu mai ții minte ce ai cerut.",
+      "give": "Criteriile obligatorii și dorite, plus CV-urile fără nume, contact, adresă sau fotografie, câte 10–20 o dată",
+      "get": "Tabel pe criterii cu citatul din CV, întrebările de lămurit la telefon și ordinea în care îi suni",
+      "prompt": "Ești recrutor în România și faci prima triere pentru postul [titlul postului]. Mai jos ai criteriile mele (obligatorii și dorite) și [număr] CV-uri anonimizate: Candidat A, B etc., fără nume, contact, fotografie sau adresă.\n1. Tabel: candidat | fiecare criteriu obligatoriu (da / nu / neclar) | citatul din CV care susține răspunsul.\n2. Pentru fiecare candidat, 2 întrebări de lămurit la telefon, din ce lipsește sau nu se leagă în CV (perioade fără explicație, funcții care nu se potrivesc cu durata).\n3. Ordinea de contactare, cu motivul într-o propoziție.\nEvaluează doar după criteriile date, nu după vârstă, sex, școală sau domiciliu. Nu respinge pe nimeni: marchează „de lămurit”. Nu presupune ce nu scrie în CV.\n\nCriterii: [lipește aici]\nCV-uri: [lipește, fără date personale]",
+      "check": "Verifică în CV-ul original fiecare citat și citește tu CV-urile marcate „nu”. Decizia de a respinge sau a chema un candidat rămâne a ta.",
+      "saves": "Estimare: cam 2–3 ore la fiecare lot de 50 de CV-uri",
+      "lesson": 2,
+      "course": "La curs, agentul citește tot dosarul de CV-uri din fișiere, iar tu primești tabelul și mesajele de verificat."
+    },
+    {
+      "title": "Răspunsul pentru angajat, din regulamentul intern",
+      "pain": "Aceleași întrebări vin de zeci de ori: cum cer o zi liberă, ce adeverință trebuie, cui trimit actele. Răspunzi de fiecare dată de la zero.",
+      "give": "Articolele relevante din regulamentul intern și din contractul-cadru, plus întrebarea angajatului, fără nume",
+      "get": "Un răspuns sub 100 de cuvinte: ce se aplică, pașii, cui scrie angajatul și în ce termen",
+      "prompt": "Ești asistentul departamentului de HR dintr-o firmă din România. Mai jos e extrasul din regulamentul intern și din contractul-cadru, plus întrebarea unui angajat: [întrebarea, de ex. cum cer o zi liberă pentru un eveniment familial].\nScrie răspunsul pentru angajat: maximum 100 de cuvinte, la [tu / dumneavoastră], cald și clar, în ordinea: răspunsul, pașii de urmat, cui îi scrie, în ce termen.\nFolosește doar textul de mai jos. Nu completa din memorie zile, termene sau sume; dacă textul nu răspunde, scrie „DE VERIFICAT CU HR” și spune ce lipsește. Nu cita legi. La final, listează ce nu ți-e clar.\n\nRegulament: [lipește articolele relevante]\nÎntrebarea: [fără numele angajatului]",
+      "check": "Compară fiecare număr de zile și fiecare termen din răspuns cu regulamentul și cu contractul; unde scrie „DE VERIFICAT CU HR”, răspunzi tu.",
+      "saves": "Estimare: cam 10 minute la fiecare întrebare nouă",
+      "lesson": 1,
+      "course": "La curs, asistentul are deja regulamentul și felul tău de a răspunde, așa că lipești doar întrebarea."
+    },
+    {
+      "title": "Pontajul lunii, verificat înainte de statul de plată",
+      "pain": "În ultima zi a lunii cauți zile fără tip, concedii depășite și ore în plus, iar greșelile ies abia după ce angajații văd statul de plată.",
+      "give": "Tabelul de pontaj cu Angajat 1, 2 etc., plus programul de lucru și regula firmei pentru orele suplimentare",
+      "get": "Tabel de anomalii cu rândul exact, totaluri pe tip de zi și câte o întrebare pentru fiecare șef de echipă",
+      "prompt": "Ești specialist în HR și pregătești pontajul lunii [luna] pentru statul de plată. Mai jos ai tabelul (Angajat 1, 2 etc.: data, ore lucrate, tip zi: lucrată, concediu, medical, liberă) și regulile firmei: programul [8 ore / alt program], cum se compensează orele suplimentare [regula firmei].\n1. Tabel de anomalii: angajat | data | problemă (zi fără tip, ore peste program, concediu mai lung decât zilele rămase, zi lucrată într-o zi de concediu) | rândul din tabel.\n2. Pe angajat: total ore și zile pe fiecare tip, cu calculul arătat.\n3. O întrebare pentru șeful de echipă la fiecare anomalie.\nNu corecta nimic singur și nu calcula salarii, sporuri sau contribuții. Folosește doar datele și regulile de mai jos; marchează ce nu poți verifica.\n\nReguli: [lipește aici]\nPontaj: [lipește tabelul, fără nume]",
+      "check": "Reface totalurile pentru 2–3 angajați și compară fiecare anomalie cu foile originale, înainte să trimiți datele la salarizare.",
+      "saves": "Estimare: cam 1–2 ore la fiecare închidere de lună",
+      "lesson": 6,
+      "course": "La curs, verificarea pornește singură în ultima zi lucrătoare a lunii, iar tu primești doar anomaliile."
+    },
+    {
+      "title": "Planul pentru primele 30 de zile ale angajatului nou",
+      "pain": "Omul începe luni, iar laptopul, accesele și programul primei zile se lămuresc în aceeași dimineață, între ședințe.",
+      "give": "Ce face postul, cu cine lucrează, ce sisteme folosește, data de start și pașii obligatorii ai firmei",
+      "get": "Plan pe etape, lista de pregătit pe responsabili, e-mail de bun venit și 3 întrebări pentru discuția de la 30 de zile",
+      "prompt": "Ești specialist în HR și pregătești primele 30 de zile ale unui angajat nou pe postul [postul], în echipa [echipa], care începe pe [data]. Ce face postul, cu cine lucrează și ce sisteme folosește: [lipește aici]. Documentele și pașii obligatorii ai firmei: [lista].\n1. Plan pe etape: prima zi, prima săptămână, săptămânile 2–4. Pentru fiecare: cu cine se întâlnește, ce învață, ce face singur.\n2. Lista de pregătit înainte de prima zi, pe responsabili (șef, IT, HR).\n3. E-mail de bun venit, sub 120 de cuvinte: la ce oră ajunge și ce aduce.\n4. 3 întrebări pentru discuția de la 30 de zile.\nNu inventa documente, termene legale sau reguli ale firmei; scrie „DE COMPLETAT”. Marchează ce nu e clar.",
+      "check": "Compară lista de documente cu procedura firmei și cu juristul sau consultantul în dreptul muncii, iar planul, cu șeful echipei și cu IT-ul.",
+      "saves": "Estimare: cam 1 oră la fiecare angajare",
+      "lesson": 8,
+      "course": "La curs, legi pașii: din oferta acceptată ies planul, mesajele și lista pentru IT, iar tu doar aprobi."
+    }
+  ],
+  "rule": "Nu lipi în chat CV-uri cu date personale, CNP, adrese, salarii pe nume sau acte medicale. Scrie Candidat A, Angajat 1. În ChatGPT și Claude, oprește din setări antrenarea pe conversațiile tale."
+}

@@ -33,6 +33,9 @@
     contabil: { label: 'Contabil', of: 'contabil', plural: 'contabili' },
     marketing: { label: 'Marketing', of: 'marketing', plural: 'oameni de marketing' },
     antreprenor: { label: 'Antreprenor', of: 'antreprenor', plural: 'antreprenori' },
+    hr: { label: 'HR', of: 'HR', plural: 'oameni de HR' },
+    vanzari: { label: 'Vânzări', of: 'vânzări', plural: 'oameni de vânzări' },
+    manager: { label: 'Manager', of: 'manager', plural: 'manageri' },
     altceva: { label: 'Altceva', of: 'birou', plural: 'profesioniști' },
   };
 

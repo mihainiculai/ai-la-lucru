@@ -120,6 +120,93 @@ window.DEMOS = {
     },
   },
 
+  hr: {
+    title: 'Trei exemple pentru oameni de HR',
+    how0: 'Ceri un mesaj pentru un candidat',
+    ctx: {
+      ask: '„Scrie-i candidatului că nu a trecut mai departe.”',
+      chips: ['Interviul lui', 'Politica firmei', 'Cum scriu eu'],
+      a: ['Bună ziua,', 'Bună, Daniel,'],
+      b: ['Vă mulțumim pentru interesul acordat și pentru timpul dedicat procesului de selecție.', 'Ai fost la al doilea interviu, pe 12 noiembrie, pentru postul de contabil. Am ales un candidat cu experiență în Saga.'],
+      c: ['Vă dorim mult succes în continuare.', 'Îți păstrăm CV-ul șase luni, dacă ești de acord. Îți scriu și două puncte din interviu: ce a mers bine și ce am fi vrut mai mult.'],
+      d: [['Cu stimă,'], ['Toate cele bune,', 'Carmen, HR']],
+    },
+    lie: {
+      parts: ['Am programat interviurile pe ', { bad: 'luni, 31 noiembrie', why: 0 }, '. Din cele 40 de CV-uri, au trecut de triere 25%, adică ', { bad: '12 candidați', why: 1 }, '.'],
+      why: [
+        ['Dată care nu există', 'Noiembrie are 30 de zile. AI-ul nu se uită în calendar: scrie ce sună bine, iar candidații primesc invitații pentru o zi inexistentă.'],
+        ['Calcul greșit', '25% din 40 înseamnă 10, nu 12. Fără un instrument de calcul, AI-ul ghicește o cifră care arată plauzibil.'],
+      ],
+    },
+    agent: {
+      title: 'Opt CV-uri, verificate față de cerințele postului.',
+      steps: ['Citește CV-urile', 'Extrage cerințele', 'Compară cu fișa postului', 'Marchează ce lipsește'],
+      noun: 'CV-uri citite', caption: 'triere_candidati.xlsx',
+      head: ['Candidat', 'Experiență', 'Engleză', 'Stare'], okLabel: 'Îndeplinește cerințele',
+      rows: [['Candidat A', '4 ani', 'B2', 'ok'], ['Candidat B', '6 ani', 'C1', 'ok'], ['Candidat C', '1 an', 'B2', 'Experiență: 1 an (cerut: minimum 3)'], ['Candidat D', '5 ani', 'B2', 'ok'], ['Candidat E', '3 ani', 'B1', 'ok'], ['Candidat F', '4 ani', '—', 'Nivelul de engleză nu apare'], ['Candidat G', '7 ani', 'C1', 'ok'], ['Candidat H', '3 ani', 'B2', 'ok']],
+      sum: 'Ceilalți 6 candidați: cerințele sunt îndeplinite',
+      result: ['Două CV-uri de lămurit', ', găsite în 40 de secunde. De mână, cam o oră de citit; la 100 de CV-uri la un anunț, o zi întreagă.'],
+    },
+  },
+
+  vanzari: {
+    title: 'Trei exemple pentru oameni de vânzări',
+    how0: 'Ceri un mesaj pentru client',
+    ctx: {
+      ask: '„Scrie-i clientului care nu a răspuns la oferta trimisă.”',
+      chips: ['Oferta lui', 'Ce putem oferi', 'Cum scriu eu'],
+      a: ['Bună ziua,', 'Salut, Mihaela,'],
+      b: ['Revin în legătură cu oferta trimisă. Ați apucat să o analizați?', 'Oferta pentru 40 de licențe e valabilă până vineri. Ai întrebat de integrarea cu programul de facturare; ți-am atașat un ghid de două pagini.'],
+      c: ['Rămân la dispoziția dvs. pentru orice clarificări.', 'Putem ține prețul până luni, dacă hotărâți cu echipa. Ne sunăm joi, zece minute?'],
+      d: [['Cu respect,'], ['Mulțumesc,', 'Radu, vânzări']],
+    },
+    lie: {
+      parts: ['În oferta pentru Client A: ', { bad: '8.000 de lei cu o reducere de 15% înseamnă 7.000 de lei', why: 0 }, '. Iar la 10.000 de lei fără TVA, ', { bad: 'TVA de 21% este 2.500 de lei', why: 1 }, ', deci totalul e 12.500.'],
+      why: [
+        ['Calcul greșit', '15% din 8.000 înseamnă 1.200, deci prețul e 6.800 de lei. Cu 7.000 ai cere 200 de lei în plus față de reducerea promisă. AI-ul ghicește cifre care par plauzibile.'],
+        ['TVA greșit', '21% din 10.000 înseamnă 2.100, deci totalul e 12.100. Cu 2.500 de lei, factura diferă de ofertă și te sună contabila. Refă calculele cu un instrument de calcul.'],
+      ],
+    },
+    agent: {
+      title: 'Opt oferte deschise, verificate în CRM.',
+      steps: ['Citește ofertele', 'Verifică ultimul contact', 'Compară cu termenele', 'Marchează ce s-a oprit'],
+      noun: 'oferte citite', caption: 'pipeline_noiembrie.xlsx',
+      head: ['Client', 'Valoare', 'Ultimul contact', 'Stare'], okLabel: 'Urmărire la zi',
+      rows: [['Client A', '14.400 lei', 'acum 3 zile', 'ok'], ['Client B', '6.200 lei', 'acum 6 zile', 'ok'], ['Client C', '38.000 lei', 'acum 47 de zile', 'Fără contact de 47 de zile'], ['Client D', '9.800 lei', 'acum 2 zile', 'ok'], ['Client E', '21.500 lei', 'acum 8 zile', 'ok'], ['Client F', '12.500 lei', 'acum 5 zile', 'Oferta a expirat pe 15 nov.'], ['Client G', '7.900 lei', 'acum 4 zile', 'ok'], ['Client H', '16.300 lei', 'acum 9 zile', 'ok']],
+      sum: 'Celelalte 6 oferte: urmărire la zi',
+      result: ['Două oferte de reluat', ', găsite în 40 de secunde. Pe cea de 38.000 de lei ai fi aflat-o abia la ședința de luni.'],
+    },
+  },
+
+  manager: {
+    title: 'Trei exemple pentru manageri',
+    how0: 'Ceri un mesaj de feedback pentru un coleg',
+    ctx: {
+      ask: '„Scrie-i colegului care a întârziat din nou livrarea.”',
+      chips: ['Ce s-a întâmplat', 'Ce vreau să schimb', 'Cum vorbesc eu'],
+      a: ['Bună,', 'Salut, Dan,'],
+      b: ['Am observat că ai probleme cu respectarea termenelor.', 'Modulul de raportare a ajuns la test pe 14, nu pe 7 cum stabilisem, a doua oară în două luni.'],
+      c: ['Te rog să fii mai atent pe viitor.', 'Pentru livrarea următoare, hai să punem o verificare la jumătatea drumului, miercuri.'],
+      d: [['Cu stimă.'], ['Spune-mi cum vezi tu,', 'Mihaela']],
+    },
+    lie: {
+      parts: ['Lansarea e planificată joi, ', { bad: '30 februarie', why: 0 }, '. Din cele 24 de sarcini, 18 sunt închise, adică ', { bad: '65% din proiect', why: 1 }, '.'],
+      why: [
+        ['Dată care nu există', 'Februarie are cel mult 29 de zile. AI-ul nu se uită în calendar: scrie ce sună bine.'],
+        ['Calcul greșit', '18 : 24 = 0,75, adică 75%. Fără un instrument de calcul, AI-ul ghicește un procent care arată plauzibil.'],
+      ],
+    },
+    agent: {
+      title: 'Opt sarcini de proiect, verificate față de planul tău.',
+      steps: ['Citește actualizările', 'Extrage termenele', 'Compară cu planul', 'Marchează riscurile'],
+      noun: 'actualizări citite', caption: 'status_proiect.xlsx',
+      head: ['Sarcină', 'Responsabil', 'Termen', 'Stare'], okLabel: 'Pe plan',
+      rows: [['Cerințe', 'Ana', '2 dec.', 'ok'], ['Design', 'Radu', '4 dec.', 'ok'], ['Dezvoltare', 'Ioan', '11 dec.', 'ok'], ['Licențe', 'Corina', '9 dec.', 'ok'], ['Testare', 'Dan', '18 dec.', 'După lansare (15 dec.)'], ['Documentație', 'Elena', '14 dec.', 'ok'], ['Instruire', 'Maria', '—', 'Lipsește termenul'], ['Anunț clienți', 'Paul', '15 dec.', 'ok']],
+      sum: 'Celelalte 6 sarcini: pe plan',
+      result: ['Două sarcini de lămurit', ', găsite în 40 de secunde. Celelalte șase sunt pe plan și nu cer nimic de la tine.'],
+    },
+  },
+
   altceva: {
     title: 'Trei exemple din munca de birou',
     how0: 'Ceri un răspuns pentru un coleg',

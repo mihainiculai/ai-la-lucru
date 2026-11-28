@@ -1,0 +1,67 @@
+{
+  "of": "vânzări",
+  "promise": "Cinci sarcini din munca ta de vânzări, de la follow-up și pipeline la caiete de sarcini și negocieri. AI-ul pregătește, tu decizi.",
+  "today": {
+    "title": "Încearcă azi: follow-up cu un motiv real",
+    "why": "Notițele din CRM le ai deja, iar în 15 minute afli cine merită sunat azi și ai mesajele scrise.",
+    "prompt": "Ești om de vânzări B2B în România și scrii mesaje de follow-up pentru ofertele trimise care au rămas fără răspuns. Tonul meu: [ex.: la „dumneavoastră”, direct, cald, fără limbaj de corporație]. Azi e [data]. Mai jos sunt notițele din CRM pentru [5–10] oferte deschise: client (codat Client A, Client B), ce am oferit, data ofertei, ultimul contact, ce a spus clientul, valoarea.\n1. Tabel: client | zile de la ofertă | ultimul contact | prioritate (mare / medie / mică) | motivul priorității, din notițe.\n2. Pentru fiecare ofertă, un mesaj de cel mult 70 de cuvinte, cu un motiv real să scriu acum (o întrebare a clientului, un termen, o informație nouă), nu „revin la oferta mea”. Un singur pas următor, concret.\n3. La ofertele fără niciun motiv în notițe, scrie „NU AM MOTIV”, fără mesaj.\nNu inventa promisiuni, reduceri, termene sau lucruri spuse de client. Nu presa. Marchează ce presupui.\n\nNotițele: [lipește din CRM, fără nume, telefoane sau CUI]"
+  },
+  "tasks": [
+    {
+      "title": "Follow-up pe ofertele rămase fără răspuns",
+      "pain": "Ai zece oferte trimise și niciun răspuns, iar „revin la oferta mea” ajunge în coșul clientului. Alegi la întâmplare pe cine suni.",
+      "give": "Notițele din CRM pentru 5–10 oferte deschise: ce ai oferit, data, ultimul contact, ce a spus clientul, valoarea",
+      "get": "Ofertele ordonate după prioritate și un mesaj scurt cu un motiv real pentru fiecare, sau „NU AM MOTIV”",
+      "prompt": "Ești om de vânzări B2B în România și scrii mesaje de follow-up pentru ofertele trimise care au rămas fără răspuns. Tonul meu: [ex.: la „dumneavoastră”, direct, cald, fără limbaj de corporație]. Azi e [data]. Mai jos sunt notițele din CRM pentru [5–10] oferte deschise: client (codat Client A, Client B), ce am oferit, data ofertei, ultimul contact, ce a spus clientul, valoarea.\n1. Tabel: client | zile de la ofertă | ultimul contact | prioritate (mare / medie / mică) | motivul priorității, din notițe.\n2. Pentru fiecare ofertă, un mesaj de cel mult 70 de cuvinte, cu un motiv real să scriu acum (o întrebare a clientului, un termen, o informație nouă), nu „revin la oferta mea”. Un singur pas următor, concret.\n3. La ofertele fără niciun motiv în notițe, scrie „NU AM MOTIV”, fără mesaj.\nNu inventa promisiuni, reduceri, termene sau lucruri spuse de client. Nu presa. Marchează ce presupui.\n\nNotițele: [lipește din CRM, fără nume, telefoane sau CUI]",
+      "check": "Citește fiecare mesaj cu notițele alături: să nu promită nimic ce n-ai spus și să nu citeze ceva ce clientul n-a zis. Trimite-l tu.",
+      "saves": "Estimare: cam 1 oră pe săptămână",
+      "lesson": 3,
+      "course": "La curs, felul tău de a face follow-up devine o rețetă pe care o rulezi în fiecare săptămână, pe oferte noi."
+    },
+    {
+      "title": "Notițele din apel, transformate în minută și pași următori",
+      "pain": "După trei apeluri pe zi, notițele sunt cuvinte rupte, CRM-ul rămâne necompletat, iar clientul așteaptă ce i-ai promis.",
+      "give": "Notițele tale brute din apel sau din ședință, fără nume, telefoane sau CUI, și data de azi",
+      "get": "Minută de 5 rânduri, pașii următori cu termene, ce ai promis tu clientului și un mesaj de confirmare",
+      "prompt": "Ești asistentul unui om de vânzări B2B din România. Mai jos sunt notițele mele brute din apelul cu [Client A], de azi, [data]. Rolul lui în firmă: [rol]. Produsul discutat: [produs / serviciu].\n1. Minută de maximum 5 rânduri: ce vrea clientul, ce obiecții a avut, ce am convenit.\n2. Tabel: pas următor | cine îl face | termen | sigur / presupus. Termenele pe care le-am spus eu în notițe, cu data calculată din [data]; dacă un termen nu e clar, scrie „TERMEN LIPSĂ”.\n3. Separat: „Ce i-am promis clientului”, cu citatul din notițe.\n4. Câmpurile pentru CRM: etapă propusă, valoare estimată, data următorului contact. Doar dacă reies din notițe.\n5. Un e-mail de confirmare de cel mult 100 de cuvinte, cu pașii și termenele.\nNu adăuga prețuri, termene sau angajamente care nu sunt în notițe. Marchează ce nu e sigur.\n\nNotițele: [lipește aici]",
+      "check": "Verifică în calendar datele calculate și caută fiecare promisiune în notițe. Corectează etapa din CRM abia după ce ai citit propunerea.",
+      "saves": "Estimare: cam 10–15 minute la fiecare apel important",
+      "lesson": 4,
+      "course": "La curs, notițele ajung din e-mail și din calendar direct în minută, iar tu confirmi ce se trece în CRM."
+    },
+    {
+      "title": "Raportul de pipeline pentru ședința de luni",
+      "pain": "Vineri seara aduni cifrele din CRM în Excel, iar luni afli că două oferte mari stau pe aceeași etapă de o lună.",
+      "give": "Exportul din CRM: oferte, etapă, valoare, data creării, ultima activitate, data de închidere estimată, plus ținta lunii",
+      "get": "Pipeline pe etape, ofertele blocate, o previziune prudentă față de țintă și întrebările pentru ședință",
+      "prompt": "Ești analist de vânzări pentru un manager din România. Mai jos e exportul din [CRM] pentru echipa mea: oferte cu etapă, valoare (fără TVA), data creării, ultima activitate, data estimată de închidere. Azi e [data]. Ținta lunii: [valoare] lei. Probabilitățile mele pe etape: [ex.: ofertă trimisă 30%, negociere 60%].\n1. Tabel: etapă | număr oferte | valoare totală | valoare ponderată cu probabilitățile date. Arată calculul.\n2. Ofertele blocate: fără activitate de peste [30] de zile sau cu data de închidere trecută. Tabel: ofertă | valoare | zile fără activitate.\n3. Două cifre separate: cât ai dacă se închid doar ofertele din negociere și cât ai ponderat. Cât lipsește față de țintă în fiecare caz.\n4. Cinci întrebări pe care ar trebui să le pun în ședință, fiecare legată de un rând din tabele.\nFolosește doar datele lipite; nu inventa probabilități, rate de câștig sau benchmark-uri. Dacă lipsesc coloane, spune care.\n\n[exportul lipit aici, cu clienții codați]",
+      "check": "Adună în Excel două etape și compară cu CRM-ul; deschide 2–3 oferte blocate, ca să vezi dacă sunt într-adevăr moarte.",
+      "saves": "Estimare: cam 1 oră pe săptămână",
+      "lesson": 6,
+      "course": "La curs, raportul se pregătește singur vineri, din exportul tău, iar tu citești doar ofertele blocate."
+    },
+    {
+      "title": "Cerere de ofertă sau caiet de sarcini: ce cere, ce acoperi",
+      "pain": "Clientul trimite 40 de pagini cu cerințe și un termen de depunere, iar tu cauți manual ce acoperi, ce nu și ce trebuie întrebat.",
+      "give": "Textul cerințelor din cerere sau caietul de sarcini, fără date de contact, plus lista a ce poți oferi",
+      "get": "Tabel cerință cu cerință (da / parțial / nu), întrebările de clarificare, termenele și documentele cerute",
+      "prompt": "Ești specialist în răspunsuri la cereri de ofertă pentru o firmă din România care vinde [produs / serviciu]. Mai jos ai textul cerințelor primite de la [Client A] și lista a ce putem oferi noi (specificații, condiții, termene).\n1. Tabel: nr. cerință | ce cere, pe scurt | ce acoperim (da / parțial / nu / neclar) | pe ce din lista noastră te bazezi.\n2. Cerințele „parțial” sau „nu”, cu ce ar trebui să schimbăm sau să cerem clientului.\n3. Întrebările de clarificare de trimis clientului, grupate, cu cerința la care se referă.\n4. Lista documentelor, certificatelor și garanțiilor cerute și termenele de depunere, exact cum apar în text.\nCompară doar cu lista mea. Nu inventa certificări, referințe, prețuri sau termene. Unde cerința e ambiguă, scrie „neclar”, nu alege tu. Dacă un termen sau o condiție ține de legislație, scrie „DE VERIFICAT”.\n\nCerințele: [lipește textul]\nCe oferim: [lipește lista]",
+      "check": "Verifică 5 cerințe marcate „da” în textul clientului; termenele și documentele cerute, confruntă-le cu originalul.",
+      "saves": "Estimare: cam 2–3 ore la fiecare cerere mare",
+      "lesson": 2,
+      "course": "La curs, agentul citește tot dosarul din fișier, nu doar paginile lipite în chat, și îți pregătește matricea."
+    },
+    {
+      "title": "Cererea de reducere: cât poți da fără să pierzi marja",
+      "pain": "Clientul cere „încă 10%”, iar tu răspunzi din burtă, fără să știi ce marjă rămâne și ce poți cere la schimb.",
+      "give": "Prețul de listă, costul, marja minimă acceptată de firmă, cererea clientului și volumul, toate fără TVA",
+      "get": "Calculul pe 3 scenarii, marja rămasă și contraoferte în care dai reducere doar la schimb pe volum, plată sau termen",
+      "prompt": "Ești om de vânzări B2B cu experiență în negociere, într-o firmă din România. Clientul [Client A] cere o reducere. Date, toate fără TVA:\nPreț de listă: [lei] pe [unitate]. Cost: [lei] pe [unitate]. Marja minimă acceptată: [%] din preț. Volum: [cantitate]. Cererea clientului: [ce a cerut]. Ce pot oferi la schimb: [ex.: plată în avans, contract pe 12 luni, comandă mai mare, termen de livrare mai lung].\n1. Tabel cu 3 scenarii: reducere | preț nou | marjă în lei | marjă în % | peste sau sub minimul meu. Arată formulele.\n2. Pentru fiecare scenariu peste minim, o contraofertă în care reducerea vine la schimb pe ceva din lista mea.\n3. Un e-mail de maximum 120 de cuvinte, fără scuze, cu varianta pe care o recomanzi și motivul ei comercial.\nFolosește doar cifrele de mai sus; nu inventa costuri, concurenți sau prețuri de piață. Calculează marja pe prețuri fără TVA. Dacă lipsește o cifră, spune care.",
+      "check": "Refă în Excel marja pentru un scenariu: (preț nou − cost) ÷ preț nou. Verifică dacă reducerea nu încalcă regulile de aprobare din firmă.",
+      "saves": "Estimare: cam 30 de minute la fiecare negociere",
+      "lesson": 5,
+      "course": "La curs, măsori pe cifrele tale unde greșește AI-ul la calcule și cum prinzi greșelile înainte să trimiți oferta."
+    }
+  ],
+  "rule": "Codează clienții (Client A, Client B) și șterge telefoanele, CUI-ul și adresele din exporturi. Nu lipi marje sau prețuri speciale fără acordul firmei. În ChatGPT și Claude, oprește din setări antrenarea pe conversații."
+}

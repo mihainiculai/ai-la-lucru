@@ -4,12 +4,16 @@
 <script>
 // Headless test of the free-plan dialog and the firm page (msedge --headless=new --dump-dom).
 (async () => {
-  const out = [], log = (k, v) => out.push(k + '=' + v), f = document.getElementById('f'), sl = ms => new Promise(r => setTimeout(r, ms));
+  let f = document.getElementById('f');
+  const out = [], log = (k, v) => out.push(k + '=' + v), sl = ms => new Promise(r => setTimeout(r, ms));
   const load = async (path) => {
     let html = await (await fetch(path.split('?')[0], { cache: 'no-store' })).text();
     const qs = path.includes('?') ? path.slice(path.indexOf('?')) : '';
     html = html.replace('<head>', '<head><base href="/"><script>window.requestAnimationFrame = cb => setTimeout(() => cb(performance.now()), 16); history.replaceState(null, "", "/' + path.split('?')[0].replace(/^\//, '') + qs + '");<\/script>');
-    f.srcdoc = html; await new Promise(r => f.addEventListener('load', r, { once: true })); await sl(700);
+    const nf = document.createElement('iframe'); nf.id = 'f'; nf.width = 390; nf.height = 844; nf.style.border = '0'; f.replaceWith(nf); f = nf;
+    // document.write instead of srcdoc: the page keeps a real same-origin URL, so replaceState and new URL(location) work
+    const done = new Promise(r => f.addEventListener('load', r, { once: true })), doc = f.contentDocument;
+    doc.open(); doc.write(html); doc.close(); await done; await sl(700);
     return [f.contentWindow, f.contentDocument];
   };
   try {
@@ -31,7 +35,7 @@
     // firm page: email builder and proforma validation
     [w, d] = await load('/firma.html');
     const g = s => d.querySelector(s);
-    const prev = (g('#mailPreview') || g('[id*="review"]') || {}).textContent || '';
+    const prev = (g('#mailBody') || {}).value || (g('#mailBody') || {}).textContent || '';
     log('firmPreviewHasPrice', /2\.190/.test(prev));
     const pc = g('#pCui'); if (pc) { pc.value = 'RO'; const form = pc.closest('form'); form.requestSubmit(); await sl(200); log('firmCuiErr', g('#pCui-err') ? g('#pCui-err').textContent : '?'); }
   } catch (e) { log('ERROR', e.message + ' ' + (e.stack || '').split('\n')[1]); }

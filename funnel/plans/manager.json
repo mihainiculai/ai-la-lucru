@@ -1,0 +1,67 @@
+{
+  "of": "manager",
+  "promise": "Cinci sarcini din săptămâna unui manager de echipă, de la raportul de status la feedback, oferte și buget, cu texte gata de lipit.",
+  "today": {
+    "title": "Încearcă azi: raportul de status, din actualizările echipei",
+    "why": "Actualizările le ai deja prin e-mail și chat, iar în câteva minute vezi ce întârzie înainte să te întrebe cineva.",
+    "prompt": "Ești managerul de proiect care pregătește raportul de status pentru [conducere / client]. Mai jos sunt actualizările primite de la echipă pentru proiectul [nume proiect], numele fiind înlocuite cu roluri (Dezvoltator 1, Designer, Achiziții), plus planul inițial: etape, termene, buget.\n1. Tabel: etapă | stare (verde / galben / roșu) | ce s-a făcut | ce urmează | termen din plan.\n2. Trei secțiuni separate: „Ce e livrat”, „Ce întârzie și de ce”, „Ce am nevoie de la conducere”.\n3. Riscurile care apar în actualizări, nu cele generale, fiecare cu citatul din care reiese.\n4. Un e-mail de status sub 150 de cuvinte, fără jargon.\nNu inventa procente de realizare, termene sau cauze. Dacă o actualizare e vagă („merge bine”), spune că nu poți stabili starea. Marchează ce ai dedus, nu citit.\n\nPlan: [lipește planul]\nActualizări: [lipește actualizările]"
+  },
+  "tasks": [
+    {
+      "title": "Raportul de status al proiectului, din actualizările echipei",
+      "pain": "Aduni actualizări din e-mailuri și mesaje, iar raportul pentru conducere iese tot vag: „în grafic”, deși două etape întârzie.",
+      "give": "Planul proiectului și actualizările primite de la echipă, cu numele înlocuite cu roluri",
+      "get": "Tabel verde / galben / roșu, ce întârzie și de ce, ce ceri de la conducere și un e-mail de status sub 150 de cuvinte",
+      "prompt": "Ești managerul de proiect care pregătește raportul de status pentru [conducere / client]. Mai jos sunt actualizările primite de la echipă pentru proiectul [nume proiect], numele fiind înlocuite cu roluri (Dezvoltator 1, Designer, Achiziții), plus planul inițial: etape, termene, buget.\n1. Tabel: etapă | stare (verde / galben / roșu) | ce s-a făcut | ce urmează | termen din plan.\n2. Trei secțiuni separate: „Ce e livrat”, „Ce întârzie și de ce”, „Ce am nevoie de la conducere”.\n3. Riscurile care apar în actualizări, nu cele generale, fiecare cu citatul din care reiese.\n4. Un e-mail de status sub 150 de cuvinte, fără jargon.\nNu inventa procente de realizare, termene sau cauze. Dacă o actualizare e vagă („merge bine”), spune că nu poți stabili starea. Marchează ce ai dedus, nu citit.\n\nPlan: [lipește planul]\nActualizări: [lipește actualizările]",
+      "check": "Compară fiecare stare cu actualizarea originală și cu termenele din plan; unde actualizarea e vagă, întreabă omul înainte să trimiți.",
+      "saves": "Estimare: cam 45 de minute la fiecare raport",
+      "lesson": 6,
+      "course": "La curs, actualizările se strâng singure și raportul îți așteaptă gata în fiecare joi, iar tu doar îl verifici."
+    },
+    {
+      "title": "Discuția de feedback pregătită în fapte, nu în impresii",
+      "pain": "Amâni conversația cu un coleg pentru că nu știi cum s-o începi fără să sune a reproș sau a învinuire.",
+      "give": "Ce s-a întâmplat, în fapte, ce vrei să se schimbe și un lucru care a mers bine, fără numele colegului",
+      "get": "Faptele separate de interpretări, un deschis de 3–4 propoziții, 5 întrebări și acordul de final",
+      "prompt": "Ești un coach pentru manageri. Mă pregătesc pentru o discuție de feedback cu [Coleg A], rol [rol], pe care îl conduc de [perioadă]. Situația: [ce s-a întâmplat, în fapte: ce, când, ce efect a avut]. Ce vreau să se schimbe: [comportamentul dorit]. Ce a mers bine: [exemplu concret].\n1. Reformulează situația în fapte observabile, fără etichete sau presupuneri despre intenții. Spune-mi unde am scris interpretări.\n2. Un deschis de conversație de 3–4 propoziții, în ordinea: situația, efectul, întrebarea mea către el sau ea.\n3. 5 întrebări deschise pentru partea în care ascult.\n4. Un acord de final: ce se schimbă, până când, când ne mai uităm la asta.\nNu inventa fapte, nu scrie amenințări sau concluzii despre performanță și nu da sfaturi juridice. Marchează ce ar trebui să verific cu HR.",
+      "check": "Citește deschisul cu voce tare: orice etichetă („nepăsător”, „mereu”) o înlocuiești cu un fapt cu dată. Cazurile sensibile le discuți cu HR.",
+      "saves": "Estimare: cam 30 de minute la fiecare discuție",
+      "lesson": 3,
+      "course": "La curs, felul tău de a da feedback devine o rețetă pe care o aplici la fel de atent de fiecare dată."
+    },
+    {
+      "title": "Ofertele de la furnizori, puse pe aceleași criterii",
+      "pain": "Trei oferte vin în trei formate, unele cu TVA, altele fără, iar „cea mai ieftină” nu include instalarea sau suportul.",
+      "give": "Cerințele tale și textul celor 3 oferte, cu furnizorii notați A, B, C",
+      "get": "Tabel pe aceleași criterii, costul total pe 12 luni cu calcul, ce lipsește din fiecare ofertă și întrebări de pus",
+      "prompt": "Ești specialist în achiziții și mă ajuți să compar ofertele a [3] furnizori pentru [ce cumperi]. Mai jos sunt ofertele lipite din e-mail sau PDF, cu furnizorii notați Furnizor A, B, C, și cerințele mele: [bugetul, termenul, condiții obligatorii].\n1. Tabel: criteriu | Furnizor A | Furnizor B | Furnizor C. Criterii: preț fără TVA, preț cu TVA, ce include, ce nu include, termen de livrare, garanție, termen de plată, penalități.\n2. Costul total pe [12] luni pentru fiecare, cu calculul arătat. Prețurile cu și fără TVA nu se amestecă.\n3. Cerințele mele neîndeplinite și întrebările care rămân de pus fiecărui furnizor.\n4. Un paragraf neutru de recomandare, cu motivele.\nNu inventa prețuri, condiții sau clauze lipsă din text: scrie „NU SE MENȚIONEAZĂ”. Marchează orice calcul pe care nu l-ai putut face.\n\nCerințe: [lipește]\nOferte: [lipește]",
+      "check": "Refă în Excel costul total pe fiecare ofertă și caută în PDF fiecare „NU SE MENȚIONEAZĂ”; verifică dacă prețurile sunt cu sau fără TVA.",
+      "saves": "Estimare: cam 1 oră la fiecare comparație",
+      "lesson": 5,
+      "course": "La curs, măsori pe ofertele tale cât de des greșește AI-ul la calcule și cum îl pui să-și arate pașii."
+    },
+    {
+      "title": "Planul proiectului, de la brief la etape și riscuri",
+      "pain": "Primești un proiect cu o dată limită și un brief de o pagină, iar planul îl scrii de la zero într-un Excel în care ceva tot lipsește.",
+      "give": "Brieful, data limită, rolurile din echipă, disponibilitatea lor și constrângerile",
+      "get": "Etape, sarcini cu dependențe, drumul critic, 5 riscuri ale proiectului și întrebările fără răspuns",
+      "prompt": "Ești un manager de proiect experimentat și mă ajuți să planific un proiect fără să-l uit pe jumătate. Proiectul: [descriere în 3–5 rânduri]. Data limită: [data]. Echipa: [număr] oameni, cu rolurile [roluri], disponibili [procent sau ore pe săptămână]. Constrângeri: [buget, aprobări, concedii].\n1. Împarte proiectul în 5–8 etape, iar fiecare etapă în sarcini cu verb de acțiune.\n2. Tabel: etapă | sarcină | rol | durata estimată | depinde de.\n3. Drumul critic: sarcinile care mută data limită dacă întârzie.\n4. 5 riscuri specifice proiectului, cu semnalul că riscul s-a produs și ce faci atunci.\n5. Cinci întrebări la care nu poți răspunde fără mine.\nDurata estimată e doar o ipoteză: marcheaz-o ca atare și nu o prezenta ca fapt. Nu inventa resurse sau aprobări. Verifică dacă planul încape între azi și data limită și spune unde nu.",
+      "check": "Treci prin drumul critic cu echipa: duratele sunt ipoteze pe care cei care lucrează le corectează. Adună zilele și compară cu data limită.",
+      "saves": "Estimare: cam 2 ore la un proiect nou",
+      "lesson": 8,
+      "course": "La curs, planul se face în pași, cu verificare la fiecare, și devine un proces pe care îl reiei la fiecare proiect."
+    },
+    {
+      "title": "Bugetul proiectului: abaterile, explicate pentru financiar",
+      "pain": "La final de lună ești întrebat de ce linia de servicii a depășit bugetul, iar explicația ți-o aduni din e-mailuri și din memorie.",
+      "give": "Tabelul bugetului (buget, cheltuit, angajat) și notițele tale despre ce s-a întâmplat",
+      "get": "Abaterile în lei și %, cu calcul, explicații doar din notițe, estimarea la final și un paragraf pentru financiar",
+      "prompt": "Ești controlorul financiar al proiectului meu și mă ajuți să explic abaterile de buget. Mai jos e tabelul bugetului pe [lună / trimestru]: linie | buget | cheltuit | angajat, plus notițele mele despre ce s-a întâmplat.\n1. Tabel: linie | buget | cheltuit | abatere în lei | abatere % (cheltuit minus buget, împărțit la buget). Arată calculul pentru fiecare linie cu abatere peste [10]%.\n2. Pentru fiecare abatere: explicația, doar dacă reiese din notițele mele; altfel scrie „EXPLICAȚIE LIPSĂ”.\n3. Estimarea la sfârșitul perioadei, dacă ritmul de cheltuire rămâne același, cu formula la vedere.\n4. Un paragraf de maximum 100 de cuvinte pentru [directorul financiar], cu cifrele principale.\nNu inventa sume și nu rotunji înainte de calcul. Nu face recomandări contabile sau fiscale. Marchează liniile la care cifrele nu se adună.\n\nBuget: [lipește tabelul]\nNotițe: [lipește notițele]",
+      "check": "Refă în Excel abaterile pentru 3 linii și compară totalurile cu raportul de la financiar; AI-ul poate greși la sume mari.",
+      "saves": "Estimare: cam 1 oră la fiecare închidere de lună",
+      "lesson": 2,
+      "course": "La curs, agentul lucrează direct pe fișierul Excel al bugetului și îți arată unde cifrele nu se adună."
+    }
+  ],
+  "rule": "Întreabă întâi dacă firma are un cont de AI aprobat. Altfel, înlocuiește numele cu roluri sau Coleg A, nu lipi salarii, evaluări, date din CV-uri sau oferte confidențiale și oprește din setări antrenarea pe conversații."
+}

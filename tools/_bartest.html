@@ -11,6 +11,7 @@
   f.srcdoc = html;
   await new Promise(r => f.addEventListener('load', r, { once: true }));
   const w = f.contentWindow, d = f.contentDocument;
+  d.documentElement.style.scrollBehavior = 'auto'; // smooth scrolling never advances in headless or hidden pages
   await sl(800);
   const H = d.documentElement.scrollHeight, res = [];
   for (let y = 0; y < H; y += 250) {
