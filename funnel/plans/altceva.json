@@ -1,0 +1,67 @@
+{
+  "of": "birou",
+  "promise": "Cinci sarcini de birou care îți mănâncă săptămâna, de la firul lung din Outlook la raportul pentru șef, cu texte gata de lipit în chat.",
+  "today": {
+    "title": "Încearcă azi: închide firul de e-mailuri care te ține pe loc",
+    "why": "Sigur ai acum în Outlook un fir lung și nerezolvat. În câteva minute afli ce s-a decis și ai răspunsul pregătit.",
+    "prompt": "Ești asistentul meu de birou și mă ajuți să închid un fir lung de e-mailuri. Mai jos e firul copiat din Outlook, de la cel mai vechi la cel mai nou mesaj; numele sunt înlocuite cu roluri (Furnizor, Șef departament, Coleg vânzări). Vreau, în ordinea asta:\n1) ce s-a decis deja, în maximum 5 rânduri;\n2) un tabel Persoană | Ce cere sau propune | Data ultimului mesaj;\n3) întrebările rămase deschise și cine trebuie să răspundă la fiecare;\n4) o ciornă de răspuns din partea mea, sub 150 de cuvinte, care propune o decizie: [ce vreau să obțin].\nNu inventa sume, termene sau angajamente care nu apar în text. Dacă două mesaje se contrazic, spune-mi explicit. Marchează cu „DE VERIFICAT” tot ce ai dedus, nu citit.\n\nFirul:\n[lipește aici firul]"
+  },
+  "tasks": [
+    {
+      "title": "Firul de 40 de e-mailuri pe care trebuie să-l închizi",
+      "pain": "Citești de la coadă la cap un fir din Outlook cu șase oameni în CC ca să afli ce s-a decis și ce se așteaptă de la tine.",
+      "give": "Firul copiat din Outlook, cu numele înlocuite cu roluri: Furnizor, Șef departament, Coleg vânzări.",
+      "get": "Ce s-a decis în 5 rânduri, poziția fiecăruia, ce e încă deschis și un răspuns de sub 150 de cuvinte.",
+      "prompt": "Ești asistentul meu de birou și mă ajuți să închid un fir lung de e-mailuri. Mai jos e firul copiat din Outlook, de la cel mai vechi la cel mai nou mesaj; numele sunt înlocuite cu roluri (Furnizor, Șef departament, Coleg vânzări). Vreau, în ordinea asta:\n1) ce s-a decis deja, în maximum 5 rânduri;\n2) un tabel Persoană | Ce cere sau propune | Data ultimului mesaj;\n3) întrebările rămase deschise și cine trebuie să răspundă la fiecare;\n4) o ciornă de răspuns din partea mea, sub 150 de cuvinte, care propune o decizie: [ce vreau să obțin].\nNu inventa sume, termene sau angajamente care nu apar în text. Dacă două mesaje se contrazic, spune-mi explicit. Marchează cu „DE VERIFICAT” tot ce ai dedus, nu citit.\n\nFirul:\n[lipește aici firul]",
+      "check": "Recitește ultimele 2–3 mesaje din fir și verifică fiecare sumă, dată și „am stabilit că” din ciornă față de textul original.",
+      "saves": "Estimare: 20–30 de minute la fiecare fir",
+      "lesson": 4,
+      "course": "La curs, legi AI-ul de e-mail și stabilești ce are voie să citească, ca să nu mai copiezi firul de mână."
+    },
+    {
+      "title": "Din notițele ședinței, lista de acțiuni cu responsabili",
+      "pain": "După ședința pe Teams, notițele rămân în OneNote, iar până vineri nimeni nu mai știe cine ce face și până când.",
+      "give": "Notițele sau transcrierea din Teams, cu participanții trecuți ca roluri (în Word: Înlocuire, nume cu rol).",
+      "get": "Tabel Acțiune | Responsabil | Termen, deciziile separat și un e-mail de follow-up gata de trimis.",
+      "prompt": "Ești coordonatorul de proiect care scrie minuta după ședință. Mai jos sunt notițele mele de la ședința din [data], cu participanții trecuți ca roluri (Șef vânzări, HR, Achiziții). Scoate din ele:\n1) un tabel Nr. | Acțiune (începe cu un verb) | Responsabil | Termen | Depinde de;\n2) deciziile luate, separat de acțiuni;\n3) un e-mail de follow-up către participanți, sub 120 de cuvinte, cu tabelul inclus.\nNu atribui responsabili și nu pune termene care nu apar în notițe: unde lipsesc, scrie „neasignat” sau „fără termen” și adaugă-le într-o listă de întrebări pentru mine. Transformă termenele relative („săptămâna viitoare”) în date calendaristice pornind de la [data] și marchează-le ca deduse. Semnalează formulările vagi de tipul „ne uităm pe asta”.\n\nNotițe:\n[lipește notițele]",
+      "check": "Fiecare responsabil și termen din tabel trebuie să apară în notițe; termenele deduse le confirmi cu omul respectiv înainte să trimiți.",
+      "saves": "Estimare: 20–40 de minute după fiecare ședință",
+      "lesson": 3,
+      "course": "La curs, felul în care scrii minuta devine o rețetă, aceeași după fiecare ședință."
+    },
+    {
+      "title": "Raportul săptămânal pe care îl asamblezi de mână",
+      "pain": "Lunea dimineața aduni cifre din trei fișiere Excel și din e-mailurile echipei, apoi rescrii același text cu alte numere.",
+      "give": "Raportul de săptămâna trecută, cifrele de acum copiate din Excel și 3–4 notițe despre ce s-a întâmplat.",
+      "get": "Raportul în structura ta obișnuită, cu diferențele față de săptămâna trecută și ce trebuie să afle șeful.",
+      "prompt": "Ești analistul care pregătește raportul săptămânal pentru [destinatar, de ex. directorul de departament]. Îți dau trei lucruri: A) raportul de săptămâna trecută, ca model de structură și ton; B) cifrele din săptămâna aceasta, copiate din Excel; C) notițele mele despre ce s-a întâmplat. Scrie raportul nou păstrând exact structura din A, în maximum o pagină. La început pune 3 puncte „ce trebuie să știi”. Pentru fiecare indicator arată valoarea, diferența față de săptămâna trecută și motivul, doar dacă reiese din C. Scrie fiecare calcul în paranteză, ca să-l pot verifica. Nu inventa explicații: unde lipsește motivul, scrie „MOTIV NECUNOSCUT”. La final, listează cifrele care ți se par ciudate.\n\nA) [raportul trecut]\nB) [cifrele]\nC) [notițele]",
+      "check": "Compară fiecare cifră și fiecare diferență din raport cu fișierul Excel sursă; calculele din paranteze le refaci în Excel.",
+      "saves": "Estimare: cam o oră pe săptămână",
+      "lesson": 6,
+      "course": "La curs, raportul se pregătește singur lunea dimineața, din fișierele tale, iar tu doar îl verifici."
+    },
+    {
+      "title": "Aceleași întrebări de la colegi, același răspuns corect",
+      "pain": "Răspunzi pe Teams de zece ori pe lună la „cum fac decontul?” sau „cui trimit referatul?”, de fiecare dată puțin altfel.",
+      "give": "Procedura internă de pe intranet sau SharePoint și întrebarea colegului, fără numele lui.",
+      "get": "Un răspuns scurt pentru Teams, cu pașii, capitolul din procedură și ce nu acoperă procedura.",
+      "prompt": "Ești colegul de la [departament: HR / Administrativ / Achiziții] care răspunde la întrebările interne. Răspunzi doar pe baza procedurii de mai jos, documentul oficial al firmei. Pentru întrebarea colegului scrie:\n1) un răspuns pentru Teams, sub 80 de cuvinte, prietenos și direct;\n2) pașii numerotați, dacă sunt mai mult de doi;\n3) capitolul sau articolul din procedură pe care te bazezi.\nDacă procedura nu acoperă situația, scrie clar „PROCEDURA NU SPUNE” și nu completa din cunoștințe generale sau din legislație. Nu inventa termene, plafoane sau formulare. Semnalează dacă procedura ți se pare depășită sau contradictorie.\n\nProcedura:\n[lipește textul procedurii]\n\nÎntrebarea:\n[lipește întrebarea, fără numele colegului]",
+      "check": "Deschide capitolul citat și confirmă că răspunsul spune exact același lucru; orice termen sau plafon îl compari cu procedura aprobată.",
+      "saves": "Estimare: 5–10 minute la fiecare întrebare",
+      "lesson": 1,
+      "course": "La curs, asistentul ține minte procedura, așa că îi dai doar întrebarea colegului."
+    },
+    {
+      "title": "Exportul încâlcit din Excel, rezumat pentru șef",
+      "pain": "Exportul din ERP sau CRM vine cu sute de rânduri, coloane goale și coduri, iar șeful vrea „pe scurt, cum stăm” până la prânz.",
+      "give": "Capul de tabel și 50–100 de rânduri din export, fără nume de clienți, plus întrebarea șefului.",
+      "get": "Ce înseamnă fiecare coloană, pașii de curățare cu formule, pivotul de făcut și apoi 5 rânduri pentru șef.",
+      "prompt": "Ești analistul care face ordine într-un export din [sistem: ERP / CRM / platforma de ticketing]. Mai jos e capul de tabel și un eșantion de rânduri copiate din Excel; clienții sunt înlocuiți cu Client A, Client B. Șeful vrea să afle: [întrebarea, de ex. ce comenzi sunt întârziate și la cine]. Dă-mi:\n1) un tabel Coloană | Ce crezi că înseamnă | Cât de sigur ești;\n2) pașii de curățare în Excel (filtre, duplicate, formule), cu formulele scrise exact, separate prin „;”;\n3) tabelul pivot de făcut: rânduri, coloane, valori.\nNu calcula totaluri din eșantion și nu trage concluzii despre tot fișierul. După ce îți lipesc rezultatul pivotului, scrie 5 rânduri de rezumat pentru șef, numai cu cifre din pivot.\n\nDate:\n[lipește capul de tabel și rândurile]",
+      "check": "Compară totalul din pivot cu totalul din sistemul sursă și verifică pe 3–4 rânduri că ai înțeles corect coloanele neclare.",
+      "saves": "Estimare: 30–60 de minute la fiecare export",
+      "lesson": 2,
+      "course": "La curs, agentul lucrează pe tot fișierul și îți face și pivotul, nu doar pașii."
+    }
+  ],
+  "rule": "Întreabă întâi dacă firma are un cont de AI aprobat, de exemplu Copilot în Microsoft 365. Altfel, scrie Persoana A în loc de nume, șterge CNP-urile, salariile și datele clienților și oprește din setări antrenarea pe conversații."
+}

@@ -1,0 +1,24 @@
+<!doctype html><html><body style="margin:0">
+<iframe id="f" width="390" height="844" style="border:0"></iframe>
+<pre id="out">running</pre>
+<script>
+// Test harness (headless Edge --dump-dom or a hidden pane): loads index.html with a timer-based requestAnimationFrame
+// (hidden/headless pages never fire rAF), scrolls it at phone size and records where the sticky bar shows.
+(async () => {
+  const f = document.getElementById('f'), sl = ms => new Promise(r => setTimeout(r, ms));
+  let html = await (await fetch('../index.html', { cache: 'no-store' })).text();
+  html = html.replace('<head>', '<head><base href="/"><script>window.requestAnimationFrame = cb => setTimeout(() => cb(performance.now()), 16);<\/script>');
+  f.srcdoc = html;
+  await new Promise(r => f.addEventListener('load', r, { once: true }));
+  const w = f.contentWindow, d = f.contentDocument;
+  await sl(800);
+  const H = d.documentElement.scrollHeight, res = [];
+  for (let y = 0; y < H; y += 250) {
+    w.scrollTo(0, y); await sl(150);
+    const sec = [...d.querySelectorAll('main > section, footer')].find(s => { const r = s.getBoundingClientRect(); return r.top <= 422 && r.bottom > 422; });
+    const nav = d.getElementById('nav').classList;
+    res.push((sec ? sec.id.slice(0, 5) : '?') + (d.getElementById('stickyBar').classList.contains('show') ? '#' : '.') + (nav.contains('bar-on') ? 'h' : '') + (nav.contains('floating') ? 'f' : ''));
+  }
+  document.getElementById('out').textContent = 'W=' + d.documentElement.scrollWidth + ' ' + res.join(' ');
+})();
+</script></body></html>

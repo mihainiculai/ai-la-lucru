@@ -1,0 +1,14 @@
+# screenshots, old versions and one-off patch scripts / backups
+shots/
+versions/
+tools/*
+!tools/snap.py
+!tools/embed_plans.py
+!tools/_bartest.html
+
+
+__pycache__/
+.DS_Store
+Thumbs.db
+# private notes about the owner's other business (kept locally)
+funnel/research/owner_real_cases.md

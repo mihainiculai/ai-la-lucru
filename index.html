@@ -1,0 +1,1626 @@
+<!doctype html>
+<html lang="ro" data-main="petrol-deep">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>AI la lucru: curs live de AI pentru profesioniști</title>
+<meta name="description" content="Zece sesiuni live în 5 săptămâni, cu doi ingineri de la Adobe. Teme cu feedback scris și un proiect pornit din munca ta de zi cu zi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Tokens
+   ========================================================= */
+:root {
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px;
+  --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px;
+
+  --d-press: 100ms; --d-hover: 180ms; --d-panel: 320ms; --d-page: 500ms; --d-hero: 800ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0, 1);
+  --ease-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring-soft: cubic-bezier(0.34, 1.20, 0.64, 1);
+  --stagger: 60ms;
+
+  --r-s: 8px; --r-m: 12px; --r-l: 20px; --r-pill: 999px;
+
+  /* Petrol & brass */
+  --bg: #F7F3EC; --surface: #ECE6DA; --card: #FFFFFF;
+  --text: #0F1C24; --text-2: #4C5A63;
+  --main: #134E5E;
+  --accent: var(--main); --on-accent: #FFFFFF;
+  --fill: #E3B566; --hl: #F1DDB4;
+  --band: #0F1C24; --band-text: #F4EFE6; --band-text-2: #B5BFC6; --band-accent: #E3B566; --band-on: #0F1C24;
+  --success: #2B7A3B; --error: #B3261E;
+  --line: color-mix(in srgb, var(--text) 11%, transparent);
+  --control-line: color-mix(in srgb, var(--text) 55%, transparent);
+
+  --font-display: "Newsreader", Georgia, serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+
+  --nav-h: 64px;
+  --fs-xs: 13px; --fs-s: 15px; --fs-m: 16px; --fs-l: 18px;
+  --bar-h: 80px;
+}
+
+/* =========================================================
+   Reset
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-feature-settings: "kern" 1, "liga" 1, "calt" 1; font-optical-sizing: auto; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--nav-h) + var(--sp-4)); scroll-padding-bottom: calc(var(--bar-h) + var(--sp-6)); }
+body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 var(--font-body); overflow-x: clip; }
+@media (min-width: 900px) { body { font-size: var(--fs-l); } :root { --fs-xs: 14px; --fs-s: 16px; --fs-m: 18px; --fs-l: 20px; } }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+p { text-wrap: pretty; }
+@media (max-width: 599px) { p { text-wrap: wrap; } }
+ul, ol { padding: 0; list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+img, svg { display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+[tabindex="-1"]:focus { outline: none; }
+.sticky-bar :focus-visible { outline-color: var(--main); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: fixed; top: var(--sp-2); left: var(--sp-2); z-index: 60; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-m); background: var(--accent); color: var(--on-accent); transform: translateY(-200%); transition: transform var(--d-hover) var(--ease-standard); }
+.skip:focus { transform: none; }
+.nw { white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+}
+html:active-view-transition-type(swap)::view-transition-old(root), html:active-view-transition-type(swap)::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+.nav .logo { view-transition-name: brand; }
+html:active-view-transition-type(swap) .nav .logo { view-transition-name: none; }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: var(--d-panel); animation-timing-function: var(--ease-standard); }
+
+
+/* =========================================================
+   Section themes (all from the Petrol & brass family)
+   Every component reads these variables, so it adapts per section.
+   ========================================================= */
+[data-theme] {
+  background: var(--sec-bg); color: var(--text);
+  --line: color-mix(in srgb, var(--text) 12%, transparent);
+  --control-line: color-mix(in srgb, var(--text) 55%, transparent);
+}
+[data-theme="cream"]  { --sec-bg: #F7F3EC; --surface: #ECE6DA; --card: #FFFFFF; --text: #0F1C24; --text-2: #4C5A63; --accent: var(--main); --on-accent: #FFFFFF; --hl: #F1DDB4; --success: #2B7A3B; --error: #B3261E; }
+[data-theme="white"]  { --sec-bg: #FFFFFF; --surface: #F1ECE3; --card: #F7F3EC; --text: #0F1C24; --text-2: #4C5A63; --accent: var(--main); --on-accent: #FFFFFF; --hl: #F1DDB4; --success: #2B7A3B; --error: #B3261E; }
+[data-theme="sand"]   { --sec-bg: #F2E5CC; --surface: #E7D5B2; --card: #FFFBF3; --text: #0F1C24; --text-2: #4D5452; --accent: var(--main); --on-accent: #FFFFFF; --hl: #E9C988; --success: #2B7A3B; --error: #B3261E; }
+[data-theme="mist"]   { --sec-bg: color-mix(in srgb, var(--main) 11%, #FFFFFF); --surface: color-mix(in srgb, var(--main) 20%, #FFFFFF); --card: #FFFFFF; --text: #0F1C24; --text-2: #44555C; --accent: var(--main); --on-accent: #FFFFFF; --hl: #F1DDB4; --success: #2B7A3B; --error: #B3261E; }
+[data-theme="petrol"] { --sec-bg: var(--main); --surface: color-mix(in srgb, #FFFFFF 7%, var(--main)); --card: color-mix(in srgb, #FFFFFF 12%, var(--main)); --text: #F4EFE6; --text-2: color-mix(in srgb, #F4EFE6 88%, var(--main)); --accent: #E3B566; --on-accent: #0F1C24; --hl: #6A5A2E; --success: #9AD8AE; --error: #FFA59E; }
+[data-theme="ink"]    { --sec-bg: #0F1C24; --surface: #1A2A33; --card: #1D2D36; --text: #F4EFE6; --text-2: #B5BFC6; --accent: #E3B566; --on-accent: #0F1C24; --hl: #5C4E2A; --success: #9AD8AE; --error: #FFA59E; }
+
+[data-theme="ink"] .logo-mark::after, [data-theme="petrol"] .logo-mark::after { background: var(--sec-bg); }
+/* Hero portraits pick up colour */
+.hero-photos .photo-box, .founders-mini .photo-box, .founder .photo-box { background: color-mix(in srgb, var(--accent) 14%, var(--sec-bg)); }
+
+
+/* Petrol with warm surroundings: same petrol, warm neutrals around it */
+html[data-main="petrol-warm"], html[data-main="petrol-deep"] { --band: #1C1E1D; }
+html[data-main="petrol-deep"] { --main: #1B4651; }
+html[data-main="petrol-warm"] [data-theme="cream"], html[data-main="petrol-warm"] [data-theme="white"], html[data-main="petrol-warm"] [data-theme="sand"], html[data-main="petrol-warm"] [data-theme="mist"],
+html[data-main="petrol-deep"] [data-theme="cream"], html[data-main="petrol-deep"] [data-theme="white"], html[data-main="petrol-deep"] [data-theme="sand"], html[data-main="petrol-deep"] [data-theme="mist"] { --text: #191F21; --text-2: #4F595B; }
+html[data-main="petrol-warm"] [data-theme="mist"], html[data-main="petrol-deep"] [data-theme="mist"] { --sec-bg: color-mix(in srgb, var(--main) 10%, #F7F3EC); --surface: color-mix(in srgb, var(--main) 18%, #F7F3EC); }
+html[data-main="petrol-warm"] [data-theme="ink"], html[data-main="petrol-deep"] [data-theme="ink"] { --sec-bg: #141B1C; --surface: #1C2627; --card: #212C2E; --text-2: #BEC2BD; }
+html[data-main="petrol-warm"] body, html[data-main="petrol-deep"] body { color: #191F21; }
+html[data-main="petrol-warm"] [data-theme="petrol"], html[data-main="petrol-deep"] [data-theme="petrol"] { --surface: color-mix(in srgb, #F7F3EC 7%, var(--main)); --card: color-mix(in srgb, #F7F3EC 12%, var(--main)); }
+html[data-main="petrol-deep"] [data-theme="mist"] { --sec-bg: color-mix(in srgb, var(--main) 8%, #F7F3EC); --surface: color-mix(in srgb, var(--main) 16%, #F7F3EC); }
+/* Cards are white; inner fills are a pale petrol, not another beige */
+html[data-main="petrol-deep"] [data-theme="cream"], html[data-main="petrol-deep"] [data-theme="sand"] { --card: #FFFFFF; --surface: color-mix(in srgb, var(--main) 6%, #FFFFFF); --line: color-mix(in srgb, var(--text) 9%, transparent); }
+html[data-main="petrol-deep"] [data-theme="white"] { --surface: color-mix(in srgb, var(--main) 6%, #FFFFFF); }
+.lift-card { box-shadow: 0 1px 2px rgb(20 40 46 / 0.04), 0 12px 28px -16px rgb(20 40 46 / 0.22); }
+html[data-main="petrol-warm"] .footer, html[data-main="petrol-deep"] .footer { border-top: 1px solid color-mix(in srgb, #F7F3EC 12%, transparent); }
+
+/* Bottle green: warm the whole system to match (art director's tokens) */
+
+
+/* Scroll-in motion (only when JS runs; never for reduced motion) */
+.js [data-reveal].lift { opacity: 0; transform: translateY(16px); }
+.js [data-reveal].lift.in { opacity: 1; transform: none; transition: opacity var(--d-page) var(--ease-decelerate), transform var(--d-page) var(--ease-decelerate); transition-delay: calc(var(--i, 0) * var(--stagger)); }
+.js .step[data-reveal] .n { transform: scale(0.6); }
+.js .step[data-reveal].in .n { transform: none; transition: transform var(--d-panel) var(--ease-spring); transition-delay: calc(var(--i, 0) * var(--stagger) + 160ms); }
+@media print { .js [data-reveal] { opacity: 1 !important; transform: none !important; } }
+
+/* =========================================================
+   Primitives
+   ========================================================= */
+.stack { display: flex; flex-direction: column; gap: var(--gap, var(--sp-4)); }
+.cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap, var(--sp-3)); }
+.wrap { width: min(100% - 2 * var(--sp-5), 1200px); margin-inline: auto; }
+.section { padding-block: var(--sp-10); }
+@media (min-width: 900px) { .wrap { width: min(100% - 2 * var(--sp-10), 1200px); } .section { padding-block: var(--sp-16); } }
+
+.display { font-family: var(--font-display); font-weight: 500; letter-spacing: -0.025em; line-height: 1.06; text-wrap: balance; }
+.h1 { font-size: clamp(40px, 5.2vw + 20px, 64px); letter-spacing: -0.03em; }
+.h2 { font-size: clamp(28px, 3.4vw, 44px); }
+.h3 { font-family: var(--font-body); font-size: clamp(18px, 1.6vw, 21px); font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }
+.lede { font-size: clamp(17px, 1.5vw, 20px); color: var(--text-2); max-width: 56ch; }
+.muted { color: var(--text-2); }
+.small { font-size: var(--fs-m); }
+.head { margin-bottom: var(--sp-6); }
+@media (min-width: 900px) { .head { margin-bottom: var(--sp-8); } }
+
+.btn { --btn-bg: var(--accent); --btn-fg: var(--on-accent); display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: 48px; padding: var(--sp-3) var(--sp-6); border-radius: var(--r-pill); background: var(--btn-bg); color: var(--btn-fg); font-weight: 650; font-size: var(--fs-m); line-height: 1.2; text-align: center; text-decoration: none; transition: transform var(--d-press) var(--ease-standard), background var(--d-hover) var(--ease-standard), box-shadow var(--d-hover) var(--ease-standard); }
+.btn:hover { background: color-mix(in srgb, var(--btn-bg) 86%, #000); }
+.btn:active { transform: scale(0.97); }
+.btn.ghost { --btn-bg: transparent; --btn-fg: var(--text); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 35%, transparent); }
+.btn.ghost:hover { background: color-mix(in srgb, var(--text) 6%, transparent); box-shadow: inset 0 0 0 1.5px var(--text); }
+.btn.sm { min-height: 44px; padding: var(--sp-2) var(--sp-5); font-size: var(--fs-m); }
+.btn[aria-disabled="true"] { opacity: 0.7; cursor: progress; }
+
+.card { background: var(--card); border-radius: var(--r-l); box-shadow: 0 0 0 1px var(--line); }
+.photo-box { border-radius: var(--r-l); background: var(--surface); display: grid; place-items: center; box-shadow: inset 0 0 0 1px var(--line); }
+.photo-box span { font-family: var(--font-display); color: color-mix(in srgb, var(--text) 45%, var(--surface)); }
+.check { flex: none; width: 20px; height: 20px; color: var(--accent); margin-top: var(--sp-1); }
+
+.tabs { display: flex; gap: var(--sp-1); padding: var(--sp-1); border-radius: var(--r-pill); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.tab { flex: 1 1 auto; min-height: 44px; padding: var(--sp-2) var(--sp-4); border-radius: var(--r-pill); font-size: var(--fs-m); font-weight: 600; color: var(--text-2); white-space: nowrap; transition: background var(--d-hover) var(--ease-standard), color var(--d-hover) var(--ease-standard); }
+.tab[aria-selected="true"] { background: var(--accent); color: var(--on-accent); }
+/* Sliding selection: one ink shape glides between tabs instead of each tab repainting */
+.has-ink { position: relative; isolation: isolate; }
+.has-ink > .tab { position: relative; z-index: 1; }
+.has-ink > .tab[aria-selected="true"] { background: transparent; }
+.ink { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; background: var(--accent); }
+.ink.ready { transition: transform var(--d-panel) var(--ease-spring-soft), width var(--d-panel) var(--ease-standard), height var(--d-panel) var(--ease-standard); }
+.week .ink { background: color-mix(in srgb, var(--accent) 10%, transparent); border-radius: var(--r-m); }
+.has-ink > .wday { position: relative; z-index: 1; }
+.has-ink > .wday[aria-pressed="true"] { background: transparent; box-shadow: none; }
+
+/* =========================================================
+   NAV: bar at the top, floating pill once you scroll
+   ========================================================= */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 40; padding: 0; transition: padding var(--d-panel) var(--ease-standard); }
+.nav-inner { margin: 0 auto; width: 100%; max-width: 100%; height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: 0 max(var(--sp-5), env(safe-area-inset-right)) 0 max(var(--sp-5), env(safe-area-inset-left)); background: transparent; border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent); border-radius: 0; transition: max-width var(--d-panel) var(--ease-standard), height var(--d-panel) var(--ease-standard), border-radius var(--d-panel) var(--ease-standard), box-shadow var(--d-panel) var(--ease-standard), background var(--d-panel) var(--ease-standard), padding var(--d-panel) var(--ease-standard), border-color var(--d-panel) var(--ease-standard); }
+.nav.floating { padding: var(--sp-2) var(--sp-3) 0; }
+@media (min-width: 900px) { .nav:not(.floating) .nav-inner { padding-inline: max(var(--sp-10), calc((100% - 1200px) / 2)); } }
+.nav.floating .nav-inner { max-width: 840px; height: 56px; border-radius: var(--r-pill); border-color: transparent; background: color-mix(in srgb, #FFFFFF 96%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 0 0 1px var(--line), 0 12px 32px -20px color-mix(in srgb, var(--text) 45%, transparent); padding: 0 var(--sp-2) 0 var(--sp-5); }
+.logo { font-family: var(--font-display); font-weight: 600; font-size: 22px; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: var(--sp-2); white-space: nowrap; text-decoration: none; }
+.logo-mark { flex: none; width: 28px; height: 28px; border-radius: var(--r-s); background: var(--accent); position: relative; overflow: hidden; }
+.logo-mark::after { content: ""; position: absolute; inset: 8px 8px 8px 12px; border-radius: 2px; background: var(--fill); }
+.nav-links { display: none; gap: var(--sp-8); font-size: var(--fs-m); }
+.nav-links a { text-decoration: none; position: relative; padding: var(--sp-3) 0; }
+.nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--sp-2); height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--d-hover) var(--ease-standard); }
+.nav-links a:hover::after { transform: scaleX(1); }
+@media (min-width: 900px) { .nav-links { display: flex; } .nav-inner { padding: 0 var(--sp-10); } }
+
+/* =========================================================
+   HERO A
+   ========================================================= */
+.hero { padding-top: calc(var(--nav-h) + var(--sp-8)); padding-bottom: var(--sp-10); }
+.hero-grid { display: grid; gap: var(--sp-8); align-items: center; }
+.hero .cluster .btn { flex: 1 1 auto; }
+.facts { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-5); font-size: var(--fs-m); color: var(--text-2); font-variant-numeric: tabular-nums; }
+.facts strong { color: var(--text); font-weight: 650; }
+.founders-mini { display: flex; flex-direction: column; gap: var(--sp-3); }
+.founders-mini .who { display: flex; align-items: center; gap: var(--sp-3); flex: 1; min-width: 0; line-height: 1.35; }
+.founders-mini .photo-box { flex: none; width: 44px; height: 44px; border-radius: 50%; }
+.founders-mini .photo-box span { font-size: var(--fs-l); }
+.founders-mini b { display: block; font-size: var(--fs-m); }
+.founders-mini small { display: block; color: var(--text-2); font-size: var(--fs-s); }
+.hero-photos { display: none; }
+.split .word { display: inline-block; }
+.js .split:not(.is-in) .word { transform: translateY(0.25em); }
+.split.is-in .word { transform: none; transition: transform var(--d-hero) var(--ease-decelerate); transition-delay: calc(var(--w) * var(--stagger)); }
+/* The one hero moment: after the words land, a brass marker underlines who teaches */
+.split .mark { background-image: linear-gradient(color-mix(in srgb, var(--fill) 75%, transparent), color-mix(in srgb, var(--fill) 75%, transparent)); background-repeat: no-repeat; background-position: 0 90%; background-size: 0% 0.3em; -webkit-box-decoration-break: slice; box-decoration-break: slice; }
+.split.is-in .mark { background-size: 100% 0.3em; transition: background-size var(--d-hero) var(--ease-standard) calc(var(--d-hero) + 200ms); }
+@media (min-width: 900px) {
+  .hero { padding-top: calc(var(--nav-h) + var(--sp-16)); padding-bottom: var(--sp-16); }
+  .hero-grid { grid-template-columns: 1.15fr 1fr; gap: var(--sp-12); }
+  .hero .cluster .btn { flex: 0 0 auto; }
+  .founders-mini { display: none; }
+  .hero-photos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+  .hero-photos figure { display: flex; flex-direction: column; gap: var(--sp-2); }
+  .hero-photos .photo-box { aspect-ratio: 4 / 5; }
+  .hero-photos .photo-box span { font-size: 64px; }
+  .hero-photos figcaption { font-size: var(--fs-m); line-height: 1.35; font-weight: 600; }
+  .hero-photos figcaption b { display: block; font-size: var(--fs-m); }
+}
+
+/* =========================================================
+   WHO IT'S FOR
+   ========================================================= */
+.fit { display: grid; gap: var(--sp-3); }
+.fit > div { padding: var(--sp-4) var(--sp-5); border-radius: var(--r-l); }
+.fit .yes { background: var(--card); box-shadow: 0 1px 2px rgb(20 40 46 / 0.04), 0 12px 28px -16px rgb(20 40 46 / 0.22); }
+.fit .yes h3 { color: var(--accent); }
+.fit .yes .check { width: 24px; height: 24px; padding: 4px; margin-top: 0; border-radius: 50%; background: color-mix(in srgb, var(--accent) 10%, var(--card)); }
+.fit .no { background: transparent; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 14%, transparent); }
+.fit .no .check { width: 24px; height: 24px; padding: 5px; margin-top: 0; }
+.fit ul { display: flex; flex-direction: column; }
+.fit li { text-wrap: pretty; display: flex; gap: var(--sp-3); padding: var(--sp-2) 0; border-top: 1px solid var(--line); font-size: var(--fs-m); line-height: 1.45; }
+.fit .check { flex: none; width: 20px; height: 20px; margin-top: 2px; color: var(--accent); }
+.fit .no .check { color: var(--text-2); }
+.js .fit [data-reveal] .check path { stroke-dasharray: 30; stroke-dashoffset: 30; }
+.js .fit [data-reveal].in .check path { stroke-dashoffset: 0; transition: stroke-dashoffset var(--d-page) var(--ease-standard); transition-delay: calc(var(--i, 0) * var(--stagger) + 200ms + var(--k, 0) * 90ms); }
+.fit .no li { color: var(--text-2); }
+.fit h3 { padding-bottom: var(--sp-2); }
+@media (min-width: 768px) {
+  .fit { grid-template-columns: 1fr 1fr; gap: 0 var(--sp-6); align-items: start; }
+  .fit > div { padding: var(--sp-8); }
+  .fit li { padding: var(--sp-4) 0; font-size: var(--fs-m); }
+  .fit h3 { padding-bottom: var(--sp-4); }
+}
+
+/* =========================================================
+   DEMOS
+   ========================================================= */
+.demo-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--sp-1) var(--sp-4); margin-bottom: var(--sp-3); }
+.demo-head h2 { font-family: var(--font-display); font-size: clamp(24px, 3vw, 40px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.1; text-wrap: balance; }
+.lab-cta { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-top: var(--sp-3); padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-5); border-radius: var(--r-pill); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-m); }
+.lab-cta.nudge { animation: nudge var(--d-hero) var(--ease-spring-soft); }
+@keyframes nudge { 30% { box-shadow: inset 0 0 0 2px var(--accent); transform: scale(1.015); } }
+@media (max-width: 599px) { .lab-cta { padding: 0; background: none; box-shadow: none; } .lab-cta p { display: none; } .lab-cta .btn { width: 100%; } }
+.plan-dlg { border: 0; padding: 0; width: min(100% - 2 * var(--sp-4), 480px); max-height: calc(100dvh - 2 * var(--sp-4)); border-radius: var(--r-l); background: var(--sec-bg); color: var(--text); box-shadow: 0 24px 64px -24px rgb(0 0 0 / 0.55); overflow: auto; }
+.plan-dlg::backdrop { background: rgb(15 28 36 / 0.55); }
+html:has(.plan-dlg[open]) { overflow: hidden; }
+html { scrollbar-gutter: stable; }
+@media (min-width: 600px) { .plan-dlg { position: fixed; inset: 0; margin: auto; height: fit-content; } }
+.plan-dlg { overscroll-behavior: contain; transition: translate var(--d-panel) var(--ease-decelerate), max-height var(--d-panel) var(--ease-decelerate); }
+.plan-dlg[open] { animation: dlg-in var(--d-panel) var(--ease-decelerate); }
+.plan-dlg.closing { animation: dlg-out var(--d-hover) var(--ease-accelerate) forwards; }
+.plan-dlg.closing::backdrop { animation: fade-out var(--d-hover) var(--ease-accelerate) forwards; }
+@keyframes dlg-out { to { opacity: 0; transform: translateY(12px) scale(0.98); } }
+@keyframes fade-out { to { opacity: 0; } }
+.dlg-grab { display: none; }
+.plan-dlg[open]::backdrop { animation: fade-in var(--d-panel) var(--ease-decelerate); }
+@keyframes dlg-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } }
+@keyframes fade-in { from { opacity: 0; } }
+.plan-form { position: relative; display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-6) var(--sp-5) var(--sp-5); }
+@media (min-width: 600px) { .plan-form { padding: var(--sp-8); } }
+.dlg-title:focus { outline: none; }
+.dlg-x { position: absolute; top: var(--sp-2); right: var(--sp-2); width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--text-2); }
+.dlg-x:hover { background: var(--line); color: var(--text); }
+.dlg-x svg { width: 20px; height: 20px; }
+.dlg-title { font-size: clamp(26px, 3vw, 32px); padding-right: var(--sp-10); }
+.dlg-field { display: flex; flex-direction: column; gap: var(--sp-1); }
+.dlg-field label { font-size: var(--fs-s); font-weight: 650; }
+.dlg-input { width: 100%; min-height: 48px; padding: var(--sp-3) var(--sp-4); border: 0; border-radius: var(--r-m); background: var(--card); box-shadow: inset 0 0 0 1.5px var(--control-line); font-size: var(--fs-m); transition: box-shadow var(--d-hover) var(--ease-standard); }
+.dlg-input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+.dlg-input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--error); }
+.dlg-input[aria-invalid="true"]:focus { box-shadow: inset 0 0 0 2px var(--error), 0 0 0 3px var(--sec-bg), 0 0 0 5px var(--accent); }
+.dlg-input::placeholder { color: color-mix(in srgb, var(--text-2) 65%, var(--card)); opacity: 1; }
+.dlg-err { font-size: var(--fs-xs); font-weight: 600; color: var(--error); }
+.dlg-err:not(:empty) { animation: show-in var(--d-hover) var(--ease-decelerate) both; }
+#demoNote:not([hidden]), #phoneTick:not([hidden]), #dlgProf:not([hidden]) { animation: show-in var(--d-panel) var(--ease-decelerate) both; }
+.dlg-err:empty { display: none; }
+.dlg-err[aria-live]:empty { display: block; min-height: 0; }
+.dlg-fine { font-size: var(--fs-xs); color: var(--text-2); }
+.dlg-opt { font-weight: 500; color: var(--text-2); }
+.dlg-buy { font-size: var(--fs-s); padding-top: var(--sp-3); border-top: 1px solid var(--line); }
+.dlg-fine a, .dlg-buy a { display: inline-block; padding-block: var(--sp-3); margin-block: calc(-1 * var(--sp-3)); }
+.lab-actions { display: flex; align-items: center; gap: var(--sp-4); flex: none; }
+.lab-actions .btn { white-space: nowrap; }
+.lab-cta p { min-width: 0; }
+.lab-buy { font-size: var(--fs-s); font-weight: 600; color: var(--text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); text-underline-offset: 4px; white-space: nowrap; }
+@media (max-width: 599px) { .lab-actions { flex-direction: column; align-items: stretch; gap: var(--sp-2); } .lab-buy { text-align: center; min-height: 32px; display: grid; place-items: center; } }
+.dlg-tick[hidden] { display: none; }
+.dlg-tick { display: flex; gap: var(--sp-3); align-items: flex-start; font-size: var(--fs-s); cursor: pointer; }
+.dlg-tick input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--main); }
+.dlg-prof legend { font-size: var(--fs-s); font-weight: 650; margin-bottom: var(--sp-2); padding: 0; }
+.dlg-prof { border: 0; padding: 0; margin: 0; min-width: 0; }
+.dlg-chips { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.dlg-chips label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sp-4); border-radius: var(--r-pill); background: var(--card); box-shadow: inset 0 0 0 1.5px var(--control-line); font-size: var(--fs-m); font-weight: 600; cursor: pointer; transition: background var(--d-hover) var(--ease-standard), color var(--d-hover) var(--ease-standard); }
+.dlg-chips input { position: absolute; opacity: 0; pointer-events: none; }
+.dlg-chips label:has(input:checked) { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.dlg-chips label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.not-ready { margin-top: var(--sp-3); }
+.price-card .not-ready { text-align: left; }
+.not-ready .text-btn { text-wrap: balance; }
+.text-btn { text-align: inherit; min-height: 44px; font-size: var(--fs-m); font-weight: 600; color: var(--text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); text-underline-offset: 4px; }
+.text-btn:hover { text-decoration-color: var(--accent); }
+@media (max-width: 599px) {
+  .plan-dlg { width: 100%; max-width: 100%; margin: auto 0 0; border-radius: var(--r-l) var(--r-l) 0 0; padding-bottom: env(safe-area-inset-bottom); }
+  .plan-dlg[open] { animation: sheet-in var(--d-panel) var(--ease-decelerate); }
+  .plan-dlg.closing { animation: sheet-out var(--d-panel) var(--ease-accelerate) forwards; }
+  @keyframes sheet-out { to { transform: translateY(100%); } }
+  .plan-dlg { transition: transform var(--d-panel) var(--ease-standard); }
+  .dlg-grab { display: block; position: absolute; top: 0; left: 0; right: 56px; height: 48px; touch-action: none; cursor: grab; z-index: 1; }
+  .dlg-grab::before { content: ""; position: absolute; top: var(--sp-2); left: calc(50% + 28px); width: 40px; height: 4px; margin-left: -20px; border-radius: var(--r-pill); background: var(--control-line); }
+  .plan-form { padding-top: var(--sp-10); }
+  @keyframes sheet-in { from { transform: translateY(100%); } }
+}
+.demo-note { font-size: var(--fs-m); color: var(--text-2); margin: calc(-1 * var(--sp-2)) 0 var(--sp-3); }
+.change { font-size: var(--fs-m); text-decoration: underline; text-underline-offset: 3px; color: var(--text-2); min-height: 44px; }
+.demo-body { view-transition-name: demo-body; }
+
+.picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); }
+.opt { display: flex; align-items: flex-start; gap: var(--sp-3); text-align: left; padding: var(--sp-4); min-height: 76px; border-radius: var(--r-m); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow var(--d-hover) var(--ease-standard), transform var(--d-press) var(--ease-standard); }
+.opt:hover { box-shadow: inset 0 0 0 1.5px var(--control-line); background: color-mix(in srgb, var(--text) 6%, var(--card)); }
+.opt:active { transform: scale(0.98); }
+.opt .dot { flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--control-line); transition: box-shadow var(--d-hover) var(--ease-standard); }
+.opt[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+.opt[aria-pressed="true"] .dot { box-shadow: inset 0 0 0 6px var(--accent); }
+.opt b { display: block; font-size: var(--fs-m); font-weight: 650; }
+.opt small { display: block; font-size: var(--fs-s); color: var(--text-2); line-height: 1.35; }
+.opt.wide { grid-column: 1 / -1; min-height: 60px; }
+.other-row { display: none; gap: var(--sp-2); margin-top: var(--sp-2); }
+.other-row.show { display: flex; animation: show-in var(--d-panel) var(--ease-decelerate) both; }
+@keyframes show-in { from { opacity: 0; transform: translateY(-4px); } }
+.other-row input { flex: 1; min-width: 0; min-height: 48px; padding: var(--sp-2) var(--sp-4); border-radius: var(--r-m); border: 0; background: var(--card); box-shadow: inset 0 0 0 1.5px var(--accent); font-size: var(--fs-m); }
+.other-row input::placeholder { color: var(--text-2); opacity: 1; }
+@media (max-width: 899px) { .opt { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: var(--sp-2); row-gap: 2px; align-content: start; min-height: 0; padding: var(--sp-3); } .opt > span:not(.dot) { display: contents; } .opt small { grid-column: 1 / -1; } }
+@media (min-width: 900px) { .picker { grid-template-columns: repeat(5, minmax(0, 1fr)); } .opt.wide { grid-column: auto; min-height: 76px; } }
+
+.carousel-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-3); }
+.carousel-top .tabs { flex: 1; max-width: 520px; }
+.arrows { display: none; gap: var(--sp-2); }
+.arrow { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--card); box-shadow: inset 0 0 0 1px var(--line); transition: transform var(--d-press) var(--ease-standard); }
+.arrow:active { transform: scale(0.94); }
+.arrow svg { width: 20px; height: 20px; }
+@media (min-width: 900px) { .arrows { display: flex; } }
+.track-clip { position: relative; overflow: hidden; border-radius: var(--r-l); }
+.slide { position: relative; }
+.track { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; align-items: start; gap: var(--sp-4); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; transition: height var(--d-panel) var(--ease-standard); }
+.track::-webkit-scrollbar { display: none; }
+.slide { scroll-snap-align: start; min-width: 0; padding: var(--sp-4); border-radius: var(--r-l); background: var(--sec-bg); box-shadow: inset 0 0 0 1px var(--line); }
+@media (min-width: 900px) { .slide { padding: var(--sp-8); } .track { overflow-x: hidden; } }
+
+.how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-2); margin-bottom: var(--sp-4); }
+.how li { display: flex; flex-direction: column; gap: var(--sp-1); font-size: var(--fs-xs); line-height: 1.3; }
+.how li i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); font-style: normal; font-weight: 650; font-size: var(--fs-xs); color: var(--on-accent); }
+@media (min-width: 900px) { .how { grid-template-columns: repeat(3, auto); justify-content: start; gap: var(--sp-8); margin-bottom: var(--sp-6); } .how li { flex-direction: row; align-items: center; gap: var(--sp-2); font-size: var(--fs-m); } }
+.demo-grid { display: grid; gap: var(--sp-3); }
+@media (min-width: 900px) { .demo-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--sp-8); align-items: start; } }
+
+.ask { font-size: var(--fs-m); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-m); background: var(--surface); }
+.ctx-cards { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.ctx { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; padding: var(--sp-2) var(--sp-4); border-radius: var(--r-pill); font-size: var(--fs-m); background: var(--card); box-shadow: inset 0 0 0 1.5px var(--control-line); transition: background var(--d-hover) var(--ease-standard), box-shadow var(--d-hover) var(--ease-standard), transform var(--d-press) var(--ease-standard); }
+.ctx:active { transform: scale(0.96); }
+.ctx svg { flex: none; width: 16px; height: 16px; transition: transform var(--d-panel) var(--ease-spring); }
+.ctx[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, var(--card)); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.ctx[aria-pressed="true"] svg { transform: rotate(45deg); }
+.letter { padding: var(--sp-4) var(--sp-5); font-size: var(--fs-m); line-height: 1.5; display: flex; flex-direction: column; gap: var(--sp-2); }
+.letter .slot { border-radius: var(--r-s); padding: 0 var(--sp-1); margin: 0 calc(-1 * var(--sp-1)); transition: background var(--d-hero) var(--ease-standard); }
+.letter .slot.fresh { background: var(--hl); }
+.meter { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-xs); color: var(--text-2); padding-bottom: var(--sp-2); border-bottom: 1px solid var(--line); }
+.meter-bar { flex: 1; height: 8px; border-radius: var(--r-pill); background: var(--line); overflow: hidden; }
+.meter-bar i { display: block; height: 100%; background: var(--accent); border-radius: inherit; transform-origin: left; transform: scaleX(0.25); transition: transform var(--d-page) var(--ease-spring-soft); }
+
+.lie-text { padding: var(--sp-4) var(--sp-5); font-size: var(--fs-m); line-height: 1.75; }
+.bad { color: var(--error); text-decoration: underline wavy; text-decoration-thickness: 1.5px; text-underline-offset: 5px; cursor: help; border-radius: var(--sp-1); transition: background var(--d-hover) var(--ease-standard); }
+.bad:hover, .bad:focus-visible, .bad[aria-pressed="true"] { background: color-mix(in srgb, var(--error) 10%, transparent); outline-color: var(--error); }
+.why { padding: var(--sp-4); border-radius: var(--r-m); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font-size: var(--fs-m); display: flex; gap: var(--sp-3); align-items: flex-start; min-height: 72px; }
+.why svg { flex: none; width: 22px; height: 22px; color: var(--error); margin-top: 2px; }
+.why b { display: block; }
+.why, .why svg { transition: color var(--d-hover) var(--ease-standard), box-shadow var(--d-hover) var(--ease-standard); }
+.swap-in { animation: show-in var(--d-panel) var(--ease-decelerate) both; }
+.why.idle, .why.idle svg { color: var(--text-2); }
+
+.agent-def { font-size: var(--fs-m); color: var(--text-2); }
+.on-mouse { display: none; }
+@media (hover: hover) and (pointer: fine) { .on-mouse { display: inline; } .on-touch { display: none; } }
+@media (min-width: 900px) { #s1 .demo-grid { grid-template-columns: 1fr; gap: var(--sp-4); } #s1 .lie-body { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--sp-6); align-items: start; } }
+.stepper { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-2); }
+.stepper li { display: flex; flex-direction: column; gap: var(--sp-1); font-size: var(--fs-xs); line-height: 1.3; color: var(--text-2); min-height: calc(4px + var(--sp-1) + 2.6em); transition: color var(--d-hover) var(--ease-standard); }
+.stepper li::before { content: ""; height: 4px; border-radius: var(--r-pill); background: var(--line); transition: background var(--d-panel) var(--ease-standard); }
+.stepper li.run::before { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+.stepper li.done::before { background: var(--accent); }
+.stepper li.done, .stepper li.run { color: var(--text); }
+.files { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--sp-1); }
+.files span { height: 32px; border-radius: var(--r-s); display: grid; place-items: center; font-size: var(--fs-xs); font-weight: 600; color: var(--text-2); background: var(--card); box-shadow: inset 0 0 0 1px var(--line); font-variant-numeric: tabular-nums; transition: background var(--d-panel) var(--ease-standard), color var(--d-panel) var(--ease-standard); }
+.files span.read { background: color-mix(in srgb, var(--accent) 14%, var(--card)); color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.counter { font-size: var(--fs-s); color: var(--text-2); font-variant-numeric: tabular-nums; }
+.sheet { width: 100%; border-collapse: collapse; font-size: var(--fs-s); font-variant-numeric: tabular-nums; background: var(--card); border-radius: var(--r-m); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
+.sheet th, .sheet td { text-align: left; padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--line); }
+.sheet th { font-weight: 500; color: var(--text-2); font-size: var(--fs-xs); }
+.sheet .r { text-align: right; }
+.sheet .paid { display: none; }
+.sheet tbody tr { transition: opacity var(--d-panel) var(--ease-decelerate); }
+.sheet tbody tr.pending { opacity: 0; }
+.sheet tbody td { transition: color var(--d-panel) var(--ease-decelerate), background-size var(--d-panel) var(--ease-decelerate); }
+.sheet tbody tr.ghost td { color: transparent; background: linear-gradient(var(--line), var(--line)) no-repeat var(--sp-3) center / 60% 10px; }
+.sheet tbody tr.ghost td.r { background-position: right var(--sp-3) center; }
+.sheet tr.flag td { background: color-mix(in srgb, var(--error) 8%, transparent); }
+.sheet .ok { color: var(--success); }
+.sheet .bad-cell { color: var(--error); font-weight: 650; }
+.sheet .sumrow { display: none; }
+.sheet .sumrow td { color: var(--success); }
+.skeleton td span { display: block; height: 8px; border-radius: var(--r-pill); background: var(--line); }
+.skeleton td.r span { margin-left: auto; }
+@media (max-width: 559px) { .sheet .okrow { display: none; } .sheet .sumrow { display: table-row; } }
+@media (min-width: 560px) { .sheet .paid { display: table-cell; } }
+.agent-actions { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); }
+.agent-result { font-size: var(--fs-m);  min-height: 3lh;}
+.agent-result b { color: var(--error); }
+
+
+/* Phone: keep each demo within one screen without cutting the copy */
+@media (max-width: 899px) {
+  .demos.section { padding-block: var(--sp-5); }
+  .demo-head { flex-wrap: nowrap; align-items: flex-start; }
+  .demo-head .change { flex: none; font-size: var(--fs-s); min-height: 44px; margin-top: calc(-1 * var(--sp-3)); }
+  .slide-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .how { display: none; }
+  #carouselStep .tab { padding-inline: var(--sp-2); font-size: var(--fs-s); min-width: 0; }
+  .wide-only { display: none; }
+  .demo-grid { gap: var(--sp-2); }
+  .ctx { font-size: var(--fs-s); padding: var(--sp-2) var(--sp-3); }
+  .letter { font-size: var(--fs-s); padding: var(--sp-3) var(--sp-4); }
+  .price-card { padding: var(--sp-5); }
+}
+
+/* =========================================================
+   HOW IT WORKS
+   ========================================================= */
+.steps { display: grid; gap: var(--sp-5); }
+.step { display: grid; grid-template-columns: 40px 1fr; gap: var(--sp-1) var(--sp-4); align-items: start; }
+.step .n { grid-row: span 2; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-weight: 650; font-variant-numeric: tabular-nums; }
+.step p { color: var(--text-2); font-size: var(--fs-m); }
+.planner { margin-top: var(--sp-8); padding: var(--sp-5); display: flex; flex-direction: column; gap: var(--sp-4); container-type: inline-size; }
+.planner-head { display: flex; flex-direction: column; gap: var(--sp-1); }
+.week { display: grid; grid-template-columns: 32px repeat(7, minmax(0, 1fr)); gap: var(--sp-1); }
+.lanes, .wday { display: grid; grid-template-rows: 24px 44px 44px; gap: var(--sp-1); padding: var(--sp-1); }
+.lane { align-self: center; font-size: var(--fs-xs); font-weight: 650; color: var(--text-2); }
+.wday { border-radius: var(--r-m); text-align: center; transition: background var(--d-hover) var(--ease-standard), box-shadow var(--d-hover) var(--ease-standard), transform var(--d-press) var(--ease-standard); }
+.wday .d { font-size: var(--fs-xs); font-weight: 650; line-height: 24px; color: var(--text-2); }
+.wday:hover { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.wday:active { transform: scale(0.96); }
+.wday[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.week.has-ink .wday[aria-pressed="true"] { background: transparent; }
+.wday[aria-pressed="true"] .d { color: var(--accent); font-weight: 750; }
+.cell { border-radius: var(--r-s); display: grid; place-items: center; font-size: 12px; letter-spacing: -0.01em; font-weight: 650; line-height: 1.1; padding: 0 2px; overflow: hidden; }
+.cell.us { background: var(--accent); color: var(--on-accent); }
+.cell.us.soft { background: color-mix(in srgb, var(--accent) 14%, var(--sec-bg)); color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.cell.you { background: var(--fill); color: #0F1C24; box-shadow: inset 0 0 0 1.5px #8A6A2B; }
+.cell.you.soft { background: color-mix(in srgb, var(--fill) 30%, var(--sec-bg)); box-shadow: inset 0 0 0 1.5px #8A6A2B; }
+.cell.none { background: color-mix(in srgb, var(--text) 5%, transparent); color: var(--text-2); }
+.cell.none::after { content: "–"; }
+.cell.none span { display: none; }
+.week-legend { display: none; font-size: var(--fs-xs); color: var(--text-2); margin-top: calc(-1 * var(--sp-2)); }
+/* Words when the cells are wide enough; one-letter codes plus a legend only in narrow planners (phones) */
+@container (max-width: 559px) { .cell span { display: none; } .cell::after { content: attr(data-s); font-size: var(--fs-xs); } .week-legend { display: block; } }
+.dayinfo { display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2) var(--sp-3); align-items: baseline; padding-top: var(--sp-4); border-top: 1px solid var(--line); min-height: 120px; align-content: start; }
+.dayinfo h4 { grid-column: 1 / -1; font-size: var(--fs-m); font-weight: 650; }
+.dayinfo h4 small { font-size: var(--fs-xs); font-weight: 600; color: var(--accent); margin-left: var(--sp-2); }
+.dayinfo .who { font-size: 12px; font-weight: 650; padding: 2px var(--sp-2); border-radius: var(--r-pill); text-align: center; }
+.dayinfo .who.us { background: var(--accent); color: var(--on-accent); }
+.dayinfo .who.you { background: var(--fill); color: #0F1C24; }
+.dayinfo p { font-size: var(--fs-m); line-height: 1.45; }
+.dayinfo.changed > * { animation: agenda-in var(--d-panel) var(--ease-decelerate) both; }
+.dayinfo.changed > :nth-child(n+4) { animation-delay: 60ms; }
+@keyframes agenda-in { from { opacity: 0; transform: translateY(4px); } }
+.js .planner[data-reveal] .cell { opacity: 0; transform: scale(0.7); }
+.js .planner[data-reveal].in .cell { opacity: 1; transform: none; transition: opacity var(--d-panel) var(--ease-decelerate), transform var(--d-page) var(--ease-spring-soft); transition-delay: calc(240ms + var(--c, 0) * 45ms); }
+@media (min-width: 900px) { .how-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-16); align-items: start; } .planner { margin-top: 0; padding: var(--sp-8); } }
+
+/* =========================================================
+   CURRICULUM: phase tabs, flat lesson rows
+   ========================================================= */
+.phase-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-radius: var(--r-pill); margin-bottom: var(--sp-4); }
+.phase-tabs .tab { border-radius: var(--r-pill); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.2; padding: var(--sp-2) var(--sp-1); min-height: 44px; }
+.phase-tabs .tab small { font-size: var(--fs-xs); font-weight: 650; }
+.lessons { display: grid; gap: var(--sp-3); }
+.prep { display: block; padding: var(--sp-2) var(--sp-4); border-radius: var(--r-m); background: var(--card); box-shadow: inset 3px 0 0 var(--accent), 0 0 0 1px var(--line); font-size: var(--fs-s); line-height: 1.45; color: var(--text-2); }
+.prep b { color: var(--text); font-weight: 650; }
+.lesson { display: flex; flex-direction: column; gap: var(--sp-1); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-l); background: var(--card); box-shadow: 0 1px 2px rgb(20 40 46 / 0.04), 0 12px 28px -16px rgb(20 40 46 / 0.22); }
+.lesson-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
+.lesson .no { font-size: var(--fs-xs); font-weight: 650; color: var(--accent); font-variant-numeric: tabular-nums; }
+.lesson .when { font-size: var(--fs-xs); font-weight: 600; color: var(--text-2); padding: 2px var(--sp-2); border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--line); }
+.lesson h4 { font-size: var(--fs-l); font-weight: 650; line-height: 1.25; letter-spacing: -0.01em; }
+.lesson p { font-size: var(--fs-m); color: var(--text-2); line-height: 1.45; }
+.lesson .outcome { display: flex; gap: var(--sp-2); align-items: flex-start; margin-top: var(--sp-1); padding: var(--sp-2) var(--sp-3); border-radius: var(--r-m); background: color-mix(in srgb, var(--accent) 7%, var(--card)); color: var(--text); font-size: var(--fs-s); }
+.lesson .outcome svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: var(--accent); }
+.lesson .outcome b { font-weight: 650; }
+.narrow-only { display: inline; }
+.wide-only { display: none; }
+.panel-in > * { animation: panel-in var(--d-panel) var(--ease-decelerate) both; }
+.panel-in > :nth-child(2) { animation-delay: 50ms; }
+.panel-in > :nth-child(3) { animation-delay: 100ms; }
+@keyframes panel-in { from { opacity: 0; transform: translateX(var(--dx, 0)) translateY(var(--dy, 8px)); } }
+@media (min-width: 900px) {
+  .phase-tabs { border-radius: var(--r-l); margin-bottom: var(--sp-6); }
+  .phase-tabs .tab { border-radius: var(--r-m); padding: var(--sp-3) var(--sp-2); gap: 2px; }
+  .phase-tabs .tab small { font-size: var(--fs-xs); font-weight: 500; opacity: 0.85; }
+  .phase-tabs .tab > span { font-size: var(--fs-m); font-weight: 650; }
+  .narrow-only { display: none; }
+  .wide-only { display: inline; }
+  .lessons { grid-template-columns: 1fr 1fr; gap: var(--sp-6); align-items: start; }
+  .prep { grid-column: 1 / -1; }
+  .lesson { padding: var(--sp-6); gap: var(--sp-3); }
+  .lesson h4 { font-size: var(--fs-l); }
+  .lesson p { font-size: var(--fs-m); }
+}
+
+/* =========================================================
+   FOUNDERS A
+   ========================================================= */
+.founders { display: grid; gap: var(--sp-6); }
+.founder { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--sp-4); align-items: start; }
+.founder .photo-box { aspect-ratio: 1; }
+.li-link { display: inline-flex; align-items: center; gap: var(--sp-2); color: inherit; text-decoration: none; }
+.li-link svg { width: 16px; height: 16px; color: var(--accent); flex: none; transition: transform var(--d-hover) var(--ease-standard); }
+.li-link:hover { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); text-underline-offset: 4px; }
+.li-link:hover svg { transform: translateY(-1px); }
+.founder .photo-box span { font-size: 32px; }
+.creds { display: flex; flex-direction: column; gap: var(--sp-2); margin-top: var(--sp-2); padding-left: var(--sp-3); border-left: 2px solid color-mix(in srgb, var(--accent) 45%, transparent); font-size: var(--fs-s); font-weight: 500; line-height: 1.3; }
+.creds span { display: block; color: var(--text-2); font-weight: 400; }
+.founder p { color: var(--text-2); font-size: var(--fs-m); margin-top: var(--sp-2); }
+@media (min-width: 900px) { .founders { grid-template-columns: 1fr 1fr; gap: var(--sp-12); } .founder { grid-template-columns: 168px minmax(0, 1fr); gap: var(--sp-6); } .founder .photo-box span { font-size: 56px; } .founder p { font-size: var(--fs-m); } }
+
+/* =========================================================
+   PRICING A
+   ========================================================= */
+.price-grid { display: grid; gap: var(--sp-6); }
+.price-card { border-radius: var(--r-l); padding: var(--sp-6); background: color-mix(in srgb, var(--text) 7%, var(--sec-bg)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 50%, transparent); }
+.price { font-family: var(--font-display); font-size: clamp(44px, 5vw, 60px); letter-spacing: -0.03em; line-height: 1; font-weight: 500; font-variant-numeric: tabular-nums; }
+.price-sub { font-size: var(--fs-m); color: var(--text-2); margin-top: var(--sp-2); }
+.incl { display: flex; flex-direction: column; gap: var(--sp-2); margin: var(--sp-2) 0 0; font-size: var(--fs-m); }
+.price-card .btn { margin-top: var(--sp-4); }
+.incl li { display: flex; gap: var(--sp-3); }
+.incl .check { color: var(--accent); }
+.price-card .btn { width: 100%; }
+.guarantee { display: flex; gap: var(--sp-3); align-items: flex-start; margin-top: var(--sp-4); font-size: var(--fs-m); }
+.guarantee svg { flex: none; width: 22px; height: 22px; color: var(--accent); }
+.guarantee.big { margin-top: var(--sp-2); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-m); background: color-mix(in srgb, var(--text) 6%, var(--sec-bg)); }
+@media (min-width: 900px) { .guarantee.big { margin-top: var(--sp-6); font-family: var(--font-display); font-size: 24px; line-height: 1.3; padding: var(--sp-6); } .guarantee.big svg { width: 32px; height: 32px; } }
+.inline-link { color: inherit; text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); text-underline-offset: 3px; }
+.bonus { color: var(--text); font-weight: 600; }
+.fine { font-size: var(--fs-s); color: var(--text-2); margin-top: var(--sp-3); display: flex; flex-direction: column; gap: var(--sp-1); font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) { .price-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: var(--sp-16); align-items: center; } .price-card { padding: var(--sp-8); } .incl, .guarantee { font-size: var(--fs-m); } }
+
+/* =========================================================
+   TESTIMONIALS B
+   ========================================================= */
+.icon-btn { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-pill); font-size: var(--fs-m); color: var(--text-2); transition: background var(--d-hover) var(--ease-standard); }
+.icon-btn:hover { background: var(--line); color: var(--text); }
+.icon-btn svg { width: 16px; height: 16px; }
+
+/* =========================================================
+   FAQ B
+   ========================================================= */
+.faq-grid { display: grid; gap: var(--sp-5); }
+.acc { border-top: 1px solid var(--line); }
+.acc-item { border-bottom: 1px solid var(--line); }
+.acc-trigger { width: 100%; display: grid; grid-template-columns: 1fr 24px; gap: var(--sp-3); align-items: center; padding: var(--sp-2) 0; min-height: 52px; text-align: left; font-size: var(--fs-m); font-weight: 600; line-height: 1.35; }
+.acc-trigger svg { width: 22px; height: 22px; color: var(--text-2); transition: transform var(--d-panel) var(--ease-standard); }
+.acc-item.open .acc-trigger svg { transform: rotate(180deg); }
+.acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--d-panel) var(--ease-accelerate); }
+.acc-item.open .acc-panel { transition-timing-function: var(--ease-decelerate); }
+.acc-item.open .acc-panel { grid-template-rows: 1fr; }
+.acc-panel > div { overflow: hidden; visibility: hidden; transition: visibility var(--d-panel) var(--ease-standard); }
+.acc-item.open .acc-panel > div { visibility: visible; }
+.acc-panel p { padding: 0 var(--sp-8) var(--sp-4) 0; color: var(--text-2); font-size: var(--fs-m); }
+.person { display: flex; align-items: center; gap: var(--sp-3); padding: var(--sp-4); }
+.person .photo-box { flex: none; width: 48px; height: 48px; border-radius: 50%; }
+.person .photo-box span { font-size: var(--fs-l); }
+.person div { flex: 1; min-width: 0; font-size: var(--fs-m); line-height: 1.35; }
+.person b { display: block; font-size: var(--fs-m); }
+.faq-rest { display: grid; grid-template-rows: 1fr; }
+.faq-rest > div { min-height: 0; }
+.faq-more { display: none; }
+@media (max-width: 599px) {
+  /* phones: heading, 4 questions, "see all", then a one-line contact card */
+  .faq-grid { gap: var(--sp-4); }
+  .faq-grid > .stack { display: contents; }
+  .faq-grid > .stack > h2 { order: 0; }
+  #faq { order: 1; }
+  .faq-more { order: 2; }
+  .faq-grid > .stack > .person { order: 3; }
+  .acc-trigger { min-height: 48px; padding: var(--sp-1) 0; }
+  .faq-rest { grid-template-rows: 0fr; transition: grid-template-rows var(--d-panel) var(--ease-standard); }
+  .faq-rest > div { overflow: hidden; visibility: hidden; transition: visibility var(--d-panel) var(--ease-standard); }
+  #faq.all .faq-rest { grid-template-rows: 1fr; }
+  #faq.all .faq-rest > div { visibility: visible; }
+  .faq-more { display: inline-flex; align-items: center; justify-self: start; gap: var(--sp-1); min-height: 44px; font-size: var(--fs-m); font-weight: 650; color: var(--text); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); text-underline-offset: 4px; }
+  .faq-more svg { width: 18px; height: 18px; transition: transform var(--d-panel) var(--ease-standard); }
+  .faq-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .person { padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4); }
+  .person .photo-box { display: none; }
+  .person div { font-size: var(--fs-s); }
+}
+@media (min-width: 900px) {
+  .faq-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: var(--sp-16); align-items: start; }
+  .person { flex-direction: column; align-items: flex-start; padding: var(--sp-6); }
+  .person .photo-box { width: 80px; height: 80px; }
+  .person .photo-box span { font-size: 30px; }
+  .acc-trigger { font-size: var(--fs-l); min-height: 60px; }
+  .acc-panel p { font-size: var(--fs-m); }
+}
+
+/* =========================================================
+   CLOSING A + sticky bar B
+   ========================================================= */
+.closing { text-align: center; }
+.closing .lede { margin: var(--sp-3) auto var(--sp-6); }
+.signature { margin: var(--sp-6) auto var(--sp-2); width: 200px; color: var(--accent); }
+.signature path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.js .signature:not(.draw) path { stroke-dashoffset: 1; }
+.signature.draw path { stroke-dashoffset: 0; transition: stroke-dashoffset var(--d-hero) var(--ease-standard); }
+.sig-names { font-size: var(--fs-m); color: var(--text-2); }
+.sticky-bar { position: fixed; z-index: 30; left: var(--sp-3); right: var(--sp-3); bottom: calc(var(--sp-3) + env(safe-area-inset-bottom)); min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-5); border-radius: var(--r-pill); background: color-mix(in srgb, #FFFFFF 94%, transparent); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); color: #191F21; box-shadow: 0 0 0 1px rgb(20 40 46 / 0.08), 0 18px 40px -18px rgb(20 40 46 / 0.55); transform: translateY(calc(100% + var(--sp-8))); opacity: 0; transition: transform var(--d-panel) var(--ease-accelerate), opacity var(--d-panel) var(--ease-accelerate); }
+.sticky-bar.show { transform: none; opacity: 1; transition: transform var(--d-page) var(--ease-decelerate), opacity var(--d-hover) var(--ease-decelerate); }
+.sticky-bar .info { display: flex; flex-direction: column; font-size: var(--fs-s); line-height: 1.3; min-width: 0; }
+.sticky-bar .info b { font-family: var(--font-display); font-weight: 500; font-size: 22px; letter-spacing: -0.02em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.sticky-bar .info span { color: #4F595B; font-size: var(--fs-xs); white-space: nowrap; }
+@media (max-width: 359px) { .sticky-bar .info span { white-space: normal; } }
+.nav-inner > .btn { transition: opacity var(--d-hover) var(--ease-standard); }
+.sticky-bar .btn { --btn-bg: var(--main); --btn-fg: #FFFFFF; white-space: nowrap; }
+@media (min-width: 900px) { .sticky-bar { left: 50%; right: auto; width: min(760px, calc(100% - 2 * var(--sp-6))); bottom: var(--sp-4); transform: translate(-50%, calc(100% + var(--sp-8))); } .sticky-bar.show { transform: translate(-50%, 0); } .sticky-bar .info { flex-direction: row; gap: var(--sp-3); align-items: baseline; } }
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer { padding: var(--sp-10) 0 var(--sp-12); border-top: 1px solid var(--line); font-size: var(--fs-m); }
+.footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); }
+.footer-grid > :first-child { grid-column: 1 / -1; }
+.footer h4 { font-size: var(--fs-s); color: var(--text-2); font-weight: 500; margin-bottom: var(--sp-1); }
+.footer ul a { display: inline-flex; align-items: center; min-height: 44px; }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-3); margin-top: var(--sp-8); padding-top: var(--sp-5); border-top: 1px solid var(--line); color: var(--text-2); font-size: var(--fs-s); }
+.anpc { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.anpc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sp-3); border-radius: var(--r-s); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 25%, transparent); text-decoration: none; font-size: var(--fs-xs); }
+@media (min-width: 900px) { .footer { padding-bottom: var(--sp-16); } .footer-grid { grid-template-columns: 1.4fr 1fr 1fr 1fr; } .footer-grid > :first-child { grid-column: auto; } }
+
+/* Phone overrides that must come after the section rules */
+@media (max-width: 899px) {
+  #cum .head { margin-bottom: var(--sp-4); }
+  #cum .steps { gap: var(--sp-3); }
+  .planner { margin-top: var(--sp-5); padding: var(--sp-4); gap: var(--sp-3); }
+  .week { grid-template-columns: 28px repeat(7, minmax(0, 1fr)); gap: var(--sp-1); }
+  .lanes, .wday { grid-template-rows: 20px 32px 32px; padding: var(--sp-1) 0; }
+  .wday .d { line-height: 20px; font-size: 12px; }
+  .lane { font-size: 12px; }
+  .dayinfo { padding-top: var(--sp-3); min-height: 112px; }
+  .dayinfo p { font-size: var(--fs-s); }
+  .guarantee.big { padding: 0; background: none; margin-top: 0; }
+  .wide-text { display: none; }
+  #pret .lede { font-size: var(--fs-m); }
+  #pret { padding-block: var(--sp-6); }
+  .incl { gap: var(--sp-1); }
+  .price-card { padding: var(--sp-4); }
+  .agent-def { display: none; }
+  .demo-head h2 { font-size: 22px; letter-spacing: -0.02em; }
+  .incl { margin: var(--sp-3) 0; }
+  .sheet th, .sheet td { padding: var(--sp-1) var(--sp-3); }
+}
+/* =========================================================
+   Owner feedback, round 6
+   ========================================================= */
+/* E pentru tine: smaller, and the "no" card gets real contrast */
+.fit li { font-size: var(--fs-s); padding: var(--sp-2) 0; }
+.fit .check { width: 24px; height: 24px; padding: 4px; margin-top: -1px; border-radius: 50%; }
+.fit .no { background: color-mix(in srgb, var(--text) 6%, var(--sec-bg)); box-shadow: none; }
+.fit .no h3, .fit .no li { color: var(--text); }
+.fit .no .check { padding: 5px; color: var(--text); background: color-mix(in srgb, var(--text) 10%, transparent); }
+@media (min-width: 900px) {
+  .fit { gap: 0 var(--sp-5); }
+  .fit > div { padding: var(--sp-6); }
+  .fit li { padding: var(--sp-3) 0; font-size: var(--fs-s); }
+  .fit h3 { padding-bottom: var(--sp-3); }
+}
+
+/* Price bar: phone only */
+@media (min-width: 900px) { .sticky-bar { display: none; } }
+
+/* Lab: a plain row under the examples, no pill */
+.lab-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--sp-2) var(--sp-5); margin-top: var(--sp-5); padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.lab-cta.nudge { animation: none; }
+.lab-cta.nudge .btn { animation: nudge-btn var(--d-hero) var(--ease-spring-soft); }
+@keyframes nudge-btn { 30% { transform: scale(1.04); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 35%, transparent); } }
+.lab-cta .btn { white-space: normal; text-align: center; }
+@media (max-width: 599px) { .lab-cta { flex-direction: column; align-items: stretch; gap: var(--sp-1); margin-top: var(--sp-3); } .lab-cta .btn { width: 100%; } .lab-buy { text-align: center; min-height: 40px; display: grid; place-items: center; } }
+
+/* Week view: every day's text sits in the same cell, so the card keeps the tallest height */
+.dayinfo { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.dayinfo > .dp { grid-area: 1 / 1; display: grid; grid-template-columns: auto 1fr; gap: var(--sp-2) var(--sp-3); align-items: baseline; align-content: start; visibility: hidden; }
+.dayinfo > .dp.on { visibility: visible; }
+.dp.changed > * { animation: agenda-in var(--d-panel) var(--ease-decelerate) both; }
+.dp.changed > :nth-child(n+4) { animation-delay: 60ms; }
+@media (max-width: 899px) { .dayinfo { min-height: 0; } }
+
+/* Curriculum: clearer tabs, a quiet prep line, lessons that open */
+.phase-tabs .tab { color: var(--text); }
+.phase-tabs .tab small { color: var(--text-2); }
+.phase-tabs .tab[aria-selected="true"], .phase-tabs .tab[aria-selected="true"] small { color: var(--on-accent); }
+.phase-tabs .tab .dates { display: none; }
+.prep { display: flex; align-items: center; gap: var(--sp-3); padding: 0; background: none; box-shadow: none; border-radius: 0; color: var(--text); font-size: var(--fs-s); }
+.prep svg { flex: none; width: 32px; height: 32px; padding: 7px; border-radius: 50%; background: var(--accent); color: var(--on-accent); }
+.lesson .when { color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent); }
+.lesson .no { font-size: var(--fs-xs); }
+.lesson .outcome { background: color-mix(in srgb, var(--fill) 26%, var(--card)); }
+.lesson .outcome svg { color: #7A5A1E; }
+.more-btn { display: inline-flex; align-items: center; gap: var(--sp-1); align-self: flex-start; min-height: 40px; font-size: var(--fs-s); font-weight: 650; color: var(--accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); text-underline-offset: 4px; }
+.more-btn svg { width: 18px; height: 18px; transition: transform var(--d-panel) var(--ease-standard); }
+.more-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--d-panel) var(--ease-accelerate); }
+.lesson.open .more, .lessons.open .more { transition-timing-function: var(--ease-decelerate); }
+.more > ul { overflow: hidden; display: flex; flex-direction: column; gap: var(--sp-2); }
+.lessons.open .more, .lesson.open .more { grid-template-rows: 1fr; }
+.lessons.open .more > ul, .lesson.open .more > ul { padding-bottom: var(--sp-2); }
+.more li { position: relative; padding-left: var(--sp-5); font-size: var(--fs-s); line-height: 1.45; color: var(--text); }
+.more li::before { content: ""; position: absolute; left: 2px; top: 0.6em; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+@media (min-width: 900px) { .lesson { gap: var(--sp-2); } .lesson h4 { margin-top: var(--sp-1); } }
+
+@media (max-width: 599px) { #program { padding-block: var(--sp-8); } .more-btn { min-height: 32px; } .lesson .when { padding: 0 var(--sp-2); } }
+/* Curriculum option B: petrol section */
+html[data-prog="b"] #program { --sec-bg: var(--main); --text: #F4EFE6; --text-2: color-mix(in srgb, #F4EFE6 80%, var(--main)); --accent: #E3B566; --on-accent: #0F1C24; --line: color-mix(in srgb, #F4EFE6 14%, transparent); background: var(--sec-bg); color: var(--text); }
+html[data-prog="b"] #program .phase-tabs { background: color-mix(in srgb, #FFFFFF 8%, var(--main)); box-shadow: none; }
+html[data-prog="b"] #program .lesson { --text: #191F21; --text-2: #4F595B; --accent: var(--main); --on-accent: #FFFFFF; color: var(--text); }
+html[data-prog="b"] #program .prep svg { background: #E3B566; color: #0F1C24; }
+
+/* Curriculum option C: a week list on the left, lessons on the right (desktop) */
+@media (min-width: 900px) {
+  html[data-prog="c"] #program { --sec-bg: #F7F3EC; background: var(--sec-bg); }
+  html[data-prog="c"] #program .wrap { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 0 var(--sp-12); align-items: start; }
+  html[data-prog="c"] #program .head { grid-column: 1 / -1; }
+  html[data-prog="c"] #program .phase-tabs { display: flex; flex-direction: column; gap: var(--sp-1); padding: 0; background: none; box-shadow: none; border-radius: 0; margin: 0; }
+  html[data-prog="c"] #program .phase-tabs .tab { align-items: flex-start; text-align: left; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-m); }
+  html[data-prog="c"] #program .phase-tabs .tab .dates { display: block; font-size: var(--fs-xs); font-weight: 500; color: var(--text-2); }
+  html[data-prog="c"] #program .phase-tabs .tab[aria-selected="true"] .dates { color: inherit; opacity: 0.85; }
+  html[data-prog="c"] #program .lessons { grid-template-columns: minmax(0, 1fr); gap: var(--sp-4); }
+  html[data-prog="c"] #program .lesson { box-shadow: 0 0 0 1px var(--line); }
+}
+
+/* Closing: a sign-off instead of a scribble */
+.signoff { display: inline-flex; align-items: center; gap: var(--sp-4); margin-top: var(--sp-10); padding-top: var(--sp-6); border-top: 1px solid var(--line); text-align: left; }
+.signoff .faces { display: flex; }
+.signoff .faces span { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-size: 20px; background: var(--fill); color: #0F1C24; box-shadow: 0 0 0 3px var(--sec-bg); }
+.signoff .faces span + span { margin-left: -12px; background: #F4EFE6; }
+.signoff b { display: block; font-family: var(--font-display); font-weight: 500; font-size: clamp(20px, 2vw, 24px); letter-spacing: -0.02em; line-height: 1.15; }
+.signoff small { display: block; margin-top: var(--sp-1); font-size: var(--fs-s); color: var(--text-2); }
+
+/* Sign-up dialog: two columns on desktop, a clean sheet on phones */
+.plan-dlg { overflow: hidden; display: flex; flex-direction: column; }
+.plan-dlg:not([open]) { display: none; }
+.dlg-shell { position: relative; display: flex; flex-direction: column; min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 25%, transparent) transparent; }
+.dlg-aside { display: flex; flex-direction: column; gap: var(--sp-2); padding: var(--sp-10) var(--sp-5) 0; }
+.dlg-aside .dlg-title { padding-right: var(--sp-10); }
+.dlg-lede { font-size: var(--fs-s); color: var(--text-2); }
+.dlg-points { display: none; }
+.plan-form { padding: var(--sp-5); }
+.dlg-x { top: var(--sp-3); right: var(--sp-3); z-index: 2; }
+.dlg-row { display: grid; gap: var(--sp-4); }
+@media (min-width: 600px) {
+  .dlg-aside { padding: var(--sp-8) var(--sp-8) 0; }
+  .plan-form { padding: var(--sp-5) var(--sp-8) var(--sp-8); }
+  .dlg-row { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  .plan-dlg { width: min(100% - 2 * var(--sp-6), 920px); max-height: calc(100dvh - 2 * var(--sp-6)); }
+  .dlg-shell { display: grid; grid-template-columns: 340px minmax(0, 1fr); }
+  .dlg-aside { position: sticky; top: 0; align-self: stretch; gap: var(--sp-4); padding: var(--sp-10) var(--sp-8); background: var(--main); color: #F4EFE6; }
+  .dlg-aside .dlg-title { padding-right: 0; font-size: clamp(28px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -0.025em; color: #F4EFE6; }
+  .dlg-lede { color: color-mix(in srgb, #F4EFE6 82%, var(--main)); font-size: var(--fs-s); }
+  .dlg-points { display: flex; flex-direction: column; gap: var(--sp-3); margin-top: auto; padding-top: var(--sp-6); border-top: 1px solid color-mix(in srgb, #F4EFE6 16%, transparent); }
+  .dlg-points li { display: flex; gap: var(--sp-3); font-size: var(--fs-s); line-height: 1.4; }
+  .dlg-points .check { color: #E3B566; margin-top: 2px; }
+  .plan-form { padding: var(--sp-10) var(--sp-8) var(--sp-8); }
+  .dlg-x { color: var(--text-2); }
+}
+@media (max-width: 599px) {
+  .plan-dlg { max-height: calc(100dvh - var(--sp-6)); }
+  .dlg-aside { padding-top: var(--sp-10); }
+  .plan-form { padding-top: var(--sp-4); }
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+<a class="skip" href="#main">Sari la conținut</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>AI la lucru</a>
+    <nav class="nav-links" aria-label="Meniu principal"><a href="#program">Programa</a><a href="#demo">Încearcă și tu</a><a href="#echipa">Despre noi</a><a href="#intrebari">Întrebări</a></nav>
+    <a class="btn sm" href="#pret">Vezi prețul</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top" data-screen data-theme="sand">
+    <div class="wrap hero-grid">
+      <div class="stack" style="--gap: var(--sp-5)">
+        <h1 class="display h1 split" data-split data-hl="5">Învață să lucrezi cu AI, alături de doi ingineri de la Adobe.</h1>
+        <p class="lede">Zece sesiuni live în 5&nbsp;săptămâni, teme cu feedback scris și un proiect pornit din munca ta de zi cu zi. Nu trebuie să fii din IT.</p>
+        <div class="cluster"><a class="btn" href="#pret" data-cta="hero">Vezi cursul și prețul</a><a class="btn ghost" href="#demo" data-cta="hero-demo" id="heroDemo">Încearcă și tu</a></div>
+        <div class="facts"><span><strong>Începem pe 2&nbsp;februarie:</strong> marți și joi, 19:00</span><span><strong>20&nbsp;de&nbsp;locuri</strong>, online, în română</span></div>
+        <div class="founders-mini">
+          <div class="who"><div class="photo-box" aria-hidden="true"><span>Ș</span></div><div><b>Ștefan</b><small>Inginer AI la Adobe. Master în AI, Bocconi.</small></div></div>
+          <div class="who"><div class="photo-box" aria-hidden="true"><span>M</span></div><div><b>Mihai</b><small>Inginer AI la Adobe. Master în AI, ASE.</small></div></div>
+        </div>
+      </div>
+      <div class="hero-photos">
+        <figure><div class="photo-box" aria-hidden="true"><span>Ș</span></div><figcaption><b><a class="li-link" href="https://www.linkedin.com/in/uifaleanstefan/" target="_blank" rel="noopener">Ștefan Uifalean<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.45h-4v-5.72c0-1.36-.03-3.12-1.9-3.12-1.9 0-2.2 1.49-2.2 3.02v5.82h-4z"/></svg><span class="sr-only"> pe LinkedIn</span></a></b><ul class="creds"><li>Inginer în inteligență artificială<span>Adobe</span></li><li>Master în inteligență artificială<span>Bocconi, Milano</span></li><li>Fondator<span>Lucid Labs SRL</span></li></ul></figcaption></figure>
+        <figure><div class="photo-box" aria-hidden="true"><span>M</span></div><figcaption><b><a class="li-link" href="https://www.linkedin.com/in/mihai-niculai/" target="_blank" rel="noopener">Mihai Niculai<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.45h-4v-5.72c0-1.36-.03-3.12-1.9-3.12-1.9 0-2.2 1.49-2.2 3.02v5.82h-4z"/></svg><span class="sr-only"> pe LinkedIn</span></a></b><ul class="creds"><li>Inginer în inteligență artificială<span>Adobe</span></li><li>Master în inteligență artificială<span>Academia de Studii Economice</span></li><li>Creatorul Singularity<span>agentul AI intern al Adobe</span></li></ul></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section class="section" id="pentru-cine" data-screen data-bar data-theme="cream">
+    <div class="wrap">
+      <h2 class="display h2 head">E pentru tine?</h2>
+      <div class="fit">
+        <div class="yes"><h3 class="h3">Da, dacă</h3>
+          <ul>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Lucrezi cu documente, e-mailuri și clienți, iar treburile repetitive îți mănâncă ore întregi</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Folosești ChatGPT doar așa: întrebi, copiezi, lipești</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Poți pune deoparte cam 6&nbsp;ore pe săptămână, 5&nbsp;săptămâni la rând</li>
+          </ul></div>
+        <div class="no"><h3 class="h3">Nu, dacă</h3>
+          <ul>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Vrei să te apuci de programare sau să antrenezi modele AI</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Vrei să te îmbogățești peste noapte cu AI</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Te interesează doar înregistrările, nu și temele</li>
+          </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMOS -->
+  <section class="section demos" id="demo" data-screen data-theme="ink">
+    <div class="wrap">
+      <div class="demo-body" id="pickStep">
+        <div class="head stack" style="--gap: var(--sp-2)">
+          <h2 class="display h2">Încearcă și tu, în două minute</h2>
+          <p class="lede">Trei exemple scurte despre ce poate face AI-ul pentru tine. Mai întâi, spune-ne cu ce te ocupi.</p>
+        </div>
+        <div class="picker" role="group" aria-label="Cu ce te ocupi?">
+          <button class="opt" aria-pressed="false" data-prof="avocat"><span class="dot" aria-hidden="true"></span><span><b>Avocat</b><small>Contracte, clienți, termene</small></span></button>
+          <button class="opt" aria-pressed="false" data-prof="contabil"><span class="dot" aria-hidden="true"></span><span><b>Contabil</b><small>Facturi, extrase, ANAF</small></span></button>
+          <button class="opt" aria-pressed="false" data-prof="marketing"><span class="dot" aria-hidden="true"></span><span><b>Marketing</b><small>Campanii, texte, rapoarte</small></span></button>
+          <button class="opt" aria-pressed="false" data-prof="antreprenor"><span class="dot" aria-hidden="true"></span><span><b>Antreprenor</b><small>Vânzări, clienți, organizare</small></span></button>
+          <button class="opt wide" aria-pressed="false" data-prof="altceva" id="optOther"><span class="dot" aria-hidden="true"></span><span><b>Altceva</b><small>Scrie tu ce faci</small></span></button>
+        </div>
+        <div class="other-row" id="otherRow"><label class="sr-only" for="otherInput">Cu ce te ocupi?</label><input id="otherInput" type="text" maxlength="40" placeholder="De exemplu: medic, arhitect, HR"><button class="btn sm" id="otherGo">Continuă</button></div>
+      </div>
+
+      <div class="demo-body" id="carouselStep" hidden>
+        <div class="demo-head">
+          <h2 id="demoTitle">Trei exemple din munca de birou</h2>
+          <button class="change" id="changeProf">Schimbă<span class="wide-only"> meseria</span></button>
+        </div>
+        <p class="demo-note" id="demoNote" hidden></p>
+        <div class="carousel-top">
+          <div class="tabs" role="tablist" aria-label="Exemple">
+            <button class="tab" role="tab" aria-selected="true" aria-controls="s0" id="t0">1. Contextul</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="s1" id="t1" tabindex="-1">2. Greșeala</button>
+            <button class="tab" role="tab" aria-selected="false" aria-controls="s2" id="t2" tabindex="-1">3. Agentul</button>
+          </div>
+          <div class="arrows"><button class="arrow" id="prev" aria-label="Exemplul anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button class="arrow" id="next" aria-label="Exemplul următor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div>
+        </div>
+        <p class="sr-only" id="carAnn" aria-live="polite"></p>
+        <div class="track-clip"><div class="track" id="track">
+          <article class="slide" id="s0" role="tabpanel" aria-labelledby="t0" data-theme="cream">
+            <ol class="how"><li><i>1</i><span id="how0">Ceri un mesaj pentru client</span></li><li><i>2</i>Îi spui ce trebuie să știe</li><li><i>3</i>Vezi diferența</li></ol>
+            <div class="demo-grid">
+              <div class="stack" style="--gap: var(--sp-3)">
+                <h3 class="h3 slide-title">Același AI. Alt context.</h3>
+                <p class="ask" id="ctxAsk"></p>
+                <div class="ctx-cards" id="ctxCards"></div>
+              </div>
+              <div class="card letter" aria-live="polite">
+                <div class="meter" aria-hidden="true"><span>Cât de util e răspunsul</span><span class="meter-bar"><i id="ctxMeter"></i></span></div>
+                <p class="slot" data-k="a"></p>
+                <p class="slot" data-k="b"></p>
+                <p class="slot" data-k="c"></p>
+                <p class="slot" data-k="d"></p>
+              </div>
+            </div>
+          </article>
+          <article class="slide" id="s1" role="tabpanel" aria-labelledby="t1" inert data-theme="cream">
+            <ol class="how"><li><i>1</i>AI-ul răspunde sigur pe el</li><li><i>2</i>Noi marcăm greșelile</li><li><i>3</i>Afli de ce</li></ol>
+            <div class="demo-grid">
+              <div class="stack" style="--gap: var(--sp-2)">
+                <h3 class="h3 slide-title">Unde a greșit AI-ul?</h3>
+                <p class="muted small"><span class="on-touch">Atinge textul roșu ca să vezi de ce e greșit.</span><span class="on-mouse">Treci cu mouse-ul peste textul roșu sau dă clic pe el ca să vezi de ce e greșit.</span></p>
+              </div>
+              <div class="stack lie-body" style="--gap: var(--sp-3)">
+                <div class="card lie-text"><p id="lieText"></p></div>
+                <div class="why idle" id="why" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><div id="whyText">Explicația apare aici.</div></div>
+              </div>
+            </div>
+          </article>
+          <article class="slide" id="s2" role="tabpanel" aria-labelledby="t2" inert data-theme="cream">
+            <ol class="how"><li><i>1</i>Aprobi planul</li><li><i>2</i>Agentul lucrează singur</li><li><i>3</i>Verifici ce a marcat</li></ol>
+            <div class="demo-grid">
+              <div class="stack" style="--gap: var(--sp-3)">
+                <h3 class="h3 slide-title" id="agentTitle"></h3>
+                <p class="agent-def">Un agent e un AI care lucrează singur, pas cu pas, după ce îi aprobi planul.</p>
+                <ol class="stepper" id="agentPlan"></ol>
+                <div class="files" id="agentFiles" aria-hidden="true"></div>
+                <div class="agent-actions"><span class="counter" id="agentCount"></span><button class="btn sm" id="agentGo">Aprobă planul</button></div>
+                <p class="agent-result" id="agentResult" role="status"></p>
+              </div>
+              <table class="sheet"><caption class="sr-only" id="agentCaption"></caption><thead><tr id="agentHead"></tr></thead><tbody id="agentRows"></tbody></table>
+            </div>
+          </article>
+        </div></div>
+        <div class="lab-cta" id="labCta">
+          <button class="btn sm brass" type="button" id="planOpen">Primește planul gratuit</button><a class="lab-buy" href="inscriere.html" data-cta="lab">sau rezervă-ți direct locul</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="plan-dlg" id="planDialog" aria-labelledby="planDlgTitle" data-theme="cream">
+    <span class="dlg-grab" id="dlgGrab" aria-hidden="true"></span>
+    <button class="dlg-x" type="button" id="planClose" aria-label="Închide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="dlg-shell">
+    <div class="dlg-aside">
+      <h2 class="display dlg-title" id="planDlgTitle" tabindex="-1">Planul tău pentru munca de avocat</h2>
+      <p class="dlg-lede">5 sarcini pe care le poți da AI-ului de luni, scrise pentru meseria ta.</p>
+      <ul class="dlg-points">
+        <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>La fiecare: ce îi dai, ce primești și ce verifici tu</span></li>
+        <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Textul pentru AI e gata scris. Îl copiezi și îl folosești.</span></li>
+        <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Îl vezi imediat și îl primești și pe e‑mail</span></li>
+      </ul>
+    </div>
+    <form class="plan-form" id="planForm" novalidate>
+      <fieldset class="dlg-prof" id="dlgProf" hidden aria-describedby="dlgProf-err"><legend>Cu ce te ocupi?</legend><div class="dlg-chips">
+        <label><input type="radio" name="dprof" value="avocat">Avocat</label><label><input type="radio" name="dprof" value="contabil">Contabil</label><label><input type="radio" name="dprof" value="marketing">Marketing</label><label><input type="radio" name="dprof" value="antreprenor">Antreprenor</label><label><input type="radio" name="dprof" value="altceva">Altceva</label>
+      </div><span class="dlg-err" id="dlgProf-err" aria-live="polite"></span></fieldset>
+      <div class="dlg-field"><label for="leadEmail">E-mailul</label><input class="dlg-input" id="leadEmail" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" required aria-describedby="leadEmail-err"><span class="dlg-err" id="leadEmail-err"></span></div>
+      <div class="dlg-row">
+        <div class="dlg-field"><label for="leadName">Prenumele</label><input class="dlg-input" id="leadName" name="name" autocomplete="given-name" enterkeyhint="next" required aria-describedby="leadName-err"><span class="dlg-err" id="leadName-err"></span></div>
+        <div class="dlg-field"><label for="leadPhone">Telefonul <span class="dlg-opt">(opțional)</span></label><input class="dlg-input" id="leadPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send" placeholder="07xx xxx xxx" aria-describedby="leadPhone-err"><span class="dlg-err" id="leadPhone-err" aria-live="polite"></span></div>
+      </div>
+      <label class="dlg-tick" id="phoneTick" hidden><input type="checkbox" id="leadCall"><span>Vreau să vorbim despre curs la telefon sau pe WhatsApp. Pot renunța oricând.</span></label>
+      <label class="dlg-tick"><input type="checkbox" id="leadConsent"><span id="leadConsentText">Vreau și e-mailurile despre curs: exemple din munca mea, programa și data de start.</span></label>
+      <button class="btn" type="submit" id="planSubmit">Trimite-mi planul</button>
+      <p class="dlg-fine">Planul îl primești oricum. Te poți dezabona oricând, cu un clic. <a href="#" class="inline-link">Confidențialitate</a></p>
+      <p class="dlg-buy">Te-ai hotărât deja? <a href="inscriere.html" class="inline-link" data-cta="dialog">Rezervă-ți direct locul</a></p>
+    </form>
+    </div>
+  </dialog>
+
+  <!-- HOW IT WORKS -->
+  <section class="section" id="cum" data-screen data-theme="white">
+    <div class="wrap how-grid">
+      <div>
+        <h2 class="display h2 head">O săptămână din curs</h2>
+        <div class="steps">
+          <div class="step"><span class="n">1</span><h3 class="h3">Marți și joi, live</h3><p>Câte 90 de minute de exemple și întrebări. Dacă lipsești, primești înregistrarea.</p></div>
+          <div class="step"><span class="n">2</span><h3 class="h3">O temă după fiecare sesiune</h3><p>1–2 ore, pe un caz din munca ta. Dacă te blochezi, ne scrii în grup.</p></div>
+          <div class="step"><span class="n">3</span><h3 class="h3">Feedback la fiecare temă</h3><p>Scris, înainte de sesiunea următoare.</p></div>
+        </div>
+      </div>
+      <div class="card planner">
+        <div class="planner-head"><h3 class="h3">Cu noi în fiecare zi</h3><p class="muted small">Alege o zi ca să vezi cine ce face.</p></div>
+        <div class="week" id="week">
+          <div class="lanes" aria-hidden="true"><span></span><span class="lane">Noi</span><span class="lane">Tu</span></div>
+        </div>
+        <p class="week-legend" aria-hidden="true">L = live, F = feedback, G = grup, T = temă, P = predai</p>
+        <div class="dayinfo" id="dayinfo" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURRICULUM -->
+  <section class="section" id="program" data-screen data-theme="sand">
+    <div class="wrap">
+      <div class="head stack" style="--gap: var(--sp-2)">
+        <h2 class="display h2">Ce înveți în 5 săptămâni</h2>
+        <p class="lede">Fiecare temă devine o piesă din proiectul tău final.</p>
+      </div>
+      <div class="tabs phase-tabs" role="tablist" aria-label="Etapele cursului" id="phaseTabs"></div>
+      <div class="lessons" id="lessons" role="tabpanel" aria-labelledby="ph0"></div>
+    </div>
+  </section>
+
+  <!-- FOUNDERS -->
+  <section class="section" id="echipa" data-screen data-bar data-theme="cream">
+    <div class="wrap">
+      <h2 class="display h2 head">Cu cine înveți</h2>
+      <div class="founders">
+        <div class="founder"><div class="photo-box" aria-hidden="true"><span>Ș</span></div><div><h3 class="h3"><a class="li-link" href="https://www.linkedin.com/in/uifaleanstefan/" target="_blank" rel="noopener">Ștefan Uifalean<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.45h-4v-5.72c0-1.36-.03-3.12-1.9-3.12-1.9 0-2.2 1.49-2.2 3.02v5.82h-4z"/></svg><span class="sr-only"> pe LinkedIn</span></a></h3><ul class="creds"><li>Inginer în inteligență artificială<span>Adobe</span></li><li>Master în inteligență artificială<span>Bocconi, Milano</span></li></ul><p>A pus pe picioare Lucid Labs, o firmă în care AI-ul face o bună parte din muncă. Te învață cum îl pui la treabă într-o afacere mică.</p></div></div>
+        <div class="founder"><div class="photo-box" aria-hidden="true"><span>M</span></div><div><h3 class="h3"><a class="li-link" href="https://www.linkedin.com/in/mihai-niculai/" target="_blank" rel="noopener">Mihai Niculai<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.45h-4v-5.72c0-1.36-.03-3.12-1.9-3.12-1.9 0-2.2 1.49-2.2 3.02v5.82h-4z"/></svg><span class="sr-only"> pe LinkedIn</span></a></h3><ul class="creds"><li>Inginer în inteligență artificială<span>Adobe</span></li><li>Master în inteligență artificială<span>Academia de Studii Economice</span></li></ul><p>A creat Singularity, cel mai folosit agent AI intern de la Adobe. Te învață cum aduci AI-ul într-o firmă așa încât datele să rămână în siguranță, iar colegii chiar să-l folosească.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pret" data-screen tabindex="-1" data-theme="petrol">
+    <div class="wrap price-grid">
+      <div class="stack" style="--gap: var(--sp-3)">
+        <h2 class="display h2">Tot ce plătești, spus de la început.</h2>
+        <p class="lede">15 ore live, 10 teme corectate de noi și un proiect terminat pe munca ta.</p>
+        <ul class="incl">
+          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>10 sesiuni live, cu înregistrări 6&nbsp;luni</li>
+          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Feedback scris la fiecare temă</li>
+          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Abonamentul Claude inclus, 2 luni</li>
+          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Un mediu de exersare, cu date de test</li>
+          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Ne scrii direct, din ziua în care te înscrii</li>
+          <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Proiectul final și certificatul de absolvire</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <div class="price">2.190&nbsp;lei</div>
+        <p class="price-sub">TVA inclus. Sau 2 rate lunare de 1.095&nbsp;de&nbsp;lei, fără niciun cost în plus. Factură pe tine sau <a class="inline-link" href="firma.html">pe firmă</a>.</p>
+        <a class="btn" href="inscriere.html" data-cta="pret">Rezervă-ți locul</a>
+        <p class="not-ready"><button type="button" class="text-btn" data-plan-open>Nu știi încă? Primește gratuit planul pentru meseria ta</button></p>
+        <div class="fine"><span>Prima sesiune: marți, 2&nbsp;februarie 2027. Înscrierile se închid pe 31&nbsp;ianuarie.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="intrebari" data-screen data-bar data-theme="white">
+    <div class="wrap faq-grid">
+      <div class="stack" style="--gap: var(--sp-5)">
+        <h2 class="display h2">Întrebări frecvente</h2>
+        <div class="card person"><div class="photo-box" aria-hidden="true"><span>Ș</span></div><div><b>Ai altă întrebare?</b>Îți răspunde unul dintre noi, de obicei în aceeași zi.</div><a class="btn ghost sm" href="mailto:salut@example.ro">Scrie-ne</a></div>
+      </div>
+      <div class="acc" id="faq"></div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="section closing" id="final" data-screen data-theme="petrol">
+    <div class="wrap">
+      <h2 class="display h2">Ne vedem în februarie?</h2>
+      <p class="lede">Douăzeci de locuri, cinci săptămâni și un mod de lucru cu AI care îți rămâne și după curs.</p>
+      <a class="btn" href="inscriere.html" data-cta="final">Rezervă-ți locul</a>
+      <p class="not-ready"><button type="button" class="text-btn" id="planOpen2" data-plan-open>Nu ești gata? Primește gratuit planul pentru meseria ta</button></p>
+      <div class="signoff"><span class="faces" aria-hidden="true"><span>Ș</span><span>M</span></span><p><b>Ștefan Uifalean și Mihai Niculai</b><small>Ingineri în inteligență artificială la Adobe</small></p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="footer" data-theme="ink">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="stack" style="--gap: var(--sp-3)"><a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>AI la lucru</a><p class="muted">Curs live de AI pentru profesioniști, în română.</p></div>
+      <div><h4>Curs</h4><ul><li><a href="#program">Programa</a></li><li><a href="inscriere.html">Înscriere</a></li><li><a href="firma.html">Pachetul pentru firmă</a></li><li><a href="#intrebari">Întrebări</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:salut@example.ro">salut@[domeniu].ro</a></li><li><a href="tel:+40700000000">07xx xxx xxx</a></li></ul></div>
+      <div><h4>Informații legale</h4><ul><li><a href="#top">Termeni și condiții</a></li><li><a href="#top">Confidențialitate</a></li><li><a href="#top">Cookie-uri</a></li><li><a href="#top">Dreptul de retragere</a></li></ul></div>
+    </div>
+    <div class="legal"><span>LUCID LABS S.R.L., CUI RO54838465, Nr. Reg. Com. J2026037089001, Str. Nerva Traian 27-33, Sc. B, Et. 1, Ap. BIR. 6, Sector 3, București.</span><span class="anpc"><a href="https://anpc.ro/">ANPC</a><a href="https://anpc.ro/ce-este-sal/">Soluționarea alternativă a litigiilor (SAL)</a></span></div>
+  </div>
+</footer>
+
+<div class="sticky-bar" id="stickyBar" inert>
+  <span class="info"><b>2.190&nbsp;lei</b><span>sau 2&nbsp;rate de 1.095&nbsp;lei</span></span>
+  <a class="btn sm" href="inscriere.html" data-cta="bar">Rezervă-ți locul</a>
+</div>
+
+<script src="demos.js?v=2611f"></script>
+<script src="funnel.js"></script>
+<script>
+(() => {
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+  /* ---------- Typographic glue: no breaks at hyphens or between numbers and units ---------- */
+  const HY = /([A-Za-zĂÂÎȘȚăâîșț0-9]+(?:-[A-Za-zĂÂÎȘȚăâîșț]+)+)/g;
+  function glue(rootEl) {
+    const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(n => {
+      if (!n.parentElement || n.parentElement.closest('script, style, .word, .sr-only, .nw')) return;
+      const t = n.nodeValue.replace(/(\d) (lei|de lei|zile|de zile|ore|de ore|minute|de minute|săptămâni|sesiuni|facturi|de facturi|locuri|de locuri|luni)/g, '$1 $2');
+      HY.lastIndex = 0;
+      if (!HY.test(t)) { if (t !== n.nodeValue) n.nodeValue = t; return; }
+      HY.lastIndex = 0; const wrap = document.createElement('span'); let last = 0, m;
+      while ((m = HY.exec(t))) { wrap.appendChild(document.createTextNode(t.slice(last, m.index))); const sp = document.createElement('span'); sp.className = 'nw'; sp.textContent = m[0]; wrap.appendChild(sp); last = m.index + m[0].length; }
+      wrap.appendChild(document.createTextNode(t.slice(last))); n.parentNode.replaceChild(wrap, n);
+    });
+  }
+
+  /* ---------- View Transition helper: resolves after the DOM update ---------- */
+  function swapView(fn) {
+    if (document.startViewTransition && !reduced()) {
+      let vt; try { vt = document.startViewTransition({ update: fn, types: ['swap'] }); } catch (e) { vt = document.startViewTransition(fn); }
+      vt.ready.catch(() => {}); vt.finished.catch(() => {});
+      return vt.updateCallbackDone.catch(() => {});
+    }
+    fn(); return Promise.resolve();
+  }
+
+  /* ---------- Nav morph + sticky price bar ---------- */
+  const nav = $('#nav'), bar = $('#stickyBar'), heroEl = $('#top'), priceCard = $('#pret .price-card'), demoEl = $('#demo');
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    nav.classList.toggle('floating', scrollY > 24);
+    // phones only: on after the hero, off over the demo and from the price card down (both have their own buttons): two predictable switches, each animated
+    const vh = innerHeight, heroGone = heroEl.getBoundingClientRect().bottom < vh * 0.35;
+    const overDemo = () => { const r = demoEl.getBoundingClientRect(); return r.top < vh * 0.6 && r.bottom > vh * 0.4; };
+    const show = innerWidth < 900 && !(document.getElementById('planDialog') || {}).open && heroGone && !overDemo() && priceCard.getBoundingClientRect().top > vh - 48;
+    if (!show && bar.contains(document.activeElement)) $('#pret').focus({ preventScroll: true });
+    if (show === bar.classList.contains('show') && onScroll.done) { nav.classList.toggle('floating', scrollY > 24); return; }
+    onScroll.done = true;
+    bar.classList.toggle('show', show);
+    bar.inert = !show;
+  }
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); onScroll();
+
+  /* ---------- Headline: words rise, never invisible ---------- */
+  $$('[data-split]').forEach(h => {
+    const text = h.textContent.trim(); h.textContent = '';
+    const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = text;
+    const vis = document.createElement('span'); vis.setAttribute('aria-hidden', 'true');
+    const words = text.split(/\s+/), hlFrom = words.length - (+h.dataset.hl || 0);
+    let mark = null;
+    words.forEach((w, i) => { const s = document.createElement('span'); s.className = 'word'; s.style.setProperty('--w', i); s.textContent = w;
+      if (i >= hlFrom) { if (!mark) { mark = document.createElement('span'); mark.className = 'mark'; vis.appendChild(mark); } else mark.appendChild(document.createTextNode(' ')); mark.appendChild(s); }
+      else vis.append(s, document.createTextNode(' ')); });
+    h.append(sr, vis);
+    requestAnimationFrame(() => requestAnimationFrame(() => h.classList.add('is-in')));
+  });
+
+  /* ---------- Signature ---------- */
+
+
+  /* ---------- Carousel ---------- */
+  const track = $('#track'), slides = $$('.slide'), tabs = $$('#carouselStep .tab');
+  let current = 0, programmatic = 0;
+  function fitTrack() { const h = Math.max(...slides.map(s => s.offsetHeight)); if (h) track.style.height = h + 'px'; }
+  function setActive(i) {
+    current = i;
+    tabs.forEach((t, j) => { t.setAttribute('aria-selected', String(j === i)); t.tabIndex = j === i ? 0 : -1; });
+    slides.forEach((s, j) => { s.inert = j !== i; });
+    fitTrack();
+  }
+  function goTo(i, smooth = true) {
+    i = (i + slides.length) % slides.length;
+    programmatic = Date.now();
+    track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: smooth && !reduced() ? 'smooth' : 'auto' });
+    setActive(i);
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => goTo(i));
+    t.addEventListener('keydown', e => {
+      const map = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+      if (e.key in map) { e.preventDefault(); const k = (map[e.key] + tabs.length) % tabs.length; goTo(k); tabs[k].focus(); }
+    });
+  });
+  const ann = () => { $('#carAnn').textContent = `Exemplul ${current + 1} din ${slides.length}: ${tabs[current].textContent.replace(/^\d\.\s*/, '')}`; };
+  $('#prev').addEventListener('click', () => { goTo(current - 1); ann(); });
+  $('#next').addEventListener('click', () => { goTo(current + 1); ann(); });
+  const slideIO = new IntersectionObserver(es => es.forEach(e => { if (e.intersectionRatio > 0.6 && Date.now() - programmatic > 700) setActive(slides.indexOf(e.target)); }), { root: track, threshold: [0.6] });
+  slides.forEach(s => slideIO.observe(s));
+  track.addEventListener('scrollend', () => { programmatic = 0; });
+  if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => fitTrack()); slides.forEach(s => ro.observe(s)); }
+
+  /* ---------- Demos: profession step ---------- */
+  const opts = $$('.opt'), otherRow = $('#otherRow'), otherInput = $('#otherInput');
+  async function openCarousel(key) {
+    await swapView(() => {
+      $('#pickStep').hidden = true; $('#carouselStep').hidden = false;
+      renderProf(key);
+      goTo(0, false);
+      const top = $('#demo').getBoundingClientRect().top;
+      if (top < -8 || top > innerHeight * 0.25) window.scrollTo({ top: scrollY + top - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0), behavior: 'instant' });
+    });
+    requestAnimationFrame(() => goTo(0, false));
+    tabs[0].focus({ preventScroll: true });
+  }
+  opts.forEach(o => o.addEventListener('click', () => {
+    opts.forEach(x => x.setAttribute('aria-pressed', String(x === o)));
+    if (o.id === 'optOther') { otherRow.classList.add('show'); otherInput.focus(); return; }
+    otherRow.classList.remove('show'); $('#demoNote').hidden = true;
+    openCarousel(o.dataset.prof);
+  }));
+  const goOther = () => {
+    const v = otherInput.value.trim(), note = $('#demoNote');
+    note.hidden = !v; note.textContent = v ? `Ai scris: ${v}. Exemplele de mai jos sunt generale; la curs lucrezi cu cazuri din munca ta.` : '';
+    openCarousel('altceva');
+  };
+  $('#otherGo').addEventListener('click', goOther);
+  otherInput.addEventListener('keydown', e => { if (e.key === 'Enter') goOther(); });
+  $('#changeProf').addEventListener('click', async () => {
+    await swapView(() => { $('#pickStep').hidden = false; $('#carouselStep').hidden = true; });
+    (opts.find(o => o.getAttribute('aria-pressed') === 'true') || opts[0]).focus({ preventScroll: true });
+  });
+
+  let D = window.DEMOS.avocat;
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+
+  /* ---------- Context demo ---------- */
+  const CHIP_KEYS = [['b'], ['c'], ['a', 'd']];
+  function setSlot(k, on, animate) {
+    const slot = document.querySelector(`.letter .slot[data-k="${k}"]`), v = D.ctx[k][on ? 1 : 0];
+    slot.textContent = '';
+    (Array.isArray(v) ? v : [v]).forEach((line, i) => { if (i) slot.appendChild(document.createElement('br')); slot.appendChild(document.createTextNode(line)); });
+    glue(slot);
+    if (on) { slot.classList.add('fresh'); clearTimeout(slot._t); slot._t = setTimeout(() => slot.classList.remove('fresh'), 1600); }
+    if (animate && !reduced()) slot.animate([{ opacity: 0, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: 'cubic-bezier(0, 0, 0, 1)' });
+  }
+  function renderCtx() {
+    $('#how0').textContent = D.how0;
+    const ask = $('#ctxAsk'); ask.textContent = ''; ask.append(el('b', '', 'Cererea: '), document.createTextNode(D.ctx.ask));
+    const cards = $('#ctxCards'); cards.textContent = '';
+    D.ctx.chips.forEach((label, i) => {
+      const b = el('button', 'ctx'); b.setAttribute('aria-pressed', 'false'); b.innerHTML = plus; b.append(document.createTextNode(label));
+      b.addEventListener('click', () => {
+        const on = b.getAttribute('aria-pressed') !== 'true';
+        b.setAttribute('aria-pressed', String(on));
+        $$('.letter .slot.fresh').forEach(x => x.classList.remove('fresh'));
+        CHIP_KEYS[i].forEach(k => setSlot(k, on, true));
+        const n = $$('.ctx').filter(x => x.getAttribute('aria-pressed') === 'true').length;
+        $('#ctxMeter').style.transform = `scaleX(${0.25 + n * 0.25})`;
+      });
+      cards.appendChild(b);
+    });
+    ['a', 'b', 'c', 'd'].forEach(k => { setSlot(k, false, false); document.querySelector(`.letter .slot[data-k="${k}"]`).classList.remove('fresh'); });
+    $('#ctxMeter').style.transform = 'scaleX(0.25)';
+  }
+
+  /* ---------- Mistake demo ---------- */
+  const whyBox = $('#why'), whyText = $('#whyText');
+  function showWhy(span) {
+    $$('.bad').forEach(x => x.setAttribute('aria-pressed', String(x === span)));
+    const [t, d] = D.lie.why[+span.dataset.why]; whyText.textContent = ''; whyText.append(el('b', '', t), document.createTextNode(d)); glue(whyText); whyBox.classList.remove('idle');
+    if (!reduced()) { whyText.classList.remove('swap-in'); void whyText.offsetWidth; whyText.classList.add('swap-in'); }
+  }
+  function renderLie() {
+    const p = $('#lieText'); p.textContent = '';
+    D.lie.parts.forEach(part => {
+      if (typeof part === 'string') { p.appendChild(document.createTextNode(part)); return; }
+      const sp = el('span', 'bad', part.bad); sp.setAttribute('role', 'button'); sp.tabIndex = 0; sp.setAttribute('aria-pressed', 'false'); sp.setAttribute('aria-controls', 'why'); sp.dataset.why = part.why;
+      ['mouseenter', 'click'].forEach(ev => sp.addEventListener(ev, () => showWhy(sp)));
+      sp.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showWhy(sp); } });
+      p.appendChild(sp);
+    });
+    glue(p);
+    whyText.textContent = 'Explicația apare aici.'; whyBox.classList.add('idle');
+  }
+
+  /* ---------- Agent demo ---------- */
+  const filesEl = $('#agentFiles'), rowsEl = $('#agentRows'), goBtn = $('#agentGo');
+  for (let i = 1; i <= 8; i++) filesEl.appendChild(el('span', '', String(i)));
+  let running = false, runId = 0;
+  const numCol = j => D.agent.rows.every(r => /^(—|[\d.,]+( lei)?)$/.test(r[j]));
+  function renderAgent() {
+    runId++; running = false;
+    const A = D.agent;
+    $('#agentTitle').textContent = A.title; $('#agentCaption').textContent = A.caption;
+    const plan = $('#agentPlan'); plan.textContent = '';
+    A.steps.forEach(t => { const li = el('li', '', t); li.appendChild(el('span', 'sr-only st')); plan.appendChild(li); });
+    const head = $('#agentHead'); head.textContent = '';
+    A.head.forEach((h, j) => { const th = el('th', [j && j < 3 && numCol(j) ? 'r' : '', j === 2 ? 'paid' : ''].join(' ').trim(), h); th.scope = 'col'; head.appendChild(th); });
+    [...filesEl.children].forEach((f, i) => { f.classList.remove('read'); f.textContent = i + 1; });
+    $('#agentCount').textContent = `0 din 8 ${A.noun}`;
+    rowsEl.textContent = ''; rowsEl.setAttribute('aria-hidden', 'true');
+    A.rows.forEach(r => { const tr = el('tr', 'ghost' + (r[3] !== 'ok' ? ' flag' : ' okrow')); [r[0], r[1], r[2], r[3] === 'ok' ? A.okLabel : r[3]].forEach((v, i) => tr.appendChild(el('td', i === 1 ? 'r' : i === 2 ? 'r paid' : '', v))); rowsEl.appendChild(tr); });
+    { const sr = el('tr', 'sumrow ghost'); const sd = el('td', '', A.sum); sd.colSpan = 4; sr.appendChild(sd); rowsEl.appendChild(sr); }
+    $('#agentResult').textContent = ''; goBtn.removeAttribute('aria-disabled'); goBtn.textContent = 'Aprobă planul';
+    glue(plan);
+  }
+  async function runAgent(fast) {
+    if (running) return; running = true; const my = runId;
+    const A = D.agent, steps = $$('#agentPlan li'), files = [...filesEl.children], count = $('#agentCount'), res = $('#agentResult');
+    const mark = (li, state) => { li.className = state; li.querySelector('.st').textContent = state === 'done' ? ' (gata)' : state === 'run' ? ' (în lucru)' : ''; };
+    const alive = () => my === runId;
+    steps.forEach(st => mark(st, '')); files.forEach((f, i) => { f.classList.remove('read'); f.textContent = i + 1; }); res.textContent = '';
+    goBtn.setAttribute('aria-disabled', 'true'); goBtn.textContent = 'Lucrează…';
+    const w = ms => new Promise(r => setTimeout(r, fast || reduced() ? 0 : ms));
+    mark(steps[0], 'run');
+    for (let i = 0; i < files.length; i++) { await w(200); if (!alive()) return; files[i].classList.add('read'); files[i].textContent = '✓'; count.textContent = `${i + 1} din 8 ${A.noun}`; }
+    mark(steps[0], 'done'); mark(steps[1], 'run'); await w(450); if (!alive()) return; mark(steps[1], 'done'); mark(steps[2], 'run');
+    rowsEl.textContent = '';
+    const trs = A.rows.map(r => {
+      const tr = el('tr', 'ghost' + (r[3] !== 'ok' ? ' flag' : ' okrow'));
+      [r[0], r[1], r[2]].forEach((v, i) => tr.appendChild(el('td', [i && numCol(i) ? 'r' : '', i === 2 ? 'paid' : ''].join(' ').trim(), v)));
+      tr.appendChild(el('td', r[3] === 'ok' ? 'ok' : 'bad-cell', r[3] === 'ok' ? A.okLabel : r[3]));
+      rowsEl.appendChild(tr); return tr;
+    });
+    const sum = el('tr', 'sumrow ghost'); const sd = el('td', '', A.sum); sd.colSpan = 4; sum.appendChild(sd); rowsEl.appendChild(sum); trs.push(sum);
+    glue(rowsEl); rowsEl.removeAttribute('aria-hidden');
+    for (const tr of trs) { await w(150); if (!alive()) return; tr.classList.remove('ghost', 'pending'); }
+    mark(steps[2], 'done'); mark(steps[3], 'run'); await w(450); if (!alive()) return; mark(steps[3], 'done');
+    res.append(el('b', '', A.result[0]), document.createTextNode(A.result[1])); glue(res);
+    if (!reduced()) { res.classList.remove('swap-in'); void res.offsetWidth; res.classList.add('swap-in'); }
+    goBtn.removeAttribute('aria-disabled'); goBtn.textContent = 'Pornește din nou'; running = false;
+    const cr = labCta.getBoundingClientRect();
+    if (!fast && !reduced() && !labCta.dataset.nudged && cr.top < innerHeight && cr.bottom > 0) { labCta.dataset.nudged = '1'; labCta.classList.add('nudge'); }
+  }
+  goBtn.addEventListener('click', () => { if (goBtn.getAttribute('aria-disabled') !== 'true') runAgent(false); });
+
+  let curKey = 'avocat';
+  function renderProf(key) {
+    curKey = window.DEMOS[key] ? key : 'altceva';
+    D = window.DEMOS[key] || window.DEMOS.altceva;
+    const FF = window.Funnel; if (FF && FF.PROFS[curKey]) $('#planOpen').textContent = curKey === 'altceva' ? 'Primește gratuit planul tău' : `Primește gratuit planul pentru ${curKey === 'marketing' ? 'marketing' : FF.PROFS[curKey].plural}`;
+    $('#demoTitle').textContent = D.title;
+    renderCtx(); renderLie(); renderAgent();
+  }
+  renderProf('avocat');
+
+  /* ---------- Lab capture: the plan for your job, by e-mail ---------- */
+  const F = window.Funnel;
+  const dlg = $('#planDialog'), labCta = $('#labCta');
+  const ofJob = () => { if (curKey !== 'altceva') return (F && F.PROFS[curKey] ? F.PROFS[curKey].of : curKey); const v = otherInput.value.trim(); return v ? v.replace(/^\p{Lu}(?!\p{Lu})/u, c => c.toLowerCase()) : 'birou'; };
+  function openPlan(fromOutside) {
+    const pf = $('#dlgProf'); pf.hidden = !fromOutside;
+    if (fromOutside) { const picked = opts.find(o => o.getAttribute('aria-pressed') === 'true'); pf.querySelectorAll('input').forEach(r => { r.checked = !!picked && r.value === picked.dataset.prof; }); $('#dlgProf-err').textContent = ''; }
+    { const noJob = !pf.hidden && !pf.querySelector('input:checked'); const pl = !noJob && curKey !== 'altceva' && F && F.PROFS[curKey] ? F.PROFS[curKey].plural : ''; $('#leadConsentText').textContent = pl ? `Vreau și e-mailurile pentru ${pl}: în primele două săptămâni, câte un exemplu la două zile, apoi programa și data de start.` : 'Vreau și e-mailurile despre curs: în primele două săptămâni, câte un exemplu la două zile, apoi programa și data de start.'; }
+    $('#planDlgTitle').textContent = fromOutside ? 'Planul pentru munca ta' : `Planul tău pentru munca de ${ofJob()}`;
+    const lead = F ? F.store.get('lead') : null;
+    if (lead) { if (lead.name && !$('#leadName').value) $('#leadName').value = lead.name; if (lead.email && !$('#leadEmail').value) $('#leadEmail').value = lead.email; }
+    if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+    $('#planDlgTitle').focus({ preventScroll: true });
+    F && F.track('lead_form_open', { prof: curKey });
+  }
+  addEventListener('pageshow', e => { if (e.persisted) { const b = $('#planSubmit'); b.removeAttribute('aria-disabled'); b.textContent = 'Trimite-mi planul'; } });
+  $('#planOpen').addEventListener('click', () => openPlan(false));
+  $('#leadPhone').addEventListener('input', e => { $('#phoneTick').hidden = !e.target.value.trim(); });
+  let planSource = 'lab';
+  $$('[data-plan-open]').forEach(b => b.addEventListener('click', () => { planSource = b.closest('#pret') ? 'pret' : 'closing'; openPlan(true); }));
+  $('#planOpen').addEventListener('click', () => { planSource = 'lab'; });
+  $('#dlgProf').addEventListener('change', e => { curKey = e.target.value; const pl = curKey !== 'altceva' && F && F.PROFS[curKey] ? F.PROFS[curKey].plural : ''; $('#leadConsentText').textContent = pl ? `Vreau și e-mailurile pentru ${pl}: în primele două săptămâni, câte un exemplu la două zile, apoi programa și data de start.` : 'Vreau și e-mailurile despre curs: în primele două săptămâni, câte un exemplu la două zile, apoi programa și data de start.'; });
+  function closePlan() {
+    if (reduced() || !dlg.open) { dlg.close(); return; }
+    dlg.classList.add('closing');
+    let done = false; const fin = () => { if (done) return; done = true; dlg.classList.remove('closing'); dlg.style.transform = ''; dlg.close(); };
+    const onEnd = e => { if (e.target !== dlg || e.pseudoElement) return; dlg.removeEventListener('animationend', onEnd); fin(); };
+    dlg.addEventListener('animationend', onEnd); setTimeout(fin, 450);
+  }
+  $('#planClose').addEventListener('click', closePlan);
+  dlg.addEventListener('click', e => { if (e.target === dlg) closePlan(); });
+  dlg.addEventListener('cancel', e => { e.preventDefault(); closePlan(); });
+  // swipe down on the grabber closes the sheet
+  let y0 = null;
+  $('#dlgGrab').addEventListener('pointerdown', e => { y0 = e.clientY; dlg.style.transition = 'none'; e.target.setPointerCapture(e.pointerId); });
+  $('#dlgGrab').addEventListener('pointermove', e => { if (y0 == null) return; const dy = Math.max(0, e.clientY - y0); dlg.style.transform = `translateY(${dy}px)`; });
+  $('#dlgGrab').addEventListener('pointerup', e => { if (y0 == null) return; const dy = e.clientY - y0; y0 = null; dlg.style.transition = ''; if (dy > 80) closePlan(); else dlg.style.transform = ''; });
+  $('#dlgGrab').addEventListener('pointercancel', () => { y0 = null; dlg.style.transition = ''; dlg.style.transform = ''; });
+  // keep the sheet above the on-screen keyboard (iOS ignores interactive-widget)
+  if (window.visualViewport) { const vv = window.visualViewport; const sheet = matchMedia('(max-width: 599px)'); const lift = () => { const kb = Math.max(0, innerHeight - vv.height - vv.offsetTop); const up = sheet.matches && kb > 100; dlg.style.translate = up ? `0 ${-kb}px` : ''; dlg.style.maxHeight = up ? (vv.height - 12) + 'px' : ''; }; sheet.addEventListener('change', lift); vv.addEventListener('resize', lift); vv.addEventListener('scroll', lift); }
+  $('#planForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('#leadName'), email = $('#leadEmail');
+    const okN = name.value.trim().length > 1, okE = F ? F.emailOk(email.value) : /@/.test(email.value);
+    $('#leadName-err').textContent = okN ? '' : 'Scrie-ne prenumele.'; name.setAttribute('aria-invalid', String(!okN));
+    $('#leadEmail-err').textContent = okE ? '' : 'Scrie o adresă de e-mail validă.'; email.setAttribute('aria-invalid', String(!okE));
+    if (!$('#dlgProf').hidden && !$('#dlgProf input:checked')) { $('#dlgProf-err').textContent = 'Alege cu ce te ocupi, ca să-ți trimitem planul potrivit.'; $('#dlgProf input').focus(); return; }
+    if (!okN) { name.focus(); return; } if (!okE) { email.focus(); return; }
+    const ph = $('#leadPhone'), phv = ph.value.replace(/[^0-9+]/g, '');
+    if (ph.value.trim() && phv.replace(/[^0-9]/g, '').length < 9) { $('#leadPhone-err').textContent = 'Numărul pare incomplet. Îl poți și lăsa gol.'; ph.setAttribute('aria-invalid', 'true'); ph.focus(); return; }
+    $('#leadPhone-err').textContent = ''; ph.removeAttribute('aria-invalid');
+    const btn = $('#planSubmit'); if (btn.getAttribute('aria-disabled') === 'true') return; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Se trimite…';
+    if (F) { F.store.set('lead', { name: name.value.trim(), email: email.value.trim(), prof: curKey, job: curKey === 'altceva' ? otherInput.value.trim() : '', marketing: $('#leadConsent').checked, phone: $('#leadCall').checked ? $('#leadPhone').value.trim() : '', call: !!$('#leadPhone').value.trim() && $('#leadCall').checked, at: Date.now() }); F.track('lead', { prof: curKey, source: planSource, marketing: $('#leadConsent').checked }); }
+    setTimeout(() => { location.href = 'plan.html?p=' + encodeURIComponent(curKey) + '&nou=1'; }, 500);
+  });
+
+
+  /* ---------- Week view: who does what, every day ---------- */
+  // [short, full, us label, us strong?, you label, you style ('' none | 'soft' | 'strong'), us text, you text]
+  const WEEK = [
+    ['Lun', 'Luni', 'Feedback', true, '', '', 'Primești feedback scris la tema de joi.', 'Zi liberă. Citești feedback-ul când ai timp.'],
+    ['Mar', 'Marți', 'Live', true, 'Live', 'strong', 'Sesiunea live, 19:00–20:30. Îți arătăm pe ecran și răspundem la întrebări.', 'Ești la sesiune. Dacă lipsești, primești înregistrarea.'],
+    ['Mie', 'Miercuri', 'Grup', false, 'Temă', 'strong', 'Răspundem în grup în aceeași zi, dacă te blochezi.', 'Faci tema, 1–2 ore, și o predai până seara.'],
+    ['Joi', 'Joi', 'Live', true, 'Live', 'strong', 'Până la 17:00 primești feedback la tema de marți. La 19:00, a doua sesiune live.', 'Vii la sesiune cu tema corectată.'],
+    ['Vin', 'Vineri', 'Grup', false, 'Temă', 'strong', 'Răspundem în grup în aceeași zi.', 'Începi tema a doua, când îți convine.'],
+    ['Sâm', 'Sâmbătă', 'Grup', false, 'Temă', 'soft', 'Răspundem în grup și în weekend.', 'Lucrezi la temă, dacă n-ai apucat vineri.'],
+    ['Dum', 'Duminică', 'Grup', false, 'Predai', 'soft', 'Răspundem în grup și în weekend.', 'Predai tema până seara.'],
+  ];
+  const weekEl = $('#week'), dayInfo = $('#dayinfo');
+  const todayIdx = (new Date().getDay() + 6) % 7;
+  let selDay = todayIdx;
+  const cellEl = (cls, label) => { const c = document.createElement('span'); c.className = 'cell ' + cls; c.dataset.s = label ? label[0] : ''; const t = document.createElement('span'); t.textContent = label; c.appendChild(t); return c; };
+  WEEK.forEach((d, i) => {
+    const b = document.createElement('button'); b.className = 'wday'; b.type = 'button';
+    b.setAttribute('aria-label', d[1] + (i === todayIdx ? ', azi' : ''));
+    const dn = document.createElement('span'); dn.className = 'd'; dn.textContent = d[0];
+    b.append(dn, cellEl('us' + (d[3] ? '' : ' soft'), d[2]), cellEl(d[5] === 'strong' ? 'you' : d[5] === 'soft' ? 'you soft' : 'none', d[4]));
+    b.addEventListener('click', () => { selDay = i; renderDay(true); });
+    weekEl.appendChild(b);
+  });
+  // all seven days live in the same grid cell, so the card always has the tallest day's height
+  const dayPanels = WEEK.map((d, i) => {
+    const p = document.createElement('div'); p.className = 'dp';
+    const h = document.createElement('h4'); h.textContent = d[1];
+    if (i === todayIdx) { const t = document.createElement('small'); t.textContent = 'azi'; h.appendChild(t); }
+    const mk = (cls, who, txt) => { const w = document.createElement('span'); w.className = 'who ' + cls; w.textContent = who; const q = document.createElement('p'); q.textContent = txt; p.append(w, q); };
+    p.appendChild(h); mk('us', 'Noi', d[6]); mk('you', 'Tu', d[7]);
+    dayInfo.appendChild(p); return p;
+  });
+  glue(dayInfo);
+  function renderDay(animate) {
+    [...weekEl.querySelectorAll('.wday')].forEach((b, i) => b.setAttribute('aria-pressed', String(i === selDay)));
+    dayPanels.forEach((p, i) => { p.classList.toggle('on', i === selDay); p.classList.remove('changed'); });
+    if (animate && !reduced()) { const p = dayPanels[selDay]; void p.offsetWidth; p.classList.add('changed'); }
+  }
+  renderDay(false);
+
+
+  /* ---------- Curriculum ---------- */
+  const LESSONS = [
+    ['0', 'Pregătirea', 'Îți faci conturile și instalezi Claude, după un ghid video.', 'totul instalat și verificat'],
+    ['1', 'Un asistent care te cunoaște', 'De ce greșește AI-ul și cum îi spui tot ce trebuie să știe despre tine.', 'un asistent testat pe 3 sarcini reale'],
+    ['2', 'Agenți care duc treaba la capăt', 'Un agent își face singur planul și, după ce îl aprobi, lucrează direct cu fișierele tale.', 'o sarcină de câteva ore, făcută de agent'],
+    ['3', 'Experiența ta, transformată în rețete', 'Ce faci des și bine devine o rețetă pe care AI-ul o urmează mereu la fel.', 'o rețetă testată pe 5 cazuri reale'],
+    ['4', 'AI conectat la e-mail și documente', 'Ce are voie să facă, ce nu trimite fără acordul tău și cum protejezi datele clienților.', 'o automatizare între două aplicații'],
+    ['5', 'Cât de des greșește AI-ul', 'Numeri greșelile pe cazuri din munca ta și înveți să le reduci.', 'un asistent pe care te poți baza'],
+    ['6', 'Sarcini care pornesc singure', 'AI-ul se apucă de lucru la o oră fixă sau când primești un anumit e-mail.', 'o sarcină săptămânală care merge fără tine'],
+    ['7', 'O aplicație pe care doar o descrii', 'În 20 de minute îți arătăm cum e făcută o aplicație. Apoi îți faci una mică, pentru munca ta.', 'o aplicație folosită și de altcineva'],
+    ['8', 'Când treaba e mai mare', 'Pe unii pași îi fac agenții, la alții decizi tu. Și povestea lui Singularity, cel mai folosit agent intern de la Adobe.', 'proiectul final, pus cap la cap'],
+    ['9', 'Două drumuri', 'Îți duci proiectul în firma în care lucrezi sau în propria afacere.', 'proiectul final, cu cifre concrete'],
+    ['10', 'Ziua prezentărilor', 'Fiecare își prezintă proiectul și primește feedback de la noi și de la colegi.', 'un mod de lucru cu AI care îți rămâne'],
+  ];
+  // what each lesson teaches, concretely
+  const LEARN = {
+    1: ['De ce AI-ul inventează uneori și cum recunoști un răspuns ghicit', 'Îi scrii o singură dată cine ești, cum lucrezi și ce ton folosești, ca să nu mai repeți la fiecare conversație', 'Îi dai documentele tale de referință (modele, reguli, liste de prețuri) într-un proiect Claude', 'Îl testezi pe 3 sarcini din munca ta și compari cu ce făceai înainte'],
+    2: ['Diferența dintre un chat și un agent care lucrează direct în fișierele tale', 'Cum citești planul agentului și ce corectezi înainte să-l aprobi', 'Îi dai un dosar cu fișiere și primești înapoi un tabel sau un document terminat', 'Ce verifici tu la final, ca să nu-ți scape nimic'],
+    3: ['Alegi o sarcină pe care o faci des și o scrii pas cu pas, cu un exemplu bun și unul prost', 'O transformi într-un skill Claude: o rețetă pe care AI-ul o urmează la fel de fiecare dată', 'O testezi pe 5 cazuri reale și o corectezi acolo unde greșește', 'O dai unui coleg, gata de folosit'],
+    4: ['Conectezi Claude la e-mail, calendar și la documentele din Google Drive sau OneDrive', 'Stabilești ce face singur și pentru ce îți cere aprobarea. Nimic nu pleacă fără acordul tău.', 'Anonimizezi datele clienților și afli ce cont îți trebuie ca să lucrezi cu ele după curs', 'Faci o automatizare între două aplicații, de exemplu din e-mail într-un tabel'],
+    5: ['Strângi 20 de cazuri din munca ta la care știi deja răspunsul corect', 'Numeri câte greșește AI-ul și ce fel de greșeli face', 'Schimbi instrucțiunile sau rețeta și măsori din nou', 'Decizi ce lași pe mâna lui și ce verifici de fiecare dată'],
+    6: ['Programezi o sarcină la oră fixă, de exemplu raportul de luni dimineață', 'O pornești automat când vine un anumit e-mail sau apare un fișier nou', 'Primești rezultatul pe e-mail sau într-un document, gata de verificat', 'Afli imediat când ceva nu a mers'],
+    7: ['Cum e făcută o aplicație simplă, explicat fără cod', 'Descrii ce vrei, iar Claude o construiește: un formular, un calculator sau un tabel de urmărire', 'O dai cuiva care n-a văzut-o și o repari după ce îți spune', 'O publici și le trimiți colegilor linkul'],
+    8: ['Împarți un proces mare în pași: ce fac agenții și unde decizi tu', 'Mai mulți agenți care își predau lucrul unul altuia', 'Cum a fost construit Singularity la Adobe: ce a mers și ce nu', 'Pui cap la cap proiectul final'],
+    9: ['Dacă ești angajat: cum îi prezinți proiectul șefului și cum îl folosește echipa', 'Dacă ai firma ta: cum devine un proces al firmei sau un serviciu nou', 'Calculezi orele și banii economisiți, cu cifre din munca ta', 'Scrii regulile de date și de verificare pentru cei care îl vor folosi'],
+    10: ['Îți prezinți proiectul în 5 minute, pe un caz real', 'Primești feedback de la noi și de la colegi', 'Îți salvezi ce ai construit și afli cum continui pe contul tău', 'Primești certificatul de absolvire, dacă ai predat proiectul'],
+  };
+  const DATES = [['2 februarie', '4 februarie'], ['9 februarie', '11 februarie'], ['16 februarie', '18 februarie'], ['23 februarie', '25 februarie'], ['2 martie', '4 martie']];
+  const WEEK_DATES = ['2 și 4 februarie', '9 și 11 februarie', '16 și 18 februarie', '23 și 25 februarie', '2 și 4 martie'];
+  const prog = new URLSearchParams(location.search).get('programa');
+  if (['a', 'b', 'c'].includes(prog)) document.documentElement.dataset.prog = prog;
+  const cssVar = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  let learnOpen = new URLSearchParams(location.search).has('invat'); // ?invat opens the details (screenshots)
+  const WEEKS = [['Bazele', [1, 2]], ['AI în munca ta', [3, 4]], ['Sigur și automat', [5, 6]], ['Construiești', [7, 8]], ['Proiectul tău', [9, 10]]];
+  const phaseTabs = $('#phaseTabs'), lessonsEl = $('#lessons');
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+  WEEKS.forEach((w, i) => {
+    const t = document.createElement('button'); t.className = 'tab'; t.id = 'ph' + i; t.setAttribute('role', 'tab'); t.setAttribute('aria-controls', 'lessons');
+    const sm = document.createElement('small'); sm.innerHTML = '<span class="wide-only">Săptămâna </span><span class="narrow-only">Săpt. </span>' + (i + 1);
+    const lab = document.createElement('span'); lab.className = 'wide-only'; lab.textContent = w[0];
+    const dt = document.createElement('span'); dt.className = 'dates'; dt.textContent = WEEK_DATES[i];
+    t.append(sm, lab, dt);
+    t.addEventListener('click', () => showPhase(i));
+    t.addEventListener('keydown', e => { const map = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: 4 }; if (e.key in map) { e.preventDefault(); const k = (map[e.key] + 5) % 5; showPhase(k); phaseTabs.querySelectorAll('.tab')[k].focus(); } });
+    phaseTabs.appendChild(t);
+  });
+  let curPhase = 0;
+  function showPhase(i) {
+    lessonsEl.style.setProperty('--dx', (i > curPhase ? 24 : i < curPhase ? -24 : 0) + 'px'); lessonsEl.style.setProperty('--dy', i === curPhase ? '8px' : '0px'); curPhase = i;
+    [...phaseTabs.children].filter(t => t.classList.contains('tab')).forEach((t, j) => { t.setAttribute('aria-selected', String(j === i)); t.tabIndex = j === i ? 0 : -1; });
+    const h0 = lessonsEl.offsetHeight;
+    lessonsEl.setAttribute('aria-labelledby', 'ph' + i); lessonsEl.textContent = '';
+    if (i === 0) {
+      const pre = document.createElement('p'); pre.className = 'prep';
+      pre.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+      const sp = document.createElement('span'); const b = document.createElement('b'); b.textContent = 'Înainte de start: ';
+      sp.append(b, document.createTextNode('instalezi Claude după un ghid video și verificăm împreună că merge.'));
+      pre.appendChild(sp); lessonsEl.appendChild(pre);
+    }
+    WEEKS[i][1].forEach((k, j) => {
+      const l = LESSONS[k], c = document.createElement('article'); c.className = 'lesson';
+      const top = document.createElement('div'); top.className = 'lesson-top';
+      const no = document.createElement('span'); no.className = 'no'; no.textContent = 'Lecția ' + l[0];
+      const when = document.createElement('span'); when.className = 'when'; when.textContent = (j === 0 ? 'marți, ' : 'joi, ') + DATES[i][j];
+      top.append(no, when);
+      const h = document.createElement('h4'); h.textContent = l[1];
+      const p = document.createElement('p'); p.textContent = l[2];
+      const o = document.createElement('p'); o.className = 'outcome'; o.innerHTML = CHECK;
+      const os = document.createElement('span'); const ob = document.createElement('b'); ob.textContent = 'Rezultat: '; os.append(ob, document.createTextNode(l[3] + '.')); o.appendChild(os);
+      const mb = document.createElement('button'); mb.type = 'button'; mb.className = 'more-btn'; mb.setAttribute('aria-expanded', String(learnOpen)); mb.setAttribute('aria-controls', 'learn-' + k);
+      mb.innerHTML = '<span>Ce înveți concret</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+      mb.addEventListener('click', () => { const on = !c.classList.contains('open'); c.classList.toggle('open', on); mb.setAttribute('aria-expanded', String(on)); more.inert = !on; });
+      if (learnOpen) c.classList.add('open');
+      const more = document.createElement('div'); more.className = 'more'; more.id = 'learn-' + k; more.inert = !learnOpen;
+      const ul = document.createElement('ul'); (LEARN[k] || []).forEach(t => { const li = document.createElement('li'); li.textContent = t; ul.appendChild(li); }); more.appendChild(ul);
+      c.append(top, h, p, mb, more, o); lessonsEl.appendChild(c);
+    });
+    glue(lessonsEl);
+    if (!reduced()) {
+      lessonsEl.classList.remove('panel-in'); void lessonsEl.offsetWidth; lessonsEl.classList.add('panel-in');
+      const h1 = lessonsEl.offsetHeight;
+      if (h0 && Math.abs(h1 - h0) > 2 && lessonsEl.animate) lessonsEl.animate([{ height: h0 + 'px', overflow: 'hidden' }, { height: h1 + 'px', overflow: 'hidden' }], { duration: parseFloat(cssVar('--d-panel')) || 320, easing: cssVar('--ease-standard') || 'ease-out' });
+    }
+  }
+  showPhase(0);
+
+  /* ---------- FAQ ---------- */
+  const FAQ = [
+    ['Am nevoie de cunoștințe tehnice?', 'Nu. Cursul e gândit pentru oameni care n-au scris niciodată cod. Partea tehnică ți-o explicăm pe înțeles, iar când te blochezi, te ajutăm.'],
+    ['Cât timp îmi ia pe săptămână?', 'Cam 6 ore: două sesiuni live de 90 de minute și două teme de 1–2 ore, când îți convine.'],
+    ['Pot plăti în rate sau din bugetul firmei?', 'Da. Plătești 2.190 de lei integral sau în 2 rate de 1.095 de lei. Dacă plătește firma, alegi factura pe firmă la înscriere sau ceri o proformă. Pe pagina „Pachetul pentru firmă” găsești și un e-mail gata scris pentru șef. Pentru 2–5 colegi din aceeași firmă avem un preț special; scrie-ne și îl stabilim împreună. La final, dacă îți predai proiectul, primești certificatul de absolvire AI la lucru.'],
+    ['Ce se întâmplă dacă lipsesc la o sesiune?', 'Primești înregistrarea a doua zi și faci tema la fel; feedbackul vine ca de obicei. Înregistrările rămân disponibile 6 luni.'],
+    ['Pot lucra cu documentele clienților mei?', 'Da, cu reguli clare. La curs lucrăm doar cu documente anonimizate: nu lipești nume, CNP-uri, adrese sau numere de dosar, ci le înlocuiești cu [Client A]. Contul în care lucrezi la curs e plătit de noi, iar conversațiile din el nu sunt folosite la antrenarea modelelor. Pentru documente reale ale clienților, după curs, îți trebuie un cont al firmei tale, cu contract de prelucrare a datelor. Despre asta e lecția 4.'],
+    ['Ce este Claude și de ce nu ChatGPT?', 'Claude e un asistent AI, la fel ca ChatGPT. L-am ales pentru că acum are cele mai bune unelte pentru agenți și automatizări. Abonamentul Claude e inclus în preț, pentru 2 luni: îți dăm acces la un cont Claude plătit de noi, pe adresa ta de e-mail, cu o săptămână înainte de start și până la trei săptămâni după ultima sesiune. Principiile pe care le înveți se aplică și în ChatGPT.'],
+    ['Ce e mediul de exersare?', 'Un spațiu pregătit de noi, cu documente de test: contracte, facturi, extrase, e-mailuri și rapoarte inventate, dar realiste. Acolo încerci agenții fără să atingi datele tale sau ale clienților, apoi treci la cazurile din munca ta.'],
+  ];
+  const chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  FAQ.forEach((f, i) => {
+    const item = document.createElement('div'); item.className = 'acc-item';
+    const btn = document.createElement('button'); btn.className = 'acc-trigger'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'faq-' + i);
+    const t = document.createElement('span'); t.textContent = f[0]; btn.appendChild(t); btn.insertAdjacentHTML('beforeend', chev);
+    const panel = document.createElement('div'); panel.className = 'acc-panel'; panel.id = 'faq-' + i;
+    const inner = document.createElement('div'); const p = document.createElement('p'); p.textContent = f[1]; inner.appendChild(p); panel.appendChild(inner);
+    btn.addEventListener('click', () => {
+      const open = !item.classList.contains('open');
+      item.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open));
+    });
+    item.append(btn, panel);
+    if (i < 4) { $('#faq').appendChild(item); return; }
+    let rest = $('#faqRest');
+    if (!rest) { rest = document.createElement('div'); rest.className = 'faq-rest'; rest.id = 'faqRest'; rest.appendChild(document.createElement('div')); $('#faq').appendChild(rest); }
+    rest.firstChild.appendChild(item);
+  });
+  const faqMore = document.createElement('button'); faqMore.type = 'button'; faqMore.className = 'faq-more'; faqMore.setAttribute('aria-controls', 'faqRest'); faqMore.setAttribute('aria-expanded', 'false');
+  const faqLabel = open => open ? 'Arată mai puține întrebări' : 'Vezi toate cele ' + FAQ.length + ' întrebări';
+  faqMore.innerHTML = '<span>' + faqLabel(false) + '</span>' + chev;
+  faqMore.addEventListener('click', () => { const open = !$('#faq').classList.contains('all'); $('#faq').classList.toggle('all', open); faqMore.setAttribute('aria-expanded', String(open)); faqMore.querySelector('span').textContent = faqLabel(open); });
+  $('#faq').after(faqMore);
+
+
+
+
+  /* ---------- Sliding selection ink (tabs, week days) ---------- */
+  function ink(container, isSel) {
+    if (!container || container.querySelector(':scope > .ink')) return;
+    container.classList.add('has-ink');
+    const el = document.createElement('span'); el.className = 'ink'; el.setAttribute('aria-hidden', 'true');
+    container.prepend(el);
+    const place = () => {
+      const sel = [...container.children].find(isSel);
+      if (!sel || !sel.offsetWidth) { el.style.opacity = '0'; return; }
+      el.style.opacity = '';
+      el.style.width = sel.offsetWidth + 'px'; el.style.height = sel.offsetHeight + 'px';
+      el.style.borderRadius = getComputedStyle(sel).borderRadius;
+      el.style.transform = `translate(${sel.offsetLeft}px, ${sel.offsetTop}px)`;
+    };
+    place();
+    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('ready')));
+    new MutationObserver(place).observe(container, { subtree: true, attributes: true, attributeFilter: ['aria-selected', 'aria-pressed', 'hidden'] });
+    new ResizeObserver(place).observe(container);
+  }
+  $$('.tabs').forEach(t => ink(t, c => c.getAttribute('aria-selected') === 'true'));
+  ink($('#week'), c => c.getAttribute('aria-pressed') === 'true');
+  $$('.wday').forEach((b, i) => b.querySelectorAll('.cell').forEach((c, r) => c.style.setProperty('--c', i + r * 2)));
+  $$('.fit > div').forEach(card => card.querySelectorAll('li').forEach((li, k) => li.style.setProperty('--k', k)));
+
+  /* ---------- Scroll-in motion ---------- */
+  if (!reduced() && 'IntersectionObserver' in window) {
+    const GROUPS = ['.step', '.planner', '.fit > div', '.hero-photos figure', '.price-card'];
+    const LIFT = ['.hero-photos figure', '.price-card'];
+    const items = [];
+    GROUPS.forEach(sel => $$(sel).forEach(el => { if (el.closest('[data-reveal]')) return; el.dataset.reveal = ''; if (LIFT.includes(sel)) el.classList.add('lift'); el.style.setProperty('--i', Math.min(4, [...el.parentElement.children].indexOf(el))); items.push(el); }));
+    const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { threshold: 0, rootMargin: '0px 0px 10% 0px' });
+    items.forEach(el => rio.observe(el));
+    const revealIn = sel => { const sec = sel && document.querySelector(sel); if (sec) sec.querySelectorAll('[data-reveal]').forEach(x => x.classList.add('in')); };
+    $$('a[href^="#"]').forEach(a => a.addEventListener('click', () => revealIn(a.getAttribute('href'))));
+    if (location.hash) revealIn(location.hash);
+  }
+
+
+  /* ---------- Funnel glue ---------- */
+  if (F && !F.enrollOpen()) {
+    $$('a[href="inscriere.html"]').forEach(a => { a.textContent = 'Intră pe lista pentru grupa următoare'; a.setAttribute('href', '#final'); a.addEventListener('click', e => { e.preventDefault(); openPlan(true); }); });
+    const sb = $('#stickyBar .info span'); if (sb) sb.textContent = 'Înscrierile s-au închis';
+  }
+  if (F) {
+    $$('[data-cta]').forEach(a => a.addEventListener('click', () => F.track(/inscriere\.html/.test(a.getAttribute('href') || '') ? 'cta_enroll' : 'cta_click', { where: a.dataset.cta })));
+    F.track('landing_view', { pentru: new URLSearchParams(location.search).get('pentru') || '' });
+  }
+  // Ad landing variants: ?pentru=avocat|contabil|marketing|antreprenor opens the lab on that job
+  const pentru = new URLSearchParams(location.search).get('pentru');
+  const LEDE = {
+    avocat: 'Zece sesiuni live în 5 săptămâni, pentru avocați: contracte, dosare și termene, cu AI pe care înveți să-l verifici. Nu trebuie să fii din IT.',
+    contabil: 'Zece sesiuni live în 5 săptămâni, pentru contabili: facturi, extrase și clienți, cu AI pe care înveți să-l verifici. Nu trebuie să fii din IT.',
+    marketing: 'Zece sesiuni live în 5 săptămâni, pentru oameni de marketing: campanii, texte și rapoarte, cu AI pe care înveți să-l verifici. Nu trebuie să fii din IT.',
+    antreprenor: 'Zece sesiuni live în 5 săptămâni, pentru antreprenori: clienți, oferte și procesele firmei, cu un AI care lucrează pentru tine. Nu trebuie să fii din IT.',
+  };
+  if (LEDE[pentru]) {
+    $('#top .lede').textContent = LEDE[pentru];
+    $('#heroDemo').textContent = `Vezi 3 exemple pentru ${F.PROFS[pentru].plural}`;
+    const o = opts.find(x => x.dataset.prof === pentru); if (o) o.setAttribute('aria-pressed', 'true');
+    $('#pickStep').hidden = true; $('#carouselStep').hidden = false; renderProf(pentru);
+    requestAnimationFrame(() => goTo(0, false));
+  }
+
+  glue(document.body);
+
+  /* ---------- Screenshot hooks (prototype only): ?prof=X&demo=N&run ---------- */
+  const q = new URLSearchParams(location.search);
+  if (q.has('dlg')) setTimeout(() => (q.get('dlg') === 'out' ? openPlan(true) : openPlan(false)), 300);
+  if (q.has('demo')) {
+    const i = +q.get('demo') || 0;
+    $('#pickStep').hidden = true; $('#carouselStep').hidden = false; renderProf(q.get('prof') || 'avocat');
+    requestAnimationFrame(() => goTo(i, false));
+    if (q.has('run')) { $$('.ctx').forEach(b => b.click()); showWhy($('.bad')); runAgent(true); }
+  }
+})();
+</script>
+</body>
+</html>

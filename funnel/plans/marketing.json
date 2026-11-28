@@ -1,0 +1,67 @@
+{
+  "of": "marketing",
+  "promise": "Cinci sarcini din săptămâna ta de marketing, de la raportul de campanii la reduceri și fișe de produs. Pornești din date, nu din bănuieli.",
+  "today": {
+    "title": "Încearcă azi: de ce s-a mișcat CPA-ul",
+    "why": "Raportul vine oricum săptămâna asta, exportul îl ai deja, iar descompunerea CPA-ului îți dă explicația înainte de ședință.",
+    "prompt": "Ești specialist în marketing digital și pregătești raportul de campanii pentru [șef / client], într-un business [e-commerce / lead gen / clinică]. Ținta: [CPA sau ROAS țintă]. Mai jos e exportul pe [perioada 1] vs. [perioada 2], pe campanii: cheltuială, impresii, CPM, clicuri pe link, CTR pe link, frecvență, conversii, CPA, ROAS.\n1. Tabel: campanie | metrică | perioada 1 | perioada 2 | variație %. Doar rândurile care explică mișcarea CPA-ului.\n2. Descompune variația CPA-ului în CPM, CTR pe link și rata de conversie (conversii ÷ clicuri pe link), cu calculul arătat.\n3. Două secțiuni separate: „Ce arată datele” și „Ipoteze de verificat”, inclusiv dacă scăderea conversiilor poate veni din măsurare (consimțământ, pixel, atribuire), nu din campanie.\n4. Maximum 3 acțiuni, fiecare legată de un rând din tabel.\n5. E-mail de raport sub 150 de cuvinte, fără jargon.\nNu inventa cifre, benchmark-uri sau cauze externe. Dacă lipsește o coloană, spune ce lipsește. Marchează ce nu e sigur.\n[exportul lipit aici]"
+  },
+  "tasks": [
+    {
+      "title": "Raportul de campanii: de ce s-a mișcat CPA-ul",
+      "pain": "Pierzi o oră pe exporturi și tot n-ai o explicație clară când șeful sau clientul întreabă de ce a crescut CPA-ul.",
+      "give": "Exportul din Ads Manager sau Google Ads pe două perioade, pe campanii, cu cheltuială, CPM, clicuri pe link, CPA, ROAS",
+      "get": "Tabel cu variațiile, fapte separate de ipoteze, 3 acțiuni și un e-mail de raport sub 150 de cuvinte",
+      "prompt": "Ești specialist în marketing digital și pregătești raportul de campanii pentru [șef / client], într-un business [e-commerce / lead gen / clinică]. Ținta: [CPA sau ROAS țintă]. Mai jos e exportul pe [perioada 1] vs. [perioada 2], pe campanii: cheltuială, impresii, CPM, clicuri pe link, CTR pe link, frecvență, conversii, CPA, ROAS.\n1. Tabel: campanie | metrică | perioada 1 | perioada 2 | variație %. Doar rândurile care explică mișcarea CPA-ului.\n2. Descompune variația CPA-ului în CPM, CTR pe link și rata de conversie (conversii ÷ clicuri pe link), cu calculul arătat.\n3. Două secțiuni separate: „Ce arată datele” și „Ipoteze de verificat”, inclusiv dacă scăderea conversiilor poate veni din măsurare (consimțământ, pixel, atribuire), nu din campanie.\n4. Maximum 3 acțiuni, fiecare legată de un rând din tabel.\n5. E-mail de raport sub 150 de cuvinte, fără jargon.\nNu inventa cifre, benchmark-uri sau cauze externe. Dacă lipsește o coloană, spune ce lipsește. Marchează ce nu e sigur.\n[exportul lipit aici]",
+      "check": "Refă în export 2–3 calcule (CPA = cost / conversii) și verifică dacă Ads Manager și GA4 numără aceeași conversie, cu aceeași atribuire.",
+      "saves": "Estimare: cam 1 oră la fiecare raport",
+      "lesson": 6,
+      "course": "La curs, raportul se pregătește singur în fiecare luni, din exporturile tale, iar tu doar îl verifici."
+    },
+    {
+      "title": "Reducerile, verificate față de prețul minim din 30 de zile",
+      "pain": "Scrii „-40%” pe zeci de produse, iar ANPC verifică exact reducerea față de cel mai mic preț din ultimele 30 de zile.",
+      "give": "Produsele cu prețul promoțional, reducerea afișată, prețul minim din 30 de zile și textele din reclamă și de pe pagină",
+      "get": "Reducerile care nu se susțin, cu calculul, prețurile care diferă între reclamă și pagină și formulări mai sigure",
+      "prompt": "Ești specialist în marketing pentru un magazin din România și verifici o campanie de reduceri înainte de lansare. Mai jos ai produsele (cod, preț promoțional, reducerea afișată, cel mai mic preț practicat în ultimele 30 de zile) și textele campaniei: reclame, e-mail, pagina de produs.\n1. Tabel: produs | reducerea afișată | reducerea calculată față de prețul minim din 30 de zile | se susține? (da / nu / neclar). Arată calculul.\n2. Produsele la care prețul sau data de final diferă între reclamă, e-mail și pagină.\n3. Afirmațiile greu de dovedit („cel mai mic preț”, „stoc limitat”, „doar azi”), cu citatul exact și ce dovadă ar cere.\n4. Pentru fiecare problemă, o formulare mai sigură.\nNu cita legi și nu da concluzii juridice; scrie „DE VERIFICAT CU JURISTUL” unde e cazul. Nu inventa prețuri. Marchează ce nu poți calcula.\n\nProduse: [lipește tabelul]\nTexte: [lipește textele]",
+      "check": "Refă 3 calcule în Excel și citește pe anpc.ro regulile pentru anunțarea reducerilor; la dubii, întreabă juristul înainte de lansare.",
+      "saves": "Estimare: cam 1 oră la fiecare campanie",
+      "lesson": 5,
+      "course": "La curs, măsori pe campaniile tale unde greșește AI-ul la calcule și cum prinzi greșelile înainte de lansare."
+    },
+    {
+      "title": "Concepte noi pentru Meta, din reclamele care au mers",
+      "pain": "Briefurile pornesc din aceleași 3 idei, iar „testele” sunt variații de culoare care nu-ți spun ce mesaj vinde.",
+      "give": "Cele mai bune și cele mai slabe reclame, cu cheltuială, CTR pe link, CPA, plus obiecțiile clienților",
+      "get": "Ce au în comun câștigătoarele, 4 concepte cu ipoteză, câte 3 hook-uri și 2 briefuri pentru designer",
+      "prompt": "Ești strateg de creative pentru Meta Ads. Produs: [produs, preț, ofertă]. Public: [public]. Mai jos: cele mai bune și cele mai slabe [5] reclame din ultimele [90] de zile (text, format, cheltuială, CTR pe link, CPA, rata de vizionare la 3 secunde) și obiecțiile frecvente ale clienților.\n1. Ce au în comun câștigătoarele față de pierzătoare, doar din datele lipite. Spune care reclame au cheltuit prea puțin ca să tragi o concluzie.\n2. 4 concepte cu adevărat diferite (alt unghi, altă obiecție, alt moment din viața clientului), nu variații de culoare sau de titlu, fiecare cu ipoteza lui.\n3. Pentru fiecare concept: 3 hook-uri (primele 3 secunde sau primul rând) și formatul potrivit.\n4. Pentru 2 concepte, brief de designer: mesaj, vizual, text pe ecran sub 8 cuvinte, CTA.\nNu inventa rezultate sau benchmark-uri. Nu promite rezultate de sănătate, slăbire sau câștig. Marchează ce e presupunere.\n[datele lipite aici]",
+      "check": "Compară promisiunile din hook-uri cu ce livrează produsul și cu politicile Meta; testează conceptele printr-un A/B test, nu în același ad set.",
+      "saves": "Estimare: cam 1 oră la fiecare rundă de test",
+      "lesson": 3,
+      "course": "La curs, felul tău de a construi concepte devine o rețetă pe care o rulezi la fiecare rundă de test."
+    },
+    {
+      "title": "Obiecțiile clienților, din review-uri, în reclame",
+      "pain": "Ai sute de review-uri pe eMAG și Google și tichete la suport, dar textele de campanie se scriu tot din ce credeți voi despre produs.",
+      "give": "50–200 de review-uri sau tichete, fără nume, e-mailuri, telefoane sau numere de comandă",
+      "get": "Teme numărate, citate exacte, obiecțiile dinainte de cumpărare și 10 formulări cu citatul-sursă",
+      "prompt": "Ești specialist în voice of customer. Mai jos sunt [număr] review-uri și tichete de suport pentru [produs / serviciu], anonimizate.\n1. Tabel: temă | de câte ori apare (numără, nu estima) | 2 citate exacte, cuvânt cu cuvânt | tip (beneficiu, obiecție, teamă, comparație cu alternativa).\n2. Top 5 obiecții de dinainte de cumpărare, cu formularea clienților.\n3. 10 formulări pentru reclame și landing page, construite din cuvintele clienților, fiecare cu citatul-sursă.\n4. Ce nu acoperă review-urile: întrebări la care nu ai răspuns din text.\nNu scrie recenzii sau testimoniale noi și nu parafraza citatele și nu inventa teme care nu apar în text. Pune review-urile ambigue la „neclar”. Separă ce arată textele de interpretările tale.\n[review-urile lipite aici]",
+      "check": "Caută fiecare citat în textul original (Ctrl+F) și renumără 2–3 teme. Frecvențele numărate de AI pot ieși greșit pe texte lungi.",
+      "saves": "Estimare: cam 2 ore la fiecare analiză",
+      "lesson": 2,
+      "course": "La curs, agentul citește tot exportul de review-uri din fișier, nu doar 200 lipite în chat."
+    },
+    {
+      "title": "Titluri și descrieri pentru sute de produse, din feed",
+      "pain": "Vine un furnizor nou cu 300 de produse, iar foaia lui de specificații trebuie rescrisă în titluri și descrieri, produs cu produs.",
+      "give": "Un produs scris bine de tine și specificațiile din feed sau din Excelul furnizorului, câte 20–30 o dată",
+      "get": "Titlu, descriere și beneficii pentru fiecare produs, în tonul tău, plus câmpurile care lipsesc din feed",
+      "prompt": "Ești specialist în conținut pentru un magazin online din România care vinde pe [site-ul propriu / eMAG Marketplace]. Mai jos ai un produs scris cum ne place (modelul) și specificațiile pentru [20] de produse noi, din feed-ul furnizorului.\n1. Pentru fiecare produs: un titlu de cel mult [150] de caractere, în ordinea tip produs, brand, model, atribute importante; o descriere de 60–100 de cuvinte, în tonul modelului; 3–5 beneficii scurte.\n2. Un tabel: cod produs | câmpuri care lipsesc sau par greșite în feed.\nScrie doar din specificațiile date: nu inventa dimensiuni, materiale, certificări sau compatibilități. Nu pune în descriere preț, livrare, garanție sau date de contact. Unde lipsește o informație, scrie „DE COMPLETAT”.\n\nModel: [un produs scris bine]\nSpecificații: [lipește rândurile din feed, cu capul de tabel]",
+      "check": "Verifică 3–5 produse cu foaia furnizorului și citește regulile de titlu ale platformei din contul de seller, înainte de import.",
+      "saves": "Estimare: cam 2 ore la 30 de produse",
+      "lesson": 1,
+      "course": "La curs, asistentul știe deja tonul brandului și modelul tău de descriere, așa că lipești doar feed-ul."
+    }
+  ],
+  "rule": "Nu lipi liste de clienți, exporturi din CRM sau audiențe. Exporturile agregate din Ads Manager și GA4 sunt de obicei în regulă, dacă firma o permite. În ChatGPT și Claude, oprește din setări antrenarea pe conversații."
+}

@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Înscriere: grupa din februarie | AI la lucru</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="funnel.css">
+<style>
+.co { display: grid; gap: var(--sp-6); padding-block: var(--sp-6) var(--sp-12); }
+.co-head { display: flex; flex-direction: column; gap: var(--sp-2); }
+.step-block { display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-5); }
+.step-block + .step-block { margin-top: var(--sp-4); }
+.step-block h2 { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-m); font-weight: 650; letter-spacing: -0.01em; }
+.step-block h2 .n { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-size: var(--fs-xs); font-variant-numeric: tabular-nums; }
+.firm-fields, .pf-fields { display: grid; gap: var(--sp-3); }
+.firm-fields[hidden], .pf-fields[hidden] { display: none; }
+.cui-row { display: grid; grid-template-columns: 1fr auto; gap: var(--sp-2); align-items: end; }
+/* Everything under the pay button is one centred column, so it reads as part of the button */
+.pay-box { display: flex; flex-direction: column; align-items: center; gap: var(--sp-3); text-align: center; }
+.pay-box .btn { align-self: stretch; }
+.secure { max-width: 52ch; font-size: var(--fs-xs); color: var(--text-2); }
+.secure svg { display: inline-block; width: 16px; height: 16px; vertical-align: -3px; margin-right: var(--sp-1); }
+.rate-note { align-self: stretch; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-m); background: var(--surface); font-size: var(--fs-s); text-align: left; }
+.guarantee { max-width: 52ch; font-size: var(--fs-s); }
+.guarantee svg { display: inline-block; width: 20px; height: 20px; vertical-align: -4px; margin-right: var(--sp-2); color: var(--accent); }
+/* Order summary */
+.sum { display: flex; flex-direction: column; gap: var(--sp-4); padding: var(--sp-5); border-radius: var(--r-l); }
+.sum h2 { font-family: var(--font-display); font-weight: 500; font-size: 26px; letter-spacing: -0.02em; line-height: 1.1; }
+.sum .rows { display: flex; flex-direction: column; gap: var(--sp-2); padding-top: var(--sp-3); border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.sum .rows div { display: flex; justify-content: space-between; gap: var(--sp-3); font-size: var(--fs-s); }
+.sum .rows .total { font-size: var(--fs-l); font-weight: 650; padding-top: var(--sp-2); }
+.sum .rows .total span:last-child { font-family: var(--font-display); font-size: 30px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+.sum .extra { font-size: var(--fs-xs); color: var(--text-2); }
+.people { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-s); }
+.faces { display: flex; }
+.faces span { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-size: var(--fs-s); background: color-mix(in srgb, var(--accent) 18%, var(--card)); box-shadow: 0 0 0 2px var(--sec-bg); }
+.faces span + span { margin-left: -8px; }
+.sum-toggle { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); width: 100%; min-height: 56px; padding: var(--sp-3) var(--sp-5); border-radius: var(--r-l); background: var(--card); box-shadow: 0 0 0 1px var(--line); font-weight: 650; }
+.sum-toggle svg { width: 20px; height: 20px; transition: transform var(--d-panel) var(--ease-standard); }
+.sum-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+.sum-wrap { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--d-panel) var(--ease-standard); }
+.sum-wrap > div { overflow: hidden; }
+.sum-wrap.open { grid-template-rows: 1fr; }
+.sum-wrap.open > div { padding-top: var(--sp-2); }
+.closed-note { padding: var(--sp-5); border-radius: var(--r-l); }
+.choice > span:not(.dot):not(.side) { flex: 1 1 0; min-width: 0; }
+@media (max-width: 599px) { .choice { display: grid; grid-template-columns: 20px minmax(0, 1fr); align-items: start; } .choice .side { grid-column: 2; margin-left: 0; text-align: left; } }
+
+
+/* One step open at a time */
+.step-block { gap: 0; }
+.step-block + .step-block { margin-top: var(--sp-3); }
+.step-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 var(--sp-3); }
+.step-head h2 { min-height: 32px; }
+.step-head h2:focus { outline: none; }
+.step-sum { grid-column: 1; margin: var(--sp-1) 0 0 calc(28px + var(--sp-3)); font-size: var(--fs-s); color: var(--text-2); overflow-wrap: anywhere; }
+.step-sum:empty, .step-block:not(.done) .step-sum { display: none; }
+.step-edit { grid-column: 2; grid-row: 1; display: none; min-height: 44px; padding: 0 var(--sp-2); font-size: var(--fs-s); font-weight: 650; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
+.step-block.done .step-edit { display: inline-flex; align-items: center; }
+.step-block.done h2 .n { background: var(--success); }
+.step-block.todo h2 { color: var(--text-2); }
+.step-block.todo h2 .n { background: none; color: var(--text-2); box-shadow: inset 0 0 0 1.5px var(--control-line); }
+.step-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--d-panel) var(--ease-standard); }
+.step-inner { display: flex; flex-direction: column; gap: var(--sp-4); min-height: 0; overflow: hidden; }
+.step-block.open .step-body { grid-template-rows: 1fr; }
+.step-block.open .step-inner { padding-top: var(--sp-4); }
+.step-block.open.settled .step-inner { overflow: visible; }
+.step-next { align-self: stretch; }
+@media (min-width: 600px) { .step-next { align-self: flex-start; min-width: 200px; } }
+
+@media (min-width: 900px) {
+  .co { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: var(--sp-12); align-items: start; padding-block: var(--sp-10) var(--sp-16); }
+  .co-side { position: sticky; top: calc(var(--nav-h) + var(--sp-6)); }
+  .sum-toggle { display: none; }
+  .sum-wrap { display: block; }
+  .sum-wrap > div { overflow: visible; padding-top: 0 !important; }
+  .sum { padding: var(--sp-8); }
+  .step-block { padding: var(--sp-6) var(--sp-8); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Sari la formular</a>
+<header class="topbar"><div class="wrap topbar-inner">
+  <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span>AI la lucru</a>
+  <a class="back" href="index.html#pret"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Înapoi</a>
+</div></header>
+
+<main id="main" data-theme="cream">
+  <div class="wrap co">
+    <div class="co-main">
+      <div class="co-head" style="margin-bottom: var(--sp-5)">
+        <h1 class="display h2">Rezervă-ți locul în grupa din februarie</h1>
+        <p class="muted" id="closeLine">10 sesiuni live, marțea și joia la 19:00, între 2 februarie și 4 martie. Înscrierile se închid duminică, 31 ianuarie.</p>
+      </div>
+
+      <div class="co-side-mobile">
+        <button class="sum-toggle" type="button" id="sumToggle" aria-expanded="false" aria-controls="sumWrap"><span>Comanda ta: <span class="tnum" id="toggleTotal">2.190 lei</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+
+      <p class="sr-only" id="formStatus" role="status"></p>
+      <form id="form" novalidate style="margin-top: var(--sp-4)">
+        <section class="card step-block open" id="sec-you" aria-labelledby="h-you">
+          <div class="step-head"><h2 id="h-you" tabindex="-1"><span class="n" aria-hidden="true">1</span>Datele tale</h2><button class="step-edit" type="button" data-edit="0">Modifică<span class="sr-only"> datele tale</span></button><p class="step-sum" id="sum1"></p></div>
+          <div class="step-body"><div class="step-inner">
+          <div class="field"><label for="email">E‑mail</label><input class="input" id="email" name="email" type="email" autocomplete="email" inputmode="email" enterkeyhint="next" required aria-describedby="email-err email-hint"><span class="hint" id="email-hint">Aici primești factura, linkurile de Zoom și înregistrările. Dacă nu termini înscrierea, îți trimitem un memento.</span><span class="err" id="email-err"></span></div>
+          <div class="field"><label for="name">Nume și prenume</label><input class="input" id="name" name="name" autocapitalize="words" enterkeyhint="next" autocomplete="name" required aria-describedby="name-err"><span class="err" id="name-err"></span></div>
+          <div class="field"><label for="phone">Telefon <span class="muted" style="font-weight:500">(opțional, doar pentru WhatsApp)</span></label><input class="input" id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="next" placeholder="07xx xxx xxx" aria-describedby="phone-err"><span class="err" id="phone-err"></span></div>
+          <label class="tick"><input type="checkbox" name="whatsapp" id="whatsapp">Vreau să primesc pe WhatsApp un memento înainte de fiecare sesiune. Pot renunța oricând.</label>
+          <label class="tick"><input type="checkbox" name="marketing" id="marketing">Vreau și e‑mailuri cu exemple pentru munca mea și noutăți despre curs. Pot renunța oricând.</label>
+            <button class="btn step-next" type="button" data-next="0">Continuă</button>
+          </div></div>
+        </section>
+
+        <section class="card step-block" id="sec-plan" aria-labelledby="h-plan">
+          <div class="step-head"><h2 id="h-plan" tabindex="-1"><span class="n" aria-hidden="true">2</span>Integral sau în rate</h2><button class="step-edit" type="button" data-edit="1">Modifică<span class="sr-only"> integral sau în rate</span></button><p class="step-sum" id="sum2"></p></div>
+          <div class="step-body"><div class="step-inner">
+          <div class="choices" role="radiogroup" aria-labelledby="h-plan">
+            <label class="choice"><input type="radio" name="plan" value="integral" checked><span class="dot" aria-hidden="true"></span><span><b>Integral</b><small>O singură plată</small></span><span class="side">2.190 lei</span></label>
+            <label class="choice"><input type="radio" name="plan" value="rate"><span class="dot" aria-hidden="true"></span><span><b>În 2 rate</b><small>1.095 de lei acum și 1.095 de lei peste o lună. Cu cardul, a doua rată se debitează automat. Același total, fără dobândă sau comision.</small></span><span class="side">2 × 1.095 lei</span></label>
+          </div>
+            <button class="btn step-next" type="button" data-next="1">Continuă</button>
+          </div></div>
+        </section>
+
+        <section class="card step-block" id="sec-inv" aria-labelledby="h-inv">
+          <div class="step-head"><h2 id="h-inv" tabindex="-1"><span class="n" aria-hidden="true">3</span>Factura</h2><button class="step-edit" type="button" data-edit="2">Modifică<span class="sr-only"> factura</span></button><p class="step-sum" id="sum3"></p></div>
+          <div class="step-body"><div class="step-inner">
+          <div class="seg" role="radiogroup" aria-label="Factura pe">
+            <label><input type="radio" name="who" value="pf" checked>Pe mine</label>
+            <label><input type="radio" name="who" value="firma">Pe firmă</label>
+          </div>
+          <div class="pf-fields" id="pfFields">
+            <div class="field"><label for="addr">Adresa</label><input class="input" id="addr" name="addr" autocapitalize="words" enterkeyhint="next" autocomplete="street-address" required aria-describedby="addr-err"><span class="err" id="addr-err"></span></div>
+            <div class="row2">
+              <div class="field"><label for="city">Localitatea</label><input class="input" id="city" name="city" autocapitalize="words" enterkeyhint="next" autocomplete="address-level2" required aria-describedby="city-err"><span class="err" id="city-err"></span></div>
+              <div class="field"><label for="county">Județul</label><input class="input" id="county" name="county" autocapitalize="words" enterkeyhint="next" autocomplete="address-level1" required aria-describedby="county-err"><span class="err" id="county-err"></span></div>
+            </div>
+          </div>
+          <div class="firm-fields" id="firmFields" hidden>
+            <div class="cui-row">
+              <div class="field"><label for="cui">CUI / CIF <span class="muted" style="font-weight:500">(fără RO)</span></label><input class="input" id="cui" name="cui" inputmode="numeric" placeholder="12345678" aria-describedby="cui-err"></div>
+              <button class="btn ghost sm" type="button" id="cuiFill">Completează din ANAF</button>
+            </div>
+            <span class="err" id="cui-err"></span>
+            <div class="field"><label for="firm">Denumirea firmei sau a cabinetului</label><input class="input" id="firm" name="firm" autocapitalize="words" enterkeyhint="next" autocomplete="organization" aria-describedby="firm-err"><span class="err" id="firm-err"></span></div>
+            <div class="field"><label for="faddr">Sediul social</label><input class="input" id="faddr" name="faddr" autocapitalize="words" enterkeyhint="next" aria-describedby="faddr-err"><span class="err" id="faddr-err"></span></div>
+            <p class="muted tiny">Firmele pot plăti și prin transfer bancar: îți trimitem proforma pe e‑mail. Ai nevoie de aprobarea șefului? <a class="link" href="firma.html">Pachetul pentru firmă</a> are tot ce trebuie.</p>
+          </div>
+            <button class="btn step-next" type="button" data-next="2">Continuă</button>
+          </div></div>
+        </section>
+
+        <section class="card step-block" id="sec-pay" aria-labelledby="h-pay">
+          <div class="step-head"><h2 id="h-pay" tabindex="-1"><span class="n" aria-hidden="true">4</span>Cum plătești</h2><button class="step-edit" type="button" data-edit="3">Modifică<span class="sr-only"> cum plătești</span></button><p class="step-sum" id="sum4"></p></div>
+          <div class="step-body"><div class="step-inner">
+          <div class="choices" role="radiogroup" aria-labelledby="h-pay">
+            <label class="choice"><input type="radio" name="method" value="card" checked><span class="dot" aria-hidden="true"></span><span><b>Card</b><small>Visa, Mastercard, Apple Pay sau Google Pay, pe pagina securizată Stripe</small></span></label>
+            <label class="choice"><input type="radio" name="method" value="transfer"><span class="dot" aria-hidden="true"></span><span><b>Transfer bancar</b><small>Îți trimitem proforma pe e‑mail și îți păstrăm locul 3 zile lucrătoare, cel mult până pe 31 ianuarie.</small></span></label>
+          </div>
+          <label class="tick"><input type="checkbox" id="terms" name="terms" required aria-describedby="terms-err terms-links"><span>Am citit și accept termenii și condițiile și am luat la cunoștință informațiile despre dreptul de retragere.</span></label>
+          <p class="tiny muted" id="terms-links" style="margin-top: calc(-1 * var(--sp-2)); padding-left: calc(20px + var(--sp-3))"><a class="link" href="#" data-stub="Prototip: aici se deschid Termenii și condițiile.">Termenii și condițiile</a> · <a class="link" href="#" data-stub="Prototip: aici se deschide pagina despre dreptul de retragere.">Dreptul de retragere</a></p>
+          <label class="tick" id="earlyTick" hidden><input type="checkbox" id="early" name="early" aria-describedby="early-err"><span>Vreau să încep cursul înainte să expire termenul de retragere de 14 zile. Înțeleg că, dacă mă retrag după prima sesiune, plătesc sesiunile ținute până atunci, câte 219 de lei pe sesiune.</span></label>
+          <span class="err" id="early-err"></span>
+          <span class="err" id="terms-err"></span>
+          <div class="pay-box">
+            <p class="rate-note" id="rateNote" hidden></p>
+            <button class="btn block" type="submit" id="payBtn">Plătește 2.190 lei</button>
+            <p class="secure" id="refundLine"></p>
+            <p class="secure"><a class="link" href="#" data-stub="Prototip: aici se deschide WhatsApp.">Întrebări? Scrie-ne pe WhatsApp</a></p>
+            <p class="secure">Folosim datele tale pentru înscriere, factură și mesajele despre curs, inclusiv un memento dacă nu termini înscrierea.&nbsp;<a class="link" href="#" data-stub="Prototip: aici se deschide politica de confidențialitate.">Confidențialitate</a></p>
+            <p class="secure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Plata e procesată de Stripe. Nu vedem și nu păstrăm datele cardului.</p>
+          </div>
+          </div></div>
+        </section>
+      </form>
+    </div>
+
+    <aside class="co-side" aria-label="Comanda ta">
+      <div class="sum-wrap" id="sumWrap"><div>
+        <div class="sum" data-theme="white" style="box-shadow: 0 0 0 1px var(--line)">
+          <div class="stack" style="--gap: var(--sp-1)"><span class="muted small">AI la lucru</span><h2>Grupa din februarie</h2></div>
+          <ul class="checks small">
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>10 sesiuni live, marțea și joia, 19:00–20:30</span></li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>2 februarie – 4 martie 2027</span></li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Feedback scris la fiecare temă și certificat de absolvire la final</span></li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Abonamentul Claude inclus, 2 luni</span></li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Ne scrii direct, din ziua în care te înscrii</span></li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Înregistrările, 6 luni</span></li>
+          </ul>
+          <div class="rows">
+            <div><span id="rowLabel">Curs, plată integrală</span><span id="rowPrice">2.190 lei</span></div>
+            <div class="muted" id="rowTotalRate" hidden><span>Total, în 2 rate</span><span>2.190 lei</span></div>
+            <div class="muted"><span>din care TVA</span><span id="rowVat">380 lei</span></div>
+            <div class="total"><span id="totalLabel">Plătești azi</span><span id="totalPrice">2.190 lei</span></div>
+          </div>
+          <div class="people"><span class="faces" aria-hidden="true"><span>Ș</span><span>M</span></span><span>Predau Ștefan și Mihai, ingineri în inteligență artificială la Adobe.</span></div>
+          <p class="muted tiny" id="seatsNote">20 de locuri în grupă.</p>
+        </div>
+      </div></div>
+    </aside>
+  </div>
+</main>
+
+<footer class="footer" data-theme="ink">
+  <div class="wrap footer-row">
+    <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span>AI la lucru</a>
+    <span class="legal tiny">LUCID LABS S.R.L., CUI RO54838465, Nr. Reg. Com. J2026037089001, Str. Nerva Traian 27-33, Sc. B, Et. 1, Ap. BIR. 6, Sector 3, București.</span>
+    <span class="anpc"><a href="https://anpc.ro/">ANPC</a><a href="https://anpc.ro/ce-este-sal/">SAL</a></span>
+  </div>
+</footer>
+
+<script src="funnel.js"></script>
+<script>
+(function () {
+  const F = window.Funnel, C = F.COHORT, { $, $$ } = F;
+  const form = $('#form');
+  const q = new URLSearchParams(location.search);
+
+  // Prefill from the lab sign-up, if any
+  const lead = F.store.get('lead') || {};
+  if (lead.email) $('#email').value = lead.email;
+  if (lead.name) $('#name').value = lead.name;
+  if (q.get('plan') === 'rate') form.plan.value = 'rate';
+  if (q.get('factura') === 'firma' || (lead.answers && lead.answers.plata === 'firma')) form.who.value = 'firma';
+
+  $('#refundLine').textContent = C.refund;
+  if (C.seatsLeft != null) $('#seatsNote').textContent = `Mai sunt ${C.seatsLeft} locuri din ${C.seatsTotal}.`;
+  if (!F.enrollOpen()) {
+    $('#closeLine').textContent = 'Înscrierile pentru grupa din februarie s-au închis. Scrie-ne și îți spunem când deschidem grupa următoare.';
+  }
+
+  // Order summary, button label and VAT follow the choices
+  function sync() {
+    const rate = form.plan.value === 'rate', transfer = form.method.value === 'transfer', firma = form.who.value === 'firma';
+    const today = rate ? C.rate : C.price;
+    $('#rowLabel').textContent = rate ? `Curs, în ${C.rates} rate` : 'Curs, plată integrală';
+    $('#rowPrice').textContent = rate ? `${C.rates} × ${F.lei(C.rate)}` : F.lei(C.price);
+    $('#rowVat').textContent = F.lei(Math.round(today - today / 1.21));
+    $('#rowTotalRate').hidden = !rate;
+    $('#totalLabel').textContent = transfer ? 'De plătit prin transfer' : 'Plătești azi';
+    $('#totalPrice').textContent = F.lei(today);
+    $('#toggleTotal').textContent = F.lei(today) + (rate ? ' acum' : '');
+    $('#payBtn').textContent = transfer ? 'Trimite-mi proforma' : rate ? `Plătește prima rată: ${F.lei(C.rate)}` : `Plătește ${F.lei(C.price)}`;
+    $('#pfFields').hidden = firma; $('#firmFields').hidden = !firma;
+    ['addr', 'city', 'county'].forEach(id => $('#' + id).required = !firma);
+    ['cui', 'firm', 'faddr'].forEach(id => $('#' + id).required = firma);
+  }
+  // Early start: within 14 days of the first session an individual must ask to start early
+  const now = q.get('azi') ? Date.parse(q.get('azi')) : Date.now();
+  const startTs = Date.parse(C.sessions[0] + 'T19:00:00+02:00'), day = 864e5;
+  const earlyShown = () => form.who.value === 'pf' && now >= startTs - 22 * day;
+  const earlyRequired = () => form.who.value === 'pf' && now >= startTs - 15 * day;
+  function syncLegal() {
+    const firma = form.who.value === 'firma', rate = form.plan.value === 'rate', transfer = form.method.value === 'transfer';
+    $('#earlyTick').hidden = !earlyShown();
+    $('#refundLine').textContent = firma ? 'Pentru facturile pe firmă nu se aplică dreptul de retragere al consumatorilor.' : C.refund + ' Dacă cursul a început deja la cererea ta, plătești doar sesiunile ținute.';
+    const rn = $('#rateNote'); rn.hidden = !rate;
+    if (rate) {
+      const d0 = new Date(now), d2 = new Date(d0.getFullYear(), d0.getMonth() + 1, 1); d2.setDate(Math.min(d0.getDate(), new Date(d2.getFullYear(), d2.getMonth() + 1, 0).getDate()));
+      const when = d2.toLocaleDateString('ro-RO', { day: 'numeric', month: 'long' });
+      rn.textContent = transfer ? `Acum primești proforma pentru prima rată, ${F.lei(C.rate)}. Pe a doua ți-o trimitem pe ${when}. Total: ${F.lei(C.price)}.` : `Azi plătești ${F.lei(C.rate)}. A doua rată, ${F.lei(C.rate)}, se debitează automat de pe același card pe ${when}. Total: ${F.lei(C.price)}, fără cost în plus.`;
+    }
+  }
+  form.addEventListener('change', () => { sync(); syncLegal(); }); sync(); syncLegal();
+
+  // Phone: collapsible summary at the top
+  const tog = $('#sumToggle'), wrap = $('#sumWrap');
+  const mq = matchMedia('(min-width: 900px)');
+  function placeSummary() { (mq.matches ? $('.co-side') : $('.co-side-mobile')).appendChild(wrap); wrap.inert = !mq.matches && tog.getAttribute('aria-expanded') !== 'true'; $('.co-side').hidden = !mq.matches; }
+  mq.addEventListener('change', placeSummary); placeSummary();
+  tog.addEventListener('click', () => { const open = tog.getAttribute('aria-expanded') !== 'true'; tog.setAttribute('aria-expanded', String(open)); wrap.classList.toggle('open', open); wrap.inert = !open; });
+
+  // Abandoned-checkout capture: once we have a valid e‑mail, the reminder (and, with consent, the newsletter) can start
+  const capture = () => { if (!F.emailOk($('#email').value)) return; F.store.set('checkout', { email: $('#email').value.trim(), name: $('#name').value.trim(), marketing: $('#marketing').checked, at: Date.now() }); F.track('checkout_email', { marketing: $('#marketing').checked }); };
+  $('#email').addEventListener('blur', capture);
+
+  // One step open at a time
+  const steps = $$('.step-block');
+  let reached = 0;
+  const PLAN_LABEL = { integral: 'Integral, 2.190 lei', rate: 'În 2 rate de 1.095 lei' };
+  function summarize() {
+    const v = id => $('#' + id).value.trim(), join = (...x) => x.filter(Boolean).join(', ');
+    $('#sum1').textContent = join(v('name'), v('email'), $('#whatsapp').checked ? v('phone') : '');
+    $('#sum2').textContent = PLAN_LABEL[form.plan.value];
+    $('#sum3').textContent = form.who.value === 'firma' ? join(v('firm') && 'Pe firmă: ' + v('firm'), v('cui') && 'CUI ' + v('cui')) : join(v('name') && 'Pe ' + v('name'), v('city'));
+  }
+  function go(i, focus) {
+    reached = Math.max(reached, i); summarize();
+    steps.forEach((s, k) => {
+      const open = k === i;
+      s.classList.toggle('open', open); s.classList.remove('settled');
+      s.classList.toggle('done', !open && k < reached);
+      s.classList.toggle('todo', !open && k > reached);
+      s.querySelector('.step-body').inert = !open;
+    });
+    const s = steps[i];
+    // scroll only once the step has finished opening, so the smooth scroll doesn't chase moving heights
+    let settled = false;
+    const settle = e => {
+      if (settled || (e && e.target !== e.currentTarget)) return; settled = true; s.querySelector('.step-body').removeEventListener('transitionend', settle);
+      s.classList.add('settled');
+      if (focus) { const r = s.getBoundingClientRect(); if (r.top < 0 || r.top > innerHeight * 0.4) s.scrollIntoView({ behavior: F.reduced() ? 'auto' : 'smooth', block: 'start' }); }
+    };
+    if (focus) s.querySelector('h2').focus({ preventScroll: true });
+    if (F.reduced()) settle(); else { s.querySelector('.step-body').addEventListener('transitionend', settle); setTimeout(settle, 400); }
+  }
+  $$('[data-next]').forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.next;
+    if (!validateStep(k)) return;
+    if (k === 0) capture();
+    F.track('checkout_step', { step: k + 2 });
+    go(Math.max(k + 1, reached), true);
+  }));
+  $$('[data-edit]').forEach(b => b.addEventListener('click', () => go(+b.dataset.edit, true)));
+  { const p = +q.get('pas'); if (p >= 2 && p <= 4) { reached = p - 1; } go(reached, false); }
+  F.track('checkout_view', { plan: form.plan.value });
+
+  // CUI lookup is a stub (needs ANAF's public API behind a small server)
+  $('#cuiFill').addEventListener('click', () => {
+    const v = $('#cui').value.replace(/\D/g, '');
+    if (v.length < 2 || v.length > 10) { setErr('cui', 'Scrie un CUI valid, de 2–10 cifre.'); $('#cui').focus(); return; }
+    setErr('cui', '');
+    F.toast('Prototip: aici completăm automat datele firmei din ANAF.');
+    F.track('cui_lookup_stub');
+  });
+
+  function setErr(id, msg) { const el = $('#' + id), e = $('#' + id + '-err'); if (e) e.textContent = msg; if (el) el.setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg; }
+  const MSG = { email: 'Scrie o adresă de e‑mail validă.', name: 'Scrie numele și prenumele.', addr: 'Scrie adresa, ca s-o trecem pe factură.', city: 'Scrie localitatea.', county: 'Scrie județul.', cui: 'Scrie CUI-ul firmei.', firm: 'Scrie denumirea firmei.', faddr: 'Scrie sediul social.' };
+  // returns the first invalid field of step k (0-based), or null
+  function firstBad(k) {
+    let first = null;
+    const check = (id, ok) => { const good = setErr(id, ok ? '' : MSG[id] || 'Câmp obligatoriu.'); if (!good && !first) first = $('#' + id); };
+    if (k === 0) {
+      check('email', F.emailOk($('#email').value));
+      check('name', $('#name').value.trim().length > 2);
+      if ($('#whatsapp').checked && $('#phone').value.replace(/[^0-9]/g, '').length < 9) { setErr('phone', 'Pentru mementouri pe WhatsApp, scrie numărul de telefon.'); if (!first) first = $('#phone'); } else setErr('phone', '');
+    }
+    if (k === 2) ['addr', 'city', 'county', 'cui', 'firm', 'faddr'].forEach(id => { const el = $('#' + id); if (el.required) check(id, el.value.trim().length > 1); else setErr(id, ''); });
+    if (k === 3) {
+      if (earlyRequired() && !$('#early').checked) { $('#early-err').textContent = 'Cursul începe în mai puțin de 14 zile, așa că trebuie să bifezi căsuța de mai sus.'; if (!first) first = $('#early'); } else $('#early-err').textContent = '';
+      const t = $('#terms').checked; $('#terms-err').textContent = t ? '' : 'Ca să continui, bifează că accepți termenii.'; if (!t && !first) first = $('#terms');
+    }
+    return first;
+  }
+  function report(first, scope) {
+    const n = $$(scope + ' [aria-invalid="true"]').length + (scope === '#form' || scope.includes('pay') ? ($('#terms-err').textContent ? 1 : 0) + ($('#early-err').textContent ? 1 : 0) : 0);
+    $('#formStatus').textContent = first ? (n <= 1 ? 'Un câmp trebuie corectat.' : `${n} câmpuri trebuie corectate.`) : '';
+    if (first) first.focus();
+  }
+  function validateStep(k) { const first = firstBad(k); report(first, '#' + steps[k].getAttribute('aria-labelledby').replace('h-', 'sec-')); return !first; }
+  function validate() {
+    for (let k = 0; k < steps.length; k++) {
+      const first = firstBad(k);
+      if (first) { if (!steps[k].classList.contains('open')) go(k, false); setTimeout(() => report(first, '#form'), F.reduced() ? 0 : 340); return false; }
+    }
+    $('#formStatus').textContent = '';
+    return true;
+  }
+  // Enter moves to the next field instead of submitting a half-filled form
+  form.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || ['checkbox', 'radio'].includes(e.target.type)) return;
+    e.preventDefault();
+    const fields = $$('#form input.input').filter(x => x.offsetParent !== null);
+    const sec = e.target.closest('.step-block'); const nx = fields[fields.indexOf(e.target) + 1];
+    if (nx && nx.closest('.step-block') === sec) nx.focus(); else { const b = sec.querySelector('[data-next]'); if (b) b.click(); else $('#terms').focus(); }
+  });
+  form.addEventListener('input', e => { if (e.target.getAttribute('aria-invalid') === 'true') setErr(e.target.id, ''); });
+
+  addEventListener('pageshow', e => { if (e.persisted) { $('#payBtn').removeAttribute('aria-busy'); sync(); } });
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!F.enrollOpen() || (C.seatsLeft != null && C.seatsLeft <= 0)) { F.toast('Înscrierile pentru grupa din februarie s-au închis.'); return; }
+    if ($('#payBtn').getAttribute('aria-busy') === 'true') return;
+    if (!validate()) { F.track('checkout_invalid'); return; }
+    const btn = $('#payBtn'); btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Se procesează…';
+    const order = Object.fromEntries(new FormData(form)); delete order.terms; if (!$('#whatsapp').checked) delete order.phone; order.marketing = $('#marketing').checked;
+    order.at = Date.now();
+    F.store.set('order', order);
+    F.track(order.method === 'transfer' ? 'proforma_requested' : 'purchase', { plan: order.plan, who: order.who, value: order.plan === 'rate' ? C.rate : C.price, currency: 'RON' });
+    // Prototype: the real version redirects to the payment provider, which returns to confirmare.html
+    setTimeout(() => { location.href = 'confirmare.html'; }, 900);
+  });
+
+  $$('[data-stub]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); F.toast(a.dataset.stub); }));
+})();
+</script>
+</body>
+</html>

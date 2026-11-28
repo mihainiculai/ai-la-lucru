@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Bine ai venit în grupă | AI la lucru</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="funnel.css">
+<style>
+.hero { display: grid; gap: var(--sp-6); padding-block: var(--sp-12) var(--sp-10); }
+.seal { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); }
+.seal svg { width: 32px; height: 32px; }
+.seal path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: draw var(--d-hero) var(--ease-standard) 300ms forwards; }
+.js .seal { animation: pop var(--d-page) var(--ease-spring) both; }
+.js .hero h1, .js .hero .lede { animation: rise var(--d-page) var(--ease-decelerate) both; animation-delay: 400ms; }
+.js .hero .lede { animation-delay: 520ms; }
+.js .next li::before { transform-origin: top; animation: grow var(--d-hero) var(--ease-standard) both; animation-delay: calc(1000ms + var(--i, 0) * 120ms); }
+@keyframes grow { from { transform: scaleY(0); } }
+@keyframes pop { from { transform: scale(0.6); opacity: 0; } }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.next { display: grid; gap: 0; }
+.next li { position: relative; display: grid; grid-template-columns: 40px 1fr; gap: var(--sp-4); padding-bottom: var(--sp-6); }
+.next li:last-child { padding-bottom: 0; }
+.next li::before { content: ""; position: absolute; left: 19px; top: 40px; bottom: 0; width: 2px; background: var(--line); }
+.next li:last-child::before { display: none; }
+.next .n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--card); box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent); font-weight: 650; font-variant-numeric: tabular-nums; }
+.next li.now .n { background: var(--accent); color: var(--on-accent); }
+.next .when { font-size: var(--fs-xs); font-weight: 650; color: var(--accent); }
+.next h3 { margin-top: 2px; }
+.next p { color: var(--text-2); font-size: var(--fs-s); margin-top: var(--sp-1); }
+.next .cluster { margin-top: var(--sp-3); }
+.wish { display: grid; gap: var(--sp-3); }
+.bank { display: grid; gap: var(--sp-1); font-size: var(--fs-s); }
+.bank div { display: grid; grid-template-columns: 96px 1fr; gap: var(--sp-3); }
+.bank dt { color: var(--text-2); }
+.bank dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.two { display: grid; gap: var(--sp-10); }
+textarea.input { min-height: 112px; resize: vertical; line-height: 1.5; }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: auto 1fr; gap: var(--sp-8); align-items: start; padding-block: var(--sp-16) var(--sp-12); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: var(--sp-12); align-items: start; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Sari la conținut</a>
+<header class="topbar"><div class="wrap topbar-inner">
+  <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span>AI la lucru</a>
+</div></header>
+
+<main id="main">
+  <section data-theme="petrol">
+    <div class="wrap hero">
+      <div class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div>
+      <div class="stack" style="--gap: var(--sp-3)">
+        <h1 class="display h1" id="title">Bine ai venit în grupă.</h1>
+        <p class="lede" id="lede">Ne vedem marți, 2 februarie, la 19:00. Ți-am trimis factura pe e‑mail.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-theme="cream">
+    <div class="wrap two">
+      <div class="stack" style="--gap: var(--sp-6)">
+        <h2 class="display h2">Ce urmează</h2>
+        <ol class="next">
+          <li class="now"><span class="n">1</span><div><span class="when">Acum</span><h3 class="h3">Pune sesiunile în calendar</h3><p>Toate cele 10, marțea și joia, 19:00–20:30. Pe iPhone și în Outlook, descarcă fișierul; pe Android, folosește Google Calendar.</p><div class="cluster"><a class="btn sm" id="ics" href="ai-la-lucru-sesiuni.ics">Adaugă în calendar</a><a class="btn ghost sm" id="gcal" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=AI%20la%20lucru%3A%20sesiune%20live&amp;dates=20270202T170000Z%2F20270202T183000Z&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DTU%2CTH%3BCOUNT%3D10&amp;details=Linkul%20de%20Zoom%20vine%20pe%20e-mail%20cu%20o%20zi%20%C3%AEnainte.">Adaugă în Google Calendar</a></div><p class="muted tiny" id="inapp" hidden>Ești în aplicația Facebook sau Instagram? Deschide pagina în browser, din meniul cu trei puncte, ca să adaugi sesiunile.</p></div></li>
+          <li><span class="n">2</span><div><span class="when" id="invWhen">Azi</span><h3 class="h3" id="invTitle">Factura, pe e‑mail</h3><p id="invText">Dacă nu o vezi în inbox, uită-te în Promoții sau Spam.</p></div></li>
+          <li><span class="n">3</span><div><span class="when">Înainte de start</span><h3 class="h3">Ghidul video și contul Claude</h3><p>Urmezi ghidul video și instalezi Claude, apoi verificăm împreună că totul merge. Abonamentul Claude e inclus, 2 luni: cu o săptămână înainte de start primești invitația în contul Claude plătit de noi, pe același e‑mail, și pe el facem verificarea.</p></div></li>
+          <li><span class="n">4</span><div><span class="when">Marți, 2 februarie, 19:00</span><h3 class="h3">Prima sesiune live</h3><p>Linkul de Zoom vine pe e‑mail cu o zi înainte. Dacă lipsești, primești înregistrarea.</p></div></li>
+        </ol>
+      </div>
+      <div class="stack" style="--gap: var(--sp-4)">
+        <form class="card pad wish" id="wish">
+          <h2 class="h3" id="wishTitle">Ce ai vrea să-ți ia AI-ul de pe cap?</h2>
+          <p class="muted small">Scrie-ne o sarcină din munca ta. Le citim pe toate înainte de start, iar pe unele le folosim ca exemple la curs, fără nume.</p>
+          <textarea class="input" id="wishText" aria-labelledby="wishTitle" aria-describedby="wishErr" maxlength="600" placeholder="De exemplu: în fiecare vineri copiez cifrele din trei fișiere într-un raport pentru șef."></textarea>
+          <span class="err" id="wishErr"></span>
+          <div><button class="btn sm" type="submit">Trimite</button></div>
+          <p class="muted small" id="wishDone" hidden tabindex="-1"><b>Am primit-o.</b> Îți răspundem în câteva zile.</p>
+        </form>
+        <div class="card pad stack" style="--gap: var(--sp-2)">
+          <h2 class="h3">Ai o întrebare?</h2>
+          <p class="muted small">Răspunde la e‑mailul de confirmare sau scrie-ne pe WhatsApp. Îți răspunde Ștefan sau Mihai, în aceeași zi.</p>
+          <p class="muted tiny" id="refund"></p>
+        </div>
+        <div class="card pad stack" id="bank" hidden style="--gap: var(--sp-2)">
+          <h2 class="h3">Datele pentru transfer</h2>
+          <dl class="bank">
+            <div><dt>Beneficiar</dt><dd>LUCID LABS S.R.L.</dd></div>
+            <div><dt>CUI</dt><dd>RO54838465</dd></div>
+            <div><dt>IBAN</dt><dd>[de completat]</dd></div>
+            <div><dt>Sumă</dt><dd id="bankAmount"></dd></div>
+            <div><dt>Explicație</dt><dd id="bankRef"></dd></div>
+          </dl>
+          <p class="muted tiny">Le găsești și pe proforma din e‑mail.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" data-theme="ink">
+  <div class="wrap footer-row">
+    <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span>AI la lucru</a>
+    <span class="legal tiny">LUCID LABS S.R.L., CUI RO54838465, Nr. Reg. Com. J2026037089001, Str. Nerva Traian 27-33, Sc. B, Et. 1, Ap. BIR. 6, Sector 3, București.</span>
+    <span class="anpc"><a href="https://anpc.ro/">ANPC</a><a href="https://anpc.ro/ce-este-sal/">SAL</a></span>
+  </div>
+</footer>
+
+<script src="funnel.js"></script>
+<script>
+(function () {
+  const F = window.Funnel, C = F.COHORT, { $ } = F;
+  const o = F.store.get('order') || {};
+  const first = (o.name || '').trim().split(/\s+/)[0];
+  if (first) $('#title').textContent = `Bine ai venit în grupă, ${first}.`;
+  if (o.method === 'transfer') {
+    $('#bank').hidden = false;
+    $('#bankAmount').textContent = F.lei(o.plan === 'rate' ? C.rate : C.price);
+    $('#bankRef').textContent = 'AI la lucru, ' + ((o.firm || o.name || '').trim() || 'numele tău');
+    $('#title').textContent = first ? `Locul tău e rezervat, ${first}.` : 'Locul tău e rezervat.';
+    $('#lede').textContent = `Ți-am trimis proforma${o.email ? ' la ' + o.email : ''}. Îți păstrăm locul 3 zile lucrătoare, dar nu mai târziu de 31 ianuarie.`;
+    $('#invWhen').textContent = 'În 3 zile lucrătoare';
+    $('#invTitle').textContent = 'Plata prin transfer';
+    $('#invText').textContent = 'Plătești proforma din contul firmei sau al tău. Când primim plata, îți trimitem factura.';
+  } else if (o.email) {
+    $('#lede').textContent = `Ne vedem marți, 2 februarie, la 19:00. Ți-am trimis factura la ${o.email}.`;
+  }
+  if (o.plan === 'rate') $('#invText').textContent += o.method === 'transfer' ? ' Pentru a doua rată îți trimitem o proformă peste o lună.' : ' A doua rată se debitează automat de pe card, peste o lună. Îți scriem cu 3 zile înainte.';
+  $('#refund').textContent = o.who === 'firma' ? 'Pentru facturile pe firmă nu se aplică dreptul de retragere al consumatorilor.' : C.refund + (o.early ? ' Ai cerut să începi mai devreme: dacă te retragi după start, plătești sesiunile ținute.' : '');
+  $('#ics').addEventListener('click', () => F.track('calendar_download'));
+  if (/FBAN|FBAV|Instagram/i.test(navigator.userAgent)) $('#inapp').hidden = false;
+  // On Android, Google Calendar comes first
+  if (/Android/i.test(navigator.userAgent)) { const g = $('#gcal'), i = $('#ics'); g.classList.remove('ghost'); i.classList.add('ghost'); g.parentNode.insertBefore(g, i); }
+  $('#wish').addEventListener('submit', e => { e.preventDefault(); const v = $('#wishText').value.trim(); if (!v) { $('#wishErr').textContent = 'Scrie o sarcină, chiar și în câteva cuvinte.'; $('#wishText').setAttribute('aria-invalid', 'true'); $('#wishText').focus(); return; } $('#wishErr').textContent = ''; $('#wishText').removeAttribute('aria-invalid'); F.track('onboarding_wish', { len: v.length }); $('#wishDone').hidden = false; $('#wishDone').focus(); e.target.querySelector('button').hidden = true; });
+  F.track('confirmation_view', { method: o.method || 'card', plan: o.plan || 'integral' });
+  F.$$('.next li').forEach((li, i) => li.style.setProperty('--i', i));
+})();
+</script>
+</body>
+</html>

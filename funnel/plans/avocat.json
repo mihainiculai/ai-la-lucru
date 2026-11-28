@@ -1,0 +1,67 @@
+{
+  "of": "avocat",
+  "promise": "Cinci sarcini din săptămâna unui avocat pe care AI-ul le face mai repede. Termenele procedurale și jurisprudența rămân la tine.",
+  "today": {
+    "title": "Încearcă azi: e-mailul către client după termen",
+    "why": "Soluția e pe portal, clientul așteaptă vești, iar verificarea durează două minute. Câștigi timp chiar din seara asta.",
+    "prompt": "Ești avocat litigator în România și scrii unui client fără pregătire juridică. Mai jos ai soluția pe scurt de pe portal.just.ro (sau dispozitivul încheierii), notițele mele de la termen și mesajul clientului.\nScrie un e-mail de cel mult 180 de cuvinte, în trei părți: ce s-a întâmplat azi, spus simplu; următorul termen, doar dacă apare în text; ce am nevoie de la client și până când. Explică între paranteze orice noțiune juridică (de exemplu „probă cu înscrisuri”).\nNu promite o soluție, nu estima șansele, nu calcula termene de cale de atac și nu inventa date sau sume. Dacă din soluția pe scurt nu reiese clar ce s-a decis, spune asta, nu ghici. Ton: [formal / cald].\n\nSoluția pe scurt: [lipește de pe portal]\nNotițe: [notițele tale, cu Client A și Partea B]\nMesajul clientului: [textul, fără nume și fără numărul dosarului]"
+  },
+  "tasks": [
+    {
+      "title": "E-mailul către client după termen",
+      "pain": "Pe portal scrie „amână cauza” sau „admite în parte”, clientul întreabă ce înseamnă, iar tu rescrii seara un e-mail de trei ori.",
+      "give": "Soluția pe scurt de pe portal.just.ro, notițele tale de la termen și mesajul clientului, fără nume",
+      "get": "Un e-mail sub 180 de cuvinte: ce s-a întâmplat, următorul termen și ce îți trebuie de la client",
+      "prompt": "Ești avocat litigator în România și scrii unui client fără pregătire juridică. Mai jos ai soluția pe scurt de pe portal.just.ro (sau dispozitivul încheierii), notițele mele de la termen și mesajul clientului.\nScrie un e-mail de cel mult 180 de cuvinte, în trei părți: ce s-a întâmplat azi, spus simplu; următorul termen, doar dacă apare în text; ce am nevoie de la client și până când. Explică între paranteze orice noțiune juridică (de exemplu „probă cu înscrisuri”).\nNu promite o soluție, nu estima șansele, nu calcula termene de cale de atac și nu inventa date sau sume. Dacă din soluția pe scurt nu reiese clar ce s-a decis, spune asta, nu ghici. Ton: [formal / cald].\n\nSoluția pe scurt: [lipește de pe portal]\nNotițe: [notițele tale, cu Client A și Partea B]\nMesajul clientului: [textul, fără nume și fără numărul dosarului]",
+      "check": "Compară datele și obligațiile cu încheierea de pe portal.just.ro; termenele de cale de atac le calculezi tu.",
+      "saves": "Estimare: cam 20 de minute la fiecare e-mail",
+      "lesson": 1,
+      "course": "La curs, asistentul îți știe deja tonul și felul în care le scrii clienților: lipești doar notițele."
+    },
+    {
+      "title": "Cronologia și harta probelor într-un dosar preluat",
+      "pain": "Preiei un dosar gros și îți ia o zi să afli cine ce a afirmat, cu ce probă, ce s-a pus în vedere și ce lipsește.",
+      "give": "Cererea, întâmpinarea, lista înscrisurilor și încheierile, ca text anonimizat; la un dosar mare, act cu act",
+      "get": "Cronologie cu surse, tabel afirmație–probă, contradicții, goluri de probă, obligații puse în vedere",
+      "prompt": "Ești avocat litigator și preiei un dosar civil. Îți dau actele pe rând, fiecare începând cu „ACT: denumirea”. Până scriu „GATA”, răspunde doar „Am primit” și denumirea actului.\nDupă „GATA”, fă cinci lucruri:\n1. Cronologia faptelor, ca tabel: dată | fapt | actul | fila, dacă apare în text | primele cuvinte ale frazei-sursă.\n2. Tabel: afirmație | cine o face | proba invocată | contestată de cealaltă parte (da / nu / neclar).\n3. Contradicțiile: unde actele sau părțile spun lucruri diferite despre același fapt, cu ambele citate.\n4. Faptele relevante fără probă și ce tip de probă ar putea lipsi.\n5. Obligațiile puse în vedere de instanță, cu citatul exact. Nu calcula termene.\nNu inventa fapte, date, file sau probe și nu cita lege sau jurisprudență. Unde textul e ambiguu, scrie „neclar” și citează fragmentul.\n\nACT: [denumirea actului], cu părțile notate Client A și Partea B\n[textul actului]",
+      "check": "Caută în act fraza indicată pentru fiecare dată; termenele pentru obligațiile puse în vedere le calculezi tu, după CPC.",
+      "saves": "Estimare: 1–2 ore la preluarea unui dosar",
+      "lesson": 2,
+      "course": "La curs, agentul lucrează direct pe actele din dosar, nu pe text anonimizat și lipit act cu act."
+    },
+    {
+      "title": "Contractul clientului, trecut prin checklist-ul firmei",
+      "pain": "Fiecare contract de prestări servicii îl citești de la zero, iar limitarea răspunderii sau clauza penală îți scapă când ești grăbit.",
+      "give": "Checklist-ul firmei (penalități, răspundere, competență, clauze neuzuale) și contractul, fără nume sau CUI",
+      "get": "Tabel punct cu punct: conform, lipsă sau riscant, cu citat și propunere de reformulare",
+      "prompt": "Ești avocat de business și revizuiești un contract pentru Client A, care este [furnizorul / beneficiarul]. Mai jos ai checklist-ul firmei și contractul. Pentru fiecare punct din checklist, completează un tabel: punct | status (conform / lipsă / riscant pentru client) | clauza și citatul exact | de ce | propunere de reformulare în cel mult două fraze. După tabel, listează clauzele care par neuzuale și ar putea cere acceptare expresă în scris. Orice observație din afara checklist-ului merge într-o secțiune separată, „Alte observații”. Nu cita articole de lege sau jurisprudență; dacă o concluzie depinde de lege, scrie „DE VERIFICAT”. Marchează orice interpretare de care nu ești sigur.\n\nChecklist: [lipește]\n\nContract: [lipește, fără nume, CUI sau adrese]",
+      "check": "Citește integral clauzele marcate riscant sau lipsă; verifică regimul clauzelor neuzuale (art. 1203 Cod civil) pe legislatie.just.ro.",
+      "saves": "Estimare: 30–60 de minute pe contract",
+      "lesson": 3,
+      "course": "La curs, checklist-ul firmei devine o rețetă pe care AI-ul o aplică la fel pe fiecare contract."
+    },
+    {
+      "title": "Somația de plată, înainte de ordonanța de plată",
+      "pain": "Clientul vrea banii repede. Dacă somația nu respectă art. 1015 CPC, cererea de ordonanță poate fi respinsă ca inadmisibilă.",
+      "give": "Clauzele de plată și penalități, facturile cu scadențe și plățile parțiale, anonimizate",
+      "get": "Tabelul debitului, ce poate face creanța contestabilă, proiectul somației și actele de atașat",
+      "prompt": "Ești avocat și pregătești, din partea Client A, o somație către Debitor B, înainte de o cerere de ordonanță de plată. Creanța trebuie să fie certă, lichidă și exigibilă.\n1. Tabel: factură | sumă | scadență | plăți | rest de plată, cu totalul.\n2. Ce ar putea face creanța contestabilă: facturi neacceptate, sume fără document, plăți neclare.\n3. Proiectul somației: contractul, facturile, suma datorată, invitația de a plăti în termenul legal de la primire și consecința (cererea de ordonanță de plată). La termen și la modul de comunicare scrie „DE VERIFICAT: art. 1015 CPC”.\n4. Lista actelor de atașat la cerere, doar din ce ți-am dat.\nFolosește doar sumele și datele mele. Nu calcula dobânzi sau penalități fără formula din contract și nu cita alte articole; scrie „TEMEI DE VERIFICAT”.\n\nClauze din contract: [lipește]\nFacturi și plăți: [lipește, fără CUI sau IBAN]",
+      "check": "Refă totalul după fișa clientului și citește art. 1015 CPC pe legislatie.just.ro: termenul de 15 zile și modul de comunicare.",
+      "saves": "Estimare: cam 40 de minute pe dosar",
+      "lesson": 8,
+      "course": "La curs, legi pașii între ei: din fișa clientului ies tabelul debitului, somația și cererea, fără copiat de mână."
+    },
+    {
+      "title": "Cercetare juridică fără practică judiciară inventată",
+      "pain": "În noiembrie 2026, CEDO a interzis doi ani unui avocat român să mai reprezinte pe cineva acolo, pentru citări inventate de AI.",
+      "give": "Problema de drept, în două-trei fraze, fără fapte care identifică clientul",
+      "get": "Argumente pro și contra, acte normative de verificat și cuvinte-cheie pentru ReJust, ROLII și Sintact",
+      "prompt": "Ești avocat și mă ajuți să pregătesc o cercetare în dreptul român, nu să o înlocuiești. Problema: [problema de drept, fără nume și fără număr de dosar]. Dă-mi:\n1. Argumentele pentru și contra, fiecare într-o frază.\n2. Actele normative care ar putea fi relevante, cu articolul doar dacă ești sigur; altfel scrie „ARTICOL DE IDENTIFICAT”.\n3. 5–8 combinații de cuvinte-cheie pentru căutare pe ReJust, ROLII și în bazele de jurisprudență.\n4. Ce să verific: dacă ICCJ a pronunțat pe tema asta o decizie RIL sau o hotărâre prealabilă.\nNu cita decizii, numere de dosar sau autori. Dacă îți amintești o decizie, descrie-o ca „DE CĂUTAT” și spune cât de sigur ești. Semnalează orice modificare legislativă recentă pe care nu o poți confirma.",
+      "check": "Citești fiecare articol pe legislatie.just.ro și fiecare decizie în ReJust, ROLII sau HUDOC. Nicio citare din chat nu intră în cerere.",
+      "saves": "Estimare: cam 1 oră pe o problemă de drept",
+      "lesson": 5,
+      "course": "La curs, măsori pe problemele tale de drept cât de des greșește AI-ul și înveți cum reduci greșelile."
+    }
+  ],
+  "rule": "Nu lipi nimic care identifică clientul: nume, CNP, CUI, IBAN, număr de dosar. Scrie Client A și Partea B. În ChatGPT și Claude, oprește din setări antrenarea pe conversațiile tale. Obligația de secret profesional rămâne a ta."
+}

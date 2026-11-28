@@ -1,0 +1,67 @@
+{
+  "of": "antreprenor",
+  "promise": "Cinci treburi care îți mănâncă săptămâna, de la mesajele clienților la banii neîncasați, pregătite de AI ca ciornă. Tu verifici și decizi.",
+  "today": {
+    "title": "Încearcă azi: întrebările care se tot repetă",
+    "why": "Ai deja mesajele în telefon. În 15 minute vezi ce te întreabă clienții cel mai des și ai răspunsurile scrise o dată.",
+    "prompt": "Ești responsabilul cu relația cu clienții într-o firmă din România care [ce vinzi]. Tonul nostru: [ex.: la „tu”, cald, scurt]. Mai jos ai mesaje recente de la clienți, de pe WhatsApp, e-mail și Facebook, și regulile noastre.\n1. Grupează mesajele pe întrebări, într-un tabel: întrebare | de câte ori apare (numără, nu estima) | un exemplu, citat exact.\n2. Pentru fiecare întrebare, un răspuns de cel mult 60 de cuvinte, scris doar din regulile de mai jos.\n3. Marchează „RĂSPUNDE UN OM” la tot ce ține de bani înapoi, reclamații, excepții sau situații pe care regulile nu le acoperă.\nNu inventa termene, prețuri, stocuri sau politici. Nu scrie „am verificat comanda”: tu nu vezi comenzile. Unde lipsește o regulă, scrie „REGULĂ LIPSĂ”.\n\nRegulile noastre: [livrare, retur, plată, program, garanție]\nMesajele: [lipește, cu Client A, Client B în loc de nume]"
+  },
+  "tasks": [
+    {
+      "title": "Aceleași întrebări de la clienți, răspunse o singură dată",
+      "pain": "„Unde e comanda?”, „Cât durează livrarea?”, „Pot returna?”: răspunzi seara, pe WhatsApp, la aceleași întrebări, de mână.",
+      "give": "30–50 de mesaje recente de la clienți, fără nume și telefoane, plus regulile tale de livrare, retur și plată",
+      "get": "Întrebările care se repetă, numărate, un răspuns în vocea firmei pentru fiecare și ce rămâne la tine",
+      "prompt": "Ești responsabilul cu relația cu clienții într-o firmă din România care [ce vinzi]. Tonul nostru: [ex.: la „tu”, cald, scurt]. Mai jos ai mesaje recente de la clienți, de pe WhatsApp, e-mail și Facebook, și regulile noastre.\n1. Grupează mesajele pe întrebări, într-un tabel: întrebare | de câte ori apare (numără, nu estima) | un exemplu, citat exact.\n2. Pentru fiecare întrebare, un răspuns de cel mult 60 de cuvinte, scris doar din regulile de mai jos.\n3. Marchează „RĂSPUNDE UN OM” la tot ce ține de bani înapoi, reclamații, excepții sau situații pe care regulile nu le acoperă.\nNu inventa termene, prețuri, stocuri sau politici. Nu scrie „am verificat comanda”: tu nu vezi comenzile. Unde lipsește o regulă, scrie „REGULĂ LIPSĂ”.\n\nRegulile noastre: [livrare, retur, plată, program, garanție]\nMesajele: [lipește, cu Client A, Client B în loc de nume]",
+      "check": "Citește fiecare răspuns ca un client și compară-l cu regulile tale; la retururi, verifică și OUG 34/2014 pe legislatie.just.ro.",
+      "saves": "Estimare: cam 1 oră pe săptămână, din prima săptămână",
+      "lesson": 4,
+      "course": "La curs, legi asistentul de e-mail și de regulile tale: pregătește răspunsurile, iar ce ține de bani rămâne la tine."
+    },
+    {
+      "title": "Oferta personalizată din cererea clientului",
+      "pain": "Fiecare cerere vine altfel, pe e-mail sau WhatsApp, iar o ofertă bine scrisă îți ia o seară, deci clientul o primește după o săptămână.",
+      "give": "Cererea clientului fără nume, lista ta de prețuri, condițiile obișnuite și dacă ești plătitor de TVA",
+      "get": "Întrebările de pus clientului și o ofertă structurată, cu prețurile tale, gata de corectat",
+      "prompt": "Ești omul de vânzări cu experiență al unei firme din România care face [domeniul tău]. Ai mai jos cererea unui client, lista mea de prețuri și condițiile mele standard.\n\nCererea: [lipește mesajul, cu Client A în loc de nume]\nPrețuri: [produs sau serviciu, unitate, preț fără TVA]\nCondiții: [avans, termen de livrare, garanție, valabilitatea ofertei]\nTVA: [plătitor de TVA, cu cota de … % / neplătitor de TVA]\n\nÎntâi scrie întrebările pe care trebuie să i le pun clientului ca să ofertez corect. Apoi scrie oferta: un paragraf de introducere, un tabel cu poziție, cantitate, preț unitar, total fără TVA, TVA și total cu TVA, apoi condițiile.\n\nFolosește doar prețurile și condițiile mele; unde lipsesc, scrie „DE COMPLETAT”. Calculează TVA doar cu cota de mai sus; dacă nu e completată, lasă coloana goală. Marchează clar orice presupunere despre cantități sau dimensiuni.",
+      "check": "Verifică fiecare preț și cantitate față de lista ta, refă adunările din tabel și întreabă-te dacă poți ține termenul de livrare.",
+      "saves": "Estimare: cam o oră la o ofertă mai complicată",
+      "lesson": 3,
+      "course": "La curs, felul tău de a oferta devine o rețetă: prețurile și condițiile le dai o dată, nu la fiecare cerere."
+    },
+    {
+      "title": "Facturile neîncasate și mesajele de reamintire",
+      "pain": "Clienții plătesc târziu, iar tu afli cine îți datorează și cât abia când lipsesc banii din cont sau te întreabă contabila.",
+      "give": "Exportul facturilor emise din SmartBill sau Oblio, cu încasările, clienții codați și fără CUI",
+      "get": "Restanțele grupate după vechime, totalul de încasat și câte un mesaj de reamintire pentru fiecare client",
+      "prompt": "Ești controller pentru o firmă mică din România. Mai jos am exportul facturilor emise din [SmartBill / Oblio], cu încasările, pe ultimele [3] luni. Clienții sunt codați: Client A, Client B. Azi e [data].\n1. Tabel cu facturile neîncasate sau cu rest de plată: client | factură | scadență | zile de întârziere | rest de plată, grupate: nescadente, 1–15 zile, 16–45 de zile, peste 45.\n2. Totalul de încasat pe fiecare grupă, luat din export.\n3. Pentru fiecare client cu restanțe, un mesaj de cel mult 60 de cuvinte, cu facturile și sumele exacte: prietenos sub 15 zile, ferm între 16 și 45, foarte ferm peste 45.\nNu recalcula TVA și nu adăuga penalități sau amenințări pe care nu le-am scris. Dacă unele rânduri par duplicate sau stornate, spune-mi care.\n\n[lipește rândurile din export, cu capul de tabel]",
+      "check": "Compară fiecare rest de plată cu încasările din extras înainte să trimiți: o reamintire către cine a plătit deja strică relația.",
+      "saves": "Estimare: cam o oră pe lună",
+      "lesson": 6,
+      "course": "La curs, lista restanțelor se face singură în fiecare luni, iar tu primești doar mesajele de aprobat."
+    },
+    {
+      "title": "Recenzia de o stea și reclamația, în vocea firmei",
+      "pain": "Un client nervos scrie seara, tu răspunzi la cald sau amâni trei zile, iar recenzia lui de pe Google rămâne acolo.",
+      "give": "Recenzia sau reclamația, ce s-a întâmplat de fapt, regulile tale de retur și ce ești dispus să oferi",
+      "get": "Un e-mail calm sub 150 de cuvinte și un răspuns scurt pentru recenzia publică",
+      "prompt": "Ești responsabilul cu relația cu clienții într-o firmă românească de [domeniul tău]. Tonul nostru: [ex.: direct, cald, fără limbaj de corporație]. Mai jos am reclamația unui client și ce s-a întâmplat de fapt.\n\nReclamația: [lipește textul, cu Client A în loc de nume]\nCe s-a întâmplat: [faptele, pe scurt]\nCe pot oferi: [ex.: înlocuire, reparație, discount, nimic în plus]\n\nScrie două variante: un e-mail de cel mult 150 de cuvinte și un răspuns public de cel mult 60 de cuvinte pentru recenzie. Recunoaște ce am greșit, fără scuze lungi, și spune clar pasul următor. În răspunsul public nu pomeni detalii despre comandă, sume sau datele clientului.\n\nNu oferi nimic în afară de ce am scris și nu admite vină pentru lucruri pe care nu le-am confirmat. Dacă reclamația atinge garanția sau un drept legal al clientului, spune-mi să verific înainte să trimit.",
+      "check": "Verifică dacă răspunsul promite doar ce ai scris tu; la retur sau garanție, citește OUG 34/2014 și OUG 140/2021 pe legislatie.just.ro.",
+      "saves": "Estimare: cam 20–30 de minute la fiecare reclamație",
+      "lesson": 1,
+      "course": "La curs, asistentul știe deja tonul firmei și ce poți oferi, așa că lipești doar reclamația."
+    },
+    {
+      "title": "Facturile primite în SPV, verificate înainte să plătești",
+      "pain": "Facturile furnizorilor vin în SPV și le plătești din reflex; de un preț sau de o cantitate greșită afli abia când te sună contabila.",
+      "give": "Lista facturilor primite (furnizor codat, produs, cantitate, preț, scadență) și ce ai comandat sau convenit",
+      "get": "Diferențele față de comandă, facturile dublate și ordinea plăților după scadență",
+      "prompt": "Ești controller pentru o firmă mică din România și verifici facturile primite în e-Factura înainte de plată. Mai jos ai două liste:\nA) facturile primite: furnizor (codat Furnizor A, Furnizor B), număr, dată, produs sau serviciu, cantitate, preț unitar, total cu TVA, scadență;\nB) ce am comandat sau convenit cu fiecare furnizor: oferta, comanda sau prețul din contract.\n1. Tabel: factură | furnizor | ce diferă față de B (preț, cantitate, produs) | diferența în lei | sigur / neclar.\n2. Facturile care par dublate sau pentru care nu găsești nimic în B.\n3. Facturile corecte, ordonate după scadență, cu totalul de plată pe fiecare săptămână.\nCompară doar ce e în cele două liste. Nu inventa prețuri sau condiții și nu face presupuneri despre TVA. Unde lipsește informația, scrie „neclar”.\n\nA) [lipește lista din SmartBill, Oblio sau SPV]\nB) [lipește comenzile sau prețurile convenite]",
+      "check": "Verifică fiecare diferență în PDF-ul facturii din SPV și în comandă. Înainte să ceri stornare, sună furnizorul și anunță contabila.",
+      "saves": "Estimare: cam 30 de minute pe săptămână",
+      "lesson": 4,
+      "course": "La curs, legi AI-ul de folderul cu facturi și comenzi, iar el îți scoate doar diferențele de verificat."
+    }
+  ],
+  "rule": "Înainte să lipești ceva, scrie Client A și Angajat B în loc de nume și șterge CUI, CNP, IBAN, adrese. Din exporturi șterge coloanele, nu le ascunde. În ChatGPT și Claude, oprește din setări antrenarea pe conversații."
+}

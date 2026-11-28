@@ -1,0 +1,1447 @@
+<!doctype html>
+<html lang="en" data-palette="3" data-font="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website design board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Caveat:wght@500..700&family=Figtree:wght@400..700&family=Fraunces:opsz,wght,SOFT@9..144,300..800,0..100&family=Hanken+Grotesk:wght@400..700&family=Newsreader:opsz,wght@6..72,300..700&family=Onest:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Tokens
+   ========================================================= */
+:root {
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 20px; --sp-6: 24px;
+  --sp-8: 32px; --sp-10: 40px; --sp-12: 48px; --sp-16: 64px; --sp-20: 80px; --sp-24: 96px; --sp-32: 128px;
+
+  --d-press: 100ms; --d-hover: 180ms; --d-panel: 320ms; --d-page: 500ms; --d-hero: 800ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0, 1);
+  --ease-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-spring-soft: cubic-bezier(0.34, 1.20, 0.64, 1);
+  --stagger: 80ms;
+
+  --r-s: 8px; --r-m: 12px; --r-l: 20px; --r-pill: 999px;
+
+  --font-hand: "Caveat", "Segoe Print", cursive;
+
+  /* Board chrome: neutral, never palette-driven */
+  --chrome-bg: #ECECEA; --chrome-panel: #FFFFFF; --chrome-text: #1C1C1A; --chrome-text-2: #55554F;
+  --chrome-line: #CFCFCA; --chrome-accent: #1C1C1A;
+}
+
+/* Palettes (4 kept after review) */
+[data-palette="2"] { --bg:#F6F8FB; --surface:#E9EEF5; --card:#FFFFFF; --text:#0E1A2B; --text-2:#4A5A70; --accent:#1F4E99; --on-accent:#FFFFFF; --accent-2:#9A5414; --fill:#F3B562; --hl:#FBE3BF; --pen:#B42318; --band:#0E1A2B; --band-text:#EEF2F8; --band-text-2:#A9B6C8; --band-accent:#F3B562; --band-on:#0E1A2B; --success:#1E7A46; --error:#B42318; }
+[data-palette="3"] { --bg:#F4F7F2; --surface:#E5EDE5; --card:#FFFFFF; --text:#13221D; --text-2:#4A5A53; --accent:#0B6E62; --on-accent:#FFFFFF; --accent-2:#8A5E00; --fill:#E3B23C; --hl:#F6E2A8; --pen:#B3261E; --band:#13221D; --band-text:#ECF3EF; --band-text-2:#A8BAB2; --band-accent:#5CC7B4; --band-on:#0F1A17; --success:#2B7A3B; --error:#B3261E; }
+[data-palette="5"] { --bg:#F7F3EC; --surface:#ECE6DA; --card:#FFFFFF; --text:#0F1C24; --text-2:#4C5A63; --accent:#134E5E; --on-accent:#FFFFFF; --accent-2:#8A5A12; --fill:#E3B566; --hl:#F1DDB4; --pen:#B3261E; --band:#0F1C24; --band-text:#F4EFE6; --band-text-2:#B5BFC6; --band-accent:#E3B566; --band-on:#0F1C24; --success:#2B7A3B; --error:#B3261E; }
+[data-palette="6"] { --bg:#FFF9EC; --surface:#F5EDDA; --card:#FFFFFF; --text:#1A2238; --text-2:#4F5670; --accent:#2340B8; --on-accent:#FFFFFF; --accent-2:#C8322A; --fill:#C9D4FF; --hl:#FFE066; --pen:#C8322A; --band:#1A2238; --band-text:#F3EFE4; --band-text-2:#B4B8C8; --band-accent:#FFE066; --band-on:#1A2238; --success:#2B7A3B; --error:#B3261E; }
+
+/* Type pairings */
+[data-font="1"] { --font-display: "Fraunces", Georgia, serif; --font-body: "Onest", system-ui, sans-serif; --display-wght: 560; --display-settings: "SOFT" 50; }
+[data-font="2"] { --font-display: "Newsreader", Georgia, serif; --font-body: "Hanken Grotesk", system-ui, sans-serif; --display-wght: 500; --display-settings: normal; }
+[data-font="3"] { --font-display: "Bricolage Grotesque", system-ui, sans-serif; --font-body: "Figtree", system-ui, sans-serif; --display-wght: 650; --display-settings: normal; }
+
+/* =========================================================
+   Reset
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-feature-settings: "kern" 1, "liga" 1, "calt" 1; font-optical-sizing: auto; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--chrome-bg); color: var(--chrome-text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+p { text-wrap: pretty; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img, svg { display: block; }
+:focus-visible { outline: 3px solid var(--accent, #1C1C1A); outline-offset: 3px; border-radius: 4px; }
+.band :focus-visible, .sticky-bar :focus-visible { outline-color: var(--band-accent); }
+.nw { white-space: nowrap; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; scroll-behavior: auto !important; }
+}
+html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+@media print { .js .reveal, .js .split .word { opacity: 1 !important; transform: none !important; } }
+
+/* View Transitions: only named elements morph, never the whole page */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(*) { animation-duration: var(--d-panel); animation-timing-function: var(--ease-standard); }
+
+/* =========================================================
+   Board chrome
+   ========================================================= */
+.toolbar { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--chrome-panel) 94%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--chrome-line); }
+.toolbar-inner { max-width: 1280px; margin: 0 auto; padding: var(--sp-3) var(--sp-6); display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-3) var(--sp-8); }
+.toolbar h1 { font-size: 15px; font-weight: 650; }
+.tool-group { display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap; }
+.tool-label { font-size: 13px; color: var(--chrome-text-2); margin-right: var(--sp-1); }
+.swatch { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 40px; padding: var(--sp-1) var(--sp-3) var(--sp-1) var(--sp-2); border-radius: var(--r-pill); border: 1px solid var(--chrome-line); background: var(--chrome-panel); font-size: 13px; transition: border-color var(--d-hover) var(--ease-standard), transform var(--d-press) var(--ease-standard); }
+.swatch:active { transform: scale(0.97); }
+.swatch[aria-pressed="true"] { border-color: var(--chrome-accent); box-shadow: inset 0 0 0 1px var(--chrome-accent); }
+.swatch-dots { display: inline-flex; }
+.swatch-dots i { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--chrome-panel); margin-left: calc(-1 * var(--sp-1)); }
+.swatch-dots i:first-child { margin-left: 0; }
+.seg { display: inline-flex; border: 1px solid var(--chrome-line); border-radius: var(--r-pill); padding: var(--sp-1); background: var(--chrome-panel); }
+.seg button { min-height: 32px; padding: var(--sp-1) var(--sp-3); border-radius: var(--r-pill); font-size: 13px; transition: background var(--d-hover) var(--ease-standard); }
+.seg button[aria-pressed="true"] { background: var(--chrome-accent); color: #fff; }
+.picks-btn { margin-left: auto; min-height: 40px; padding: var(--sp-2) var(--sp-4); border-radius: var(--r-pill); background: var(--chrome-accent); color: #fff; font-size: 13px; font-weight: 600; transition: transform var(--d-press) var(--ease-standard); }
+.picks-btn:active { transform: scale(0.97); }
+@media (max-width: 640px) {
+  .toolbar { position: static; }
+  .toolbar-inner { padding: var(--sp-3) var(--sp-4); }
+  .picks-btn { margin-left: 0; }
+}
+
+.board { max-width: 1280px; margin: 0 auto; padding: var(--sp-10) var(--sp-6) var(--sp-32); }
+@media (max-width: 640px) { .board { padding: var(--sp-6) var(--sp-3) var(--sp-24); } }
+.board-intro { max-width: 760px; margin-bottom: var(--sp-12); }
+.board-intro h2 { font-size: clamp(22px, 2.4vw, 28px); line-height: 1.15; letter-spacing: -0.02em; margin-bottom: var(--sp-3); }
+.board-intro p { color: var(--chrome-text-2); }
+.board-intro p + p { margin-top: var(--sp-2); }
+.palette-note { margin-top: var(--sp-4); padding: var(--sp-3) var(--sp-4); background: var(--chrome-panel); border: 1px solid var(--chrome-line); border-radius: var(--r-m); font-size: 14px; }
+
+.group { margin-top: var(--sp-16); }
+.group-head { display: flex; align-items: baseline; gap: var(--sp-2) var(--sp-4); flex-wrap: wrap; margin-bottom: var(--sp-4); }
+.group-head h3 { font-size: clamp(18px, 1.6vw, 20px); letter-spacing: -0.01em; }
+.group-head p { color: var(--chrome-text-2); font-size: 14px; max-width: 70ch; }
+.variants { display: grid; gap: var(--sp-6); }
+.variants.cols-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 520px), 1fr)); }
+.variants.cols-3 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); }
+
+.variant { background: var(--chrome-panel); border: 1px solid var(--chrome-line); border-radius: var(--r-l); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.variant-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4); border-bottom: 1px solid var(--chrome-line); }
+.variant-name { font-size: 14px; font-weight: 600; }
+.variant-name small { font-weight: 400; color: var(--chrome-text-2); margin-left: var(--sp-2); font-size: 13px; }
+.pick { flex: none; display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 40px; padding: var(--sp-1) var(--sp-4); border-radius: var(--r-pill); border: 1px solid var(--chrome-line); font-size: 13px; transition: background var(--d-hover) var(--ease-standard), border-color var(--d-hover) var(--ease-standard), transform var(--d-press) var(--ease-standard); }
+.pick:active { transform: scale(0.95); }
+.pick svg { width: 16px; height: 16px; transition: transform var(--d-panel) var(--ease-spring); }
+.pick[aria-pressed="true"] { background: #FCE8EC; border-color: #C2284B; color: #8E1B36; }
+.pick[aria-pressed="true"] svg { transform: scale(1.15); fill: currentColor; }
+.stage { flex: 1; background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 17px; line-height: 1.6; position: relative; min-width: 0; }
+.variant { container-type: inline-size; }
+
+/* Picks dialog */
+dialog.drawer { margin: 0 0 0 auto; padding: 0; border: 0; width: min(420px, 100vw); max-width: 100vw; height: 100dvh; max-height: 100dvh; background: var(--chrome-panel); color: var(--chrome-text); box-shadow: -24px 0 48px -24px rgb(0 0 0 / 0.25); }
+dialog.drawer[open] { display: flex; flex-direction: column; animation: sheet-in var(--d-panel) var(--ease-decelerate); }
+dialog.drawer.closing { animation: sheet-out var(--d-panel) var(--ease-accelerate) forwards; }
+dialog.drawer::backdrop { background: rgb(20 20 18 / 0.35); animation: fade-in var(--d-panel) var(--ease-decelerate); }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes sheet-in { from { transform: translateX(100%); } }
+@keyframes sheet-out { to { transform: translateX(100%); } }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; padding: var(--sp-4) var(--sp-6); border-bottom: 1px solid var(--chrome-line); }
+.drawer-body { padding: var(--sp-4) var(--sp-6); overflow: auto; flex: 1; }
+.drawer-body li { padding: var(--sp-3) 0; border-bottom: 1px solid var(--chrome-line); display: flex; flex-direction: column; gap: var(--sp-1); font-size: 14px; }
+.drawer-body li span { color: var(--chrome-text-2); }
+.drawer-foot { padding: var(--sp-4) var(--sp-6); border-top: 1px solid var(--chrome-line); display: flex; gap: var(--sp-2); align-items: center; flex-wrap: wrap; }
+.chrome-btn { min-height: 40px; padding: var(--sp-2) var(--sp-4); border-radius: var(--r-pill); border: 1px solid var(--chrome-line); font-size: 13px; }
+.chrome-btn.primary { background: var(--chrome-accent); color: #fff; border-color: var(--chrome-accent); }
+.empty { color: var(--chrome-text-2); font-size: 14px; }
+
+/* =========================================================
+   Site primitives (palette-driven)
+   ========================================================= */
+.stack { display: flex; flex-direction: column; gap: var(--gap, var(--sp-4)); }
+.cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--gap, var(--sp-3)); }
+.pad { padding: var(--sp-12) var(--sp-10); }
+@container (max-width: 640px) { .pad { padding: var(--sp-8) var(--sp-5); } }
+
+.display { font-family: var(--font-display); font-weight: var(--display-wght); font-variation-settings: var(--display-settings); letter-spacing: -0.025em; line-height: 1.04; text-wrap: balance; }
+.h-hero { font-size: clamp(38px, 5.2vw, 70px); letter-spacing: -0.03em; }
+.h-section { font-size: clamp(28px, 3.2vw, 44px); line-height: 1.08; letter-spacing: -0.02em; }
+.h-card { font-family: var(--font-body); font-size: clamp(20px, 1.8vw, 22px); font-weight: 650; line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+.h-lab { font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; letter-spacing: -0.02em; }
+.lede { font-size: clamp(18px, 1.5vw, 20px); color: var(--text-2); max-width: 52ch; }
+.muted { color: var(--text-2); }
+.small { font-size: 15px; }
+.num { font-variant-numeric: tabular-nums; }
+
+.btn { --btn-bg: var(--accent); --btn-fg: var(--on-accent); display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2); min-height: 48px; padding: var(--sp-3) var(--sp-6); border-radius: var(--r-pill); background: var(--btn-bg); color: var(--btn-fg); font-weight: 600; font-size: 17px; line-height: 1.2; text-align: center; text-decoration: none; transition: transform var(--d-press) var(--ease-standard), background var(--d-hover) var(--ease-standard), box-shadow var(--d-hover) var(--ease-standard), color var(--d-hover) var(--ease-standard); }
+.btn:hover { background: color-mix(in srgb, var(--btn-bg) 86%, #000); }
+.btn:active { transform: scale(0.97); }
+.btn.ghost { --btn-bg: transparent; --btn-fg: var(--text); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 35%, transparent); }
+.btn.ghost:hover { background: color-mix(in srgb, var(--text) 6%, transparent); box-shadow: inset 0 0 0 1.5px var(--text); }
+.btn.lift { border-radius: var(--r-m); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 60%, #000), 0 8px 24px -12px color-mix(in srgb, var(--accent) 70%, transparent); }
+.btn.lift:hover { transform: translateY(-2px); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 60%, #000), 0 16px 32px -14px color-mix(in srgb, var(--accent) 80%, transparent); }
+.btn.lift:active { transform: translateY(0) scale(0.98); }
+.btn.outline { --btn-bg: transparent; --btn-fg: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.btn.outline:hover { background: var(--accent); color: var(--on-accent); }
+.btn[aria-disabled="true"] { opacity: 0.7; cursor: progress; }
+
+.logo { font-family: var(--font-display); font-weight: var(--display-wght); font-variation-settings: var(--display-settings); font-size: 22px; letter-spacing: -0.02em; display: inline-flex; align-items: center; gap: var(--sp-2); white-space: nowrap; }
+.logo-mark { flex: none; width: 28px; height: 28px; border-radius: var(--r-s); background: var(--accent); position: relative; overflow: hidden; }
+.logo-mark::after { content: ""; position: absolute; inset: 8px 8px 8px 12px; border-radius: 2px; background: var(--fill); }
+
+.card { background: var(--card); border-radius: var(--r-l); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 9%, transparent); }
+
+/* Photo placeholder: flat, honest grey box */
+.photo { margin: 0; display: flex; flex-direction: column; gap: var(--sp-2); }
+.photo-box { aspect-ratio: 4 / 5; border-radius: var(--r-l); background: var(--surface); display: grid; place-items: center; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent); }
+.photo-box span { font-family: var(--font-display); font-size: clamp(40px, 5vw, 64px); color: color-mix(in srgb, var(--text) 35%, var(--surface)); letter-spacing: -0.03em; }
+.photo figcaption { font-size: 14px; color: var(--text-2); }
+
+/* The signature surface: paper document */
+.doc { background: var(--card); border-radius: var(--r-s); padding: var(--sp-8) var(--sp-8) var(--sp-10); box-shadow: 0 1px 0 color-mix(in srgb, var(--text) 10%, transparent), 0 24px 48px -28px color-mix(in srgb, var(--text) 40%, transparent); position: relative; }
+
+/* Reveal: staggered lists only */
+.js .reveal { opacity: 0; transform: translateY(12px); }
+.js .reveal.is-in { opacity: 1; transform: none; transition: opacity var(--d-page) var(--ease-decelerate), transform var(--d-page) var(--ease-decelerate); transition-delay: calc(var(--i, 0) * var(--stagger)); }
+
+/* =========================================================
+   NAV
+   ========================================================= */
+.nav-a { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-6); padding: var(--sp-4) var(--sp-10); border-bottom: 1px solid color-mix(in srgb, var(--text) 10%, transparent); }
+.nav-links { display: flex; gap: var(--sp-8); font-size: 16px; }
+.nav-links a { color: var(--text); text-decoration: none; position: relative; padding: var(--sp-3) 0; }
+.nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--sp-2); height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform var(--d-hover) var(--ease-standard); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav-a .btn, .nav-b .btn { min-height: 44px; padding: var(--sp-2) var(--sp-5); font-size: 16px; white-space: nowrap; }
+.nav-b-wrap { padding: var(--sp-5) var(--sp-6); }
+.nav-b { margin: 0 auto; max-width: 760px; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-5); border-radius: var(--r-pill); background: color-mix(in srgb, var(--card) 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent), 0 12px 32px -20px color-mix(in srgb, var(--text) 40%, transparent); }
+@container (max-width: 760px) { .nav-links { display: none; } .nav-a { padding: var(--sp-3) var(--sp-4); } .nav-b-wrap { padding: var(--sp-4) var(--sp-3); } .nav-b { padding-left: var(--sp-4); } }
+@container (max-width: 380px) { .logo { font-size: 19px; } .nav-a .btn, .nav-b .btn { padding: var(--sp-2) var(--sp-4); font-size: 15px; } }
+
+/* =========================================================
+   HERO A
+   ========================================================= */
+.hero-a { display: grid; grid-template-columns: 1.15fr 1fr; gap: var(--sp-12); align-items: center; }
+.hero-a .photos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-4); }
+.facts { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-6); font-size: 16px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.facts strong { color: var(--text); font-weight: 600; }
+.split .word { display: inline-block; }
+.js .split .word { opacity: 0; transform: translateY(0.3em); }
+.split.is-in .word { opacity: 1; transform: none; transition: opacity var(--d-hero) var(--ease-decelerate), transform var(--d-hero) var(--ease-decelerate); transition-delay: calc(var(--w) * var(--stagger)); }
+@container (max-width: 860px) { .hero-a { grid-template-columns: 1fr; gap: var(--sp-8); } }
+
+/* =========================================================
+   HERO B (living demo)
+   ========================================================= */
+.hero-b { text-align: center; }
+.hero-b .lede { margin-inline: auto; }
+.hero-b .cluster { justify-content: center; }
+.demo-window { max-width: 760px; margin: var(--sp-10) auto 0; text-align: left; background: var(--card); border-radius: var(--r-l); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 8%, transparent), 0 32px 64px -40px color-mix(in srgb, var(--text) 45%, transparent); overflow: hidden; }
+.demo-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); padding: var(--sp-1) var(--sp-2) var(--sp-1) var(--sp-4); border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent); font-size: 14px; color: var(--text-2); }
+.demo-dots { display: flex; gap: var(--sp-2); }
+.demo-dots i { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--text) 16%, transparent); }
+.icon-btn { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-pill); font-size: 14px; color: var(--text-2); transition: background var(--d-hover) var(--ease-standard), color var(--d-hover) var(--ease-standard); }
+.icon-btn:hover { background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--text); }
+.icon-btn svg { width: 16px; height: 16px; }
+.demo-body { padding: var(--sp-6); min-height: 320px; display: flex; flex-direction: column; gap: var(--sp-4); }
+.msg { max-width: 85%; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-l); font-size: 16px; line-height: 1.55; }
+.msg.user { align-self: flex-end; background: var(--surface); border-bottom-right-radius: var(--sp-1); min-height: 48px; }
+.msg.ai { align-self: flex-start; padding-left: 0; }
+.msg.ai .who { display: flex; align-items: center; gap: var(--sp-2); font-size: 14px; color: var(--text-2); margin-bottom: var(--sp-1); }
+.msg.ai .who i { width: 16px; height: 16px; border-radius: var(--sp-1); background: var(--accent); }
+.file-chip { align-self: flex-start; display: inline-flex; align-items: center; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-m); background: color-mix(in srgb, var(--success) 9%, var(--card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--success) 30%, transparent); font-size: 15px; opacity: 0; transform: translateY(8px) scale(0.98); transition: opacity var(--d-panel) var(--ease-decelerate), transform var(--d-panel) var(--ease-spring-soft); }
+.file-chip.show { opacity: 1; transform: none; }
+.file-chip svg { width: 24px; height: 24px; color: var(--success); }
+.typing-caret { display: inline-block; width: 2px; height: 1.1em; vertical-align: -0.2em; background: var(--accent); margin-left: 2px; }
+.streamed .w { opacity: 0; transition: opacity var(--d-hover) var(--ease-decelerate); }
+.streamed .w.on { opacity: 1; }
+.demo-note { max-width: 640px; margin: var(--sp-4) auto 0; font-size: 15px; color: var(--text-2); text-align: left; display: flex; gap: var(--sp-2); align-items: flex-start; }
+.demo-note svg { flex: none; width: 20px; height: 20px; color: var(--accent); margin-top: 2px; }
+
+/* =========================================================
+   HERO C (corrected document)
+   ========================================================= */
+.hero-c { display: grid; grid-template-columns: 1fr 1.1fr; gap: var(--sp-12); align-items: center; }
+.hero-c .h-hero { font-size: clamp(36px, 4.4vw, 60px); }
+.hero-c .doc { transform: rotate(-1deg); }
+.doc-title { font-size: 14px; color: var(--text-2); margin-bottom: var(--sp-6); display: flex; align-items: center; gap: var(--sp-2); }
+.doc-title svg { width: 16px; height: 16px; }
+.hero-c .doc p { font-family: var(--font-display); font-size: 19px; line-height: 2.1; }
+[data-palette="6"] .hero-c .doc p { background-image: repeating-linear-gradient(to bottom, transparent 0 calc(2.1em - 1px), color-mix(in srgb, var(--accent) 14%, transparent) calc(2.1em - 1px) 2.1em); }
+.fix { position: relative; white-space: nowrap; }
+.fix .err { position: relative; }
+.fix .err::after { content: ""; position: absolute; left: -2px; right: -2px; top: 54%; height: 2px; background: var(--pen); transform: scaleX(0); transform-origin: left; transition: transform var(--d-page) var(--ease-standard); transition-delay: var(--delay, 0ms); }
+.fix .note { position: absolute; left: 50%; bottom: 72%; transform: translate(-30%, 4px) rotate(-4deg); font-family: var(--font-hand); font-weight: 600; font-size: 26px; line-height: 1; color: var(--pen); white-space: nowrap; opacity: 0; transition: opacity var(--d-panel) var(--ease-decelerate), transform var(--d-panel) var(--ease-decelerate); transition-delay: calc(var(--delay, 0ms) + var(--d-page)); pointer-events: none; }
+.doc.marked .fix .err::after { transform: scaleX(1); }
+.doc.marked .fix .note { opacity: 1; transform: translate(-30%, 0) rotate(-4deg); }
+.stamp { position: absolute; right: var(--sp-6); bottom: calc(-1 * var(--sp-5)); background: var(--accent); color: var(--on-accent); padding: var(--sp-2) var(--sp-4); border-radius: var(--r-pill); font-size: 15px; font-weight: 600; box-shadow: 0 8px 20px -10px var(--accent); opacity: 0; transform: scale(0.9); transition: opacity var(--d-panel) var(--ease-decelerate), transform var(--d-panel) var(--ease-spring); transition-delay: calc(var(--d-hero) * 3); }
+.doc.marked .stamp { opacity: 1; transform: none; }
+@container (max-width: 860px) { .hero-c { grid-template-columns: 1fr; } .hero-c .doc { transform: none; } }
+@container (max-width: 460px) { .doc { padding: var(--sp-6) var(--sp-5) var(--sp-10); } .hero-c .doc p { font-size: 17px; } .fix .note { font-size: 22px; } }
+
+/* =========================================================
+   BUTTONS group
+   ========================================================= */
+.btn-demo { display: flex; flex-direction: column; gap: var(--sp-4); align-items: flex-start; }
+.btn-note { font-size: 14px; color: var(--text-2); }
+
+/* =========================================================
+   WHO IT'S FOR
+   ========================================================= */
+.fit { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-12); }
+.fit h4 { margin-bottom: var(--sp-4); }
+.fit ul { display: flex; flex-direction: column; gap: var(--sp-3); }
+.fit li { display: flex; gap: var(--sp-3); font-size: 17px; }
+.fit li svg { flex: none; width: 22px; height: 22px; margin-top: 2px; }
+.fit .yes svg { color: var(--accent); }
+.fit .no svg { color: var(--text-2); }
+@container (max-width: 720px) { .fit { grid-template-columns: 1fr; gap: var(--sp-8); } }
+
+/* =========================================================
+   PROFESSION PICKER
+   ========================================================= */
+.prof-q { margin-bottom: var(--sp-5); }
+.chip { min-height: 44px; padding: var(--sp-2) var(--sp-5); border-radius: var(--r-pill); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 22%, transparent); font-size: 16px; transition: background var(--d-hover) var(--ease-standard), box-shadow var(--d-hover) var(--ease-standard), transform var(--d-press) var(--ease-standard); }
+.chip:hover { box-shadow: inset 0 0 0 1.5px var(--text); }
+.chip:active { transform: scale(0.96); }
+.chip[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.prof-cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--sp-3); }
+@container (max-width: 760px) { .prof-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.prof-card { text-align: left; padding: var(--sp-5); border-radius: var(--r-l); background: var(--card); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent); display: flex; flex-direction: column; gap: var(--sp-3); min-height: 136px; transition: transform var(--d-hover) var(--ease-standard), box-shadow var(--d-hover) var(--ease-standard); }
+.prof-card:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 18%, transparent), 0 16px 32px -24px color-mix(in srgb, var(--text) 50%, transparent); }
+.prof-card:active { transform: scale(0.98); }
+.prof-card[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--accent); }
+.prof-card svg { width: 28px; height: 28px; color: var(--accent); }
+.prof-card b { font-size: 17px; font-weight: 600; }
+.prof-card span { font-size: 14px; color: var(--text-2); line-height: 1.4; }
+
+/* =========================================================
+   LAB
+   ========================================================= */
+.lab-head { display: flex; flex-direction: column; gap: var(--sp-2); margin-bottom: var(--sp-6); }
+.lab-head p { font-size: 16px; color: var(--text-2); max-width: 56ch; }
+.lab-task { font-size: 16px; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-m); background: var(--surface); margin-bottom: var(--sp-4); }
+.ctx-cards { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-4); }
+.ctx { display: inline-flex; align-items: center; gap: var(--sp-2); min-height: 44px; padding: var(--sp-2) var(--sp-4); border-radius: var(--r-pill); font-size: 16px; background: var(--card); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 18%, transparent); transition: background var(--d-hover) var(--ease-standard), box-shadow var(--d-hover) var(--ease-standard), transform var(--d-press) var(--ease-standard); }
+.ctx:active { transform: scale(0.96); }
+.ctx .plus { width: 18px; height: 18px; transition: transform var(--d-panel) var(--ease-spring); }
+.ctx[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, var(--card)); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.ctx[aria-pressed="true"] .plus { transform: rotate(45deg); }
+.letter { padding: var(--sp-6); font-size: 17px; line-height: 1.65; display: flex; flex-direction: column; gap: var(--sp-3); }
+.letter { view-transition-name: letter; }
+.letter .slot { border-radius: var(--r-s); padding: 0 var(--sp-1); margin: 0 calc(-1 * var(--sp-1)); transition: background var(--d-hero) var(--ease-standard); }
+.letter .slot.fresh { background: var(--hl); }
+.meter { display: flex; align-items: center; gap: var(--sp-3); margin-top: var(--sp-4); font-size: 15px; color: var(--text-2); }
+.meter-bar { flex: 1; height: 8px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--text) 9%, transparent); overflow: hidden; }
+.meter-bar i { display: block; height: 100%; width: 100%; background: var(--accent); border-radius: inherit; transform-origin: left; transform: scaleX(0.25); transition: transform var(--d-page) var(--ease-spring-soft); }
+
+.lie-text { padding: var(--sp-6); font-size: 17px; line-height: 1.8; }
+.bad { color: var(--error); text-decoration: underline wavy; text-decoration-thickness: 1.5px; text-underline-offset: 5px; cursor: help; border-radius: var(--sp-1); transition: background var(--d-hover) var(--ease-standard); }
+.bad:hover, .bad:focus-visible, .bad[aria-expanded="true"] { background: color-mix(in srgb, var(--error) 10%, transparent); outline-color: var(--error); }
+.why { margin-top: var(--sp-4); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-m); background: var(--surface); font-size: 16px; min-height: 72px; display: flex; gap: var(--sp-3); align-items: flex-start; }
+.why svg { flex: none; width: 22px; height: 22px; color: var(--error); margin-top: 2px; }
+.why b { display: block; }
+.why.idle svg { color: var(--text-2); }
+
+.agent-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: var(--sp-4); }
+.panel { background: var(--card); border-radius: var(--r-m); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 9%, transparent); padding: var(--sp-5); min-width: 0; }
+.panel h4 { font-size: 15px; color: var(--text-2); font-weight: 500; margin-bottom: var(--sp-3); }
+.plan li { display: flex; gap: var(--sp-3); align-items: flex-start; font-size: 16px; padding: var(--sp-2) 0; line-height: 1.4; }
+.plan .st { flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--text) 28%, transparent); font-size: 13px; font-variant-numeric: tabular-nums; transition: background var(--d-panel) var(--ease-standard), box-shadow var(--d-panel) var(--ease-standard), color var(--d-panel) var(--ease-standard); }
+.plan li.run .st { box-shadow: inset 0 0 0 2px var(--accent); animation: pulse var(--d-hero) var(--ease-standard) infinite alternate; }
+.plan li.done .st { background: var(--accent); box-shadow: none; color: var(--on-accent); }
+@keyframes pulse { to { box-shadow: inset 0 0 0 2px var(--accent), 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); } }
+.files { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: var(--sp-2); margin-top: var(--sp-3); }
+.files span { font-size: 14px; padding: var(--sp-2); text-align: center; border-radius: var(--r-s); background: var(--surface); color: var(--text-2); font-variant-numeric: tabular-nums; transition: background var(--d-panel) var(--ease-standard), color var(--d-panel) var(--ease-standard); }
+.files span.read { background: color-mix(in srgb, var(--accent) 14%, var(--card)); color: var(--text); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.counter { font-size: 15px; color: var(--text-2); margin-top: var(--sp-3); font-variant-numeric: tabular-nums; }
+.sheet-wrap { overflow-x: auto; }
+.sheet { width: 100%; min-width: 320px; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; }
+.sheet th, .sheet td { text-align: left; padding: var(--sp-2); border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent); white-space: nowrap; }
+.sheet th { font-weight: 500; color: var(--text-2); font-size: 14px; }
+.sheet .r { text-align: right; }
+.sheet tbody tr { transition: opacity var(--d-panel) var(--ease-decelerate), transform var(--d-panel) var(--ease-decelerate); }
+.sheet tbody tr.pending { opacity: 0; transform: translateY(4px); }
+.sheet tr.flag td { background: color-mix(in srgb, var(--error) 8%, transparent); }
+.sheet .ok { color: var(--success); }
+.sheet th:last-child, .sheet td:last-child { padding-left: var(--sp-5); }
+@container (max-width: 560px) { .sheet { min-width: 0; } .sheet .paid { display: none; } .sheet td:last-child { white-space: normal; } }
+.sheet .bad-cell { color: var(--error); font-weight: 600; }
+.skeleton td.r span { margin-left: auto; }
+.skeleton td span { display: block; height: 10px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--text) 7%, transparent); }
+.sheet-empty { font-size: 14px; color: var(--text-2); margin-top: var(--sp-3); }
+.agent-actions { display: flex; align-items: center; gap: var(--sp-3) var(--sp-4); margin-top: var(--sp-5); flex-wrap: wrap; }
+.agent-result { font-size: 16px; opacity: 0; transition: opacity var(--d-panel) var(--ease-decelerate); }
+.agent-result.show { opacity: 1; }
+.agent-result b { color: var(--error); }
+@container (max-width: 760px) { .agent-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* =========================================================
+   FORMAT
+   ========================================================= */
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-8); position: relative; }
+.steps::before { content: ""; position: absolute; left: var(--sp-6); right: calc((100% - 2 * var(--sp-8)) / 3 - var(--sp-6)); top: var(--sp-6); height: 2px; background: color-mix(in srgb, var(--accent) 30%, transparent); transform-origin: left; transform: scaleX(var(--line, 1)); transition: transform var(--d-hero) var(--ease-standard); }
+.js .steps:not(.is-in)::before { --line: 0; }
+.step { display: flex; flex-direction: column; gap: var(--sp-3); position: relative; }
+.step .n { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-weight: 650; font-size: 18px; font-variant-numeric: tabular-nums; box-shadow: 0 0 0 8px var(--bg); }
+.step p { color: var(--text-2); font-size: 17px; }
+@container (max-width: 760px) { .steps { grid-template-columns: 1fr; gap: var(--sp-6); } .steps::before { display: none; } }
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: var(--sp-2); margin-top: var(--sp-8); }
+.day { border-radius: var(--r-m); padding: var(--sp-3); min-height: 132px; background: var(--card); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 9%, transparent); display: flex; flex-direction: column; gap: var(--sp-2); font-size: 15px; font-variant-numeric: tabular-nums; }
+.day b { font-size: 14px; color: var(--text-2); font-weight: 500; }
+.day.live { background: var(--accent); color: var(--on-accent); box-shadow: none; }
+.day.live b { color: inherit; }
+.day.hw { background: color-mix(in srgb, var(--fill) 26%, var(--card)); }
+.day.fb { background: color-mix(in srgb, var(--accent) 20%, var(--card)); }
+.week-legend { margin-top: var(--sp-4); font-size: 15px; color: var(--text-2); }
+@container (max-width: 760px) { .week { grid-template-columns: 1fr; } .day { min-height: 0; flex-direction: row; gap: var(--sp-4); } .day b { width: 80px; flex: none; } }
+
+/* =========================================================
+   CURRICULUM
+   ========================================================= */
+.acc { border-top: 1px solid color-mix(in srgb, var(--text) 12%, transparent); }
+.acc-item { border-bottom: 1px solid color-mix(in srgb, var(--text) 12%, transparent); }
+.acc-trigger { width: 100%; display: grid; grid-template-columns: var(--sp-16) 1fr var(--sp-8); gap: var(--sp-2); align-items: center; padding: var(--sp-5) 0; text-align: left; min-height: 64px; }
+.acc-trigger .no { font-family: var(--font-display); font-size: 24px; color: var(--accent); font-variant-numeric: tabular-nums; }
+.acc-trigger .t { font-size: 19px; font-weight: 600; line-height: 1.3; }
+.acc-trigger .chev { width: 24px; height: 24px; justify-self: end; transition: transform var(--d-panel) var(--ease-standard); color: var(--text-2); }
+.acc-item.open .chev { transform: rotate(180deg); }
+.acc-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows var(--d-panel) var(--ease-standard); }
+.acc-item.open .acc-panel { grid-template-rows: 1fr; }
+.acc-panel > div { overflow: hidden; visibility: hidden; transition: visibility var(--d-panel) var(--ease-standard); }
+.acc-item.open .acc-panel > div { visibility: visible; }
+.acc-panel p { padding: 0 var(--sp-10) var(--sp-5) calc(var(--sp-16) + var(--sp-2)); color: var(--text-2); max-width: 72ch; }
+.acc-panel .outcome { display: block; margin-top: var(--sp-2); color: var(--text); font-weight: 500; }
+.faq .acc-trigger { grid-template-columns: 1fr var(--sp-8); }
+.faq .acc-trigger .t { font-weight: 500; }
+.faq .acc-panel p { padding: 0 var(--sp-10) var(--sp-5) 0; }
+@container (max-width: 560px) { .acc-trigger { grid-template-columns: var(--sp-10) 1fr var(--sp-8); } .acc-trigger .t { font-size: 17px; } .acc-panel p { padding: 0 0 var(--sp-5) var(--sp-12); } .faq .acc-panel p { padding: 0 0 var(--sp-5) 0; } }
+
+.journey { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--sp-12); }
+.journey-intro { position: sticky; top: var(--sp-24); align-self: start; display: flex; flex-direction: column; gap: var(--sp-4); }
+.spine { position: relative; padding-left: var(--sp-16); }
+.spine::before { content: ""; position: absolute; left: calc(var(--sp-6) - 1px); top: var(--sp-4); bottom: var(--sp-4); width: 2px; background: color-mix(in srgb, var(--text) 10%, transparent); }
+.spine-fill { position: absolute; left: calc(var(--sp-6) - 1px); top: var(--sp-4); width: 2px; height: calc(100% - var(--sp-8)); background: var(--accent); transform-origin: top; transform: scaleY(var(--prog, 0)); }
+.lesson { position: relative; padding: var(--sp-2) 0 var(--sp-8); }
+.lesson .dot { position: absolute; left: calc(-1 * var(--sp-16) + var(--sp-2)); top: var(--sp-1); width: 32px; height: 32px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text) 22%, transparent); display: grid; place-items: center; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; transition: background var(--d-panel) var(--ease-standard), box-shadow var(--d-panel) var(--ease-standard), color var(--d-panel) var(--ease-standard); }
+.lesson.lit .dot { background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 6px var(--bg); }
+.lesson h4 { font-size: 19px; font-weight: 600; line-height: 1.3; }
+.lesson p { color: var(--text-2); font-size: 16px; margin-top: var(--sp-1); max-width: 60ch; }
+.lesson .outcome { margin-top: var(--sp-2); font-size: 15px; color: var(--text); }
+.lesson .outcome b { font-weight: 600; }
+.phase { font-family: var(--font-display); font-size: 20px; color: var(--text-2); margin: var(--sp-2) 0 var(--sp-3); }
+@container (max-width: 860px) { .journey { grid-template-columns: 1fr; gap: var(--sp-8); } .journey-intro { position: static; } }
+
+/* =========================================================
+   FOUNDERS
+   ========================================================= */
+.founders-a { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-10); }
+.founder { display: grid; grid-template-columns: 168px minmax(0, 1fr); gap: var(--sp-6); align-items: start; }
+.founder .photo-box { aspect-ratio: 1; }
+.founder .role { color: var(--accent); font-weight: 600; font-size: 16px; margin-top: var(--sp-1); }
+.founder p { color: var(--text-2); font-size: 17px; margin-top: var(--sp-3); }
+.affil { margin-top: var(--sp-8); font-size: 14px; color: var(--text-2); }
+@container (max-width: 860px) { .founders-a { grid-template-columns: 1fr; } }
+@container (max-width: 460px) { .founder { grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-4); } }
+.tracks { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); }
+.track { padding: var(--sp-8); display: flex; flex-direction: column; gap: var(--sp-4); border-radius: var(--r-l); background: var(--card); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 9%, transparent); }
+.track:nth-child(2) { background: var(--surface); box-shadow: none; }
+.track .who { display: flex; align-items: center; gap: var(--sp-3); }
+.track .who .photo-box { width: 56px; aspect-ratio: 1; border-radius: 50%; }
+.track .who .photo-box span { font-size: 22px; }
+.track .who small { display: block; color: var(--text-2); font-size: 14px; }
+.track ul { display: flex; flex-direction: column; gap: var(--sp-3); font-size: 17px; }
+.track li { display: flex; gap: var(--sp-2); }
+.track li svg { flex: none; width: 20px; height: 20px; color: var(--accent); margin-top: var(--sp-1); }
+@container (max-width: 760px) { .tracks { grid-template-columns: 1fr; } .track { padding: var(--sp-6); } }
+
+/* =========================================================
+   PRICING
+   ========================================================= */
+.band { background: var(--band); color: var(--band-text); }
+.band .muted { color: var(--band-text-2); }
+.price-a { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--sp-12); align-items: center; }
+.price-card { border-radius: var(--r-l); padding: var(--sp-8); background: color-mix(in srgb, var(--band-text) 7%, var(--band)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--band-accent) 45%, transparent); }
+.price { font-family: var(--font-display); font-size: clamp(44px, 5vw, 60px); letter-spacing: -0.03em; line-height: 1; font-variant-numeric: tabular-nums; font-weight: var(--display-wght); white-space: nowrap; }
+.price-sub { display: block; font-family: var(--font-body); font-size: 16px; letter-spacing: 0; font-weight: 400; margin-top: var(--sp-2); white-space: normal; line-height: 1.45; }
+.band .price-sub { color: var(--band-text-2); }
+.incl { display: flex; flex-direction: column; gap: var(--sp-3); margin: var(--sp-6) 0; font-size: 16px; }
+.incl li { display: flex; gap: var(--sp-3); }
+.incl svg { flex: none; width: 20px; height: 20px; color: var(--band-accent); margin-top: var(--sp-1); }
+.band .btn { --btn-bg: var(--band-accent); --btn-fg: var(--band-on); width: 100%; }
+.fine { font-size: 15px; margin-top: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-2); }
+.band .fine { color: var(--band-text-2); }
+.fine b { font-weight: 600; }
+.guarantee { display: flex; gap: var(--sp-3); align-items: flex-start; padding: var(--sp-4) var(--sp-5); border-radius: var(--r-m); background: color-mix(in srgb, var(--band-text) 8%, transparent); font-size: 17px; }
+.guarantee svg { flex: none; width: 24px; height: 24px; color: var(--band-accent); }
+.week-key { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-5); margin-top: var(--sp-4); font-size: 15px; color: var(--text-2); }
+.week-key i { display: inline-block; width: 14px; height: 14px; border-radius: var(--sp-1); margin-right: var(--sp-2); vertical-align: -2px; }
+.band .fine b { color: var(--band-text); }
+@container (max-width: 900px) { .price-a { grid-template-columns: minmax(0, 1fr); gap: var(--sp-8); } }
+@container (max-width: 460px) { .price-card { padding: var(--sp-6); } }
+.price-b { display: grid; grid-template-columns: 1fr 1fr; gap: var(--sp-6); max-width: 920px; margin: var(--sp-8) auto 0; }
+.pcard { padding: var(--sp-8); display: flex; flex-direction: column; gap: var(--sp-3); }
+.pcard.main { box-shadow: 0 0 0 2px var(--accent), 0 24px 48px -32px color-mix(in srgb, var(--accent) 60%, transparent); }
+.pcard .price { font-size: clamp(38px, 4vw, 48px); }
+.pcard .price-sub { color: var(--text-2); }
+.pcard .incl { margin: var(--sp-2) 0 var(--sp-4); }
+.pcard .incl svg { color: var(--accent); }
+.pcard .btn { margin-top: auto; }
+@container (max-width: 760px) { .price-b { grid-template-columns: 1fr; } .pcard { padding: var(--sp-6); } }
+
+/* =========================================================
+   PROOF
+   ========================================================= */
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--sp-10); }
+.quote { display: flex; flex-direction: column; gap: var(--sp-4); padding-top: var(--sp-5); border-top: 2px solid var(--accent); }
+.quote blockquote { font-family: var(--font-display); font-size: 21px; line-height: 1.4; letter-spacing: -0.01em; }
+.quote .by { display: flex; align-items: center; gap: var(--sp-3); font-size: 15px; margin-top: auto; }
+.quote .by span { color: var(--text-2); display: block; font-size: 14px; }
+.sample { font-size: 14px; color: var(--text-2); }
+@container (max-width: 860px) { .quotes { grid-template-columns: 1fr; gap: var(--sp-8); } }
+.marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+/* constant-velocity marquee: the one sanctioned use of linear */
+.marquee-track { display: flex; gap: var(--sp-4); width: max-content; animation: drift 60s linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track, .marquee.paused .marquee-track { animation-play-state: paused; }
+@keyframes drift { to { transform: translateX(-50%); } }
+.mq { width: min(320px, 80cqi); padding: var(--sp-5); font-size: 17px; }
+.mq b { display: block; font-size: 14px; margin-top: var(--sp-3); color: var(--text-2); font-weight: 500; }
+.proof-controls { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-4); }
+
+/* =========================================================
+   FAQ
+   ========================================================= */
+.faq-b { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: var(--sp-12); }
+.ask { padding: var(--sp-6); display: flex; flex-direction: column; gap: var(--sp-3); align-self: start; }
+.ask .photo-box { width: 88px; aspect-ratio: 1; border-radius: 50%; }
+.ask .photo-box span { font-size: 32px; }
+@container (max-width: 760px) { .faq-b { grid-template-columns: 1fr; gap: var(--sp-8); } }
+
+/* =========================================================
+   CLOSING
+   ========================================================= */
+.cta-a { text-align: center; }
+.cta-a .lede { margin: var(--sp-4) auto var(--sp-8); }
+.signature { margin: var(--sp-8) auto 0; width: 240px; color: var(--accent); }
+.signature path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.js .signature:not(.draw) path { stroke-dashoffset: 1; }
+.signature.draw path { stroke-dashoffset: 0; transition: stroke-dashoffset var(--d-hero) var(--ease-standard); }
+.sig-caption { font-size: 15px; color: var(--text-2); }
+.page-mock { padding: var(--sp-10); min-height: 240px; display: flex; flex-direction: column; gap: var(--sp-3); }
+.page-mock .line { height: 12px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--text) 7%, transparent); }
+.sticky-bar { position: sticky; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3) var(--sp-4); padding: var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-6); margin: 0 var(--sp-4) var(--sp-4); border-radius: var(--r-l); background: var(--band); color: var(--band-text); box-shadow: 0 16px 40px -20px color-mix(in srgb, var(--band) 80%, transparent); }
+.sticky-bar .info { font-size: 15px; display: flex; flex-direction: column; }
+.sticky-bar .info b { font-variant-numeric: tabular-nums; font-size: 18px; }
+.sticky-bar .info span { color: var(--band-text-2); }
+.sticky-bar .btn { --btn-bg: var(--band-accent); --btn-fg: var(--band-on); min-height: 44px; padding: var(--sp-2) var(--sp-5); font-size: 16px; white-space: nowrap; }
+@container (max-width: 420px) { .sticky-bar { padding-left: var(--sp-4); margin: 0 var(--sp-2) var(--sp-2); } .sticky-bar .info span { font-size: 14px; } }
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+.footer { padding: var(--sp-12) var(--sp-10) var(--sp-8); display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: var(--sp-10); font-size: 15px; border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent); }
+.footer h5 { font-size: 14px; color: var(--text-2); font-weight: 500; margin: 0 0 var(--sp-3); }
+.footer ul { display: flex; flex-direction: column; }
+.footer ul a { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); }
+.footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--sp-4); padding-top: var(--sp-6); border-top: 1px solid color-mix(in srgb, var(--text) 10%, transparent); color: var(--text-2); font-size: 14px; }
+.anpc { display: flex; gap: var(--sp-2); }
+.anpc a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--sp-3); border-radius: var(--r-s); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 20%, transparent); text-decoration: none; font-size: 13px; color: var(--text); }
+@container (max-width: 760px) { .footer { grid-template-columns: 1fr; padding: var(--sp-8) var(--sp-5); gap: var(--sp-8); } }
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js');</script>
+
+<header class="toolbar">
+  <div class="toolbar-inner">
+    <h1>Design board</h1>
+    <div class="tool-group" role="group" aria-label="Palette">
+      <span class="tool-label">Palette</span>
+      <div id="swatches" class="tool-group"></div>
+    </div>
+    <div class="tool-group" role="group" aria-label="Fonts">
+      <span class="tool-label">Fonts</span>
+      <div class="seg" id="fonts">
+        <button data-font="1" aria-pressed="false">Fraunces + Onest</button>
+        <button data-font="2" aria-pressed="false">Newsreader + Hanken</button>
+        <button data-font="3" aria-pressed="false">Bricolage + Figtree</button>
+      </div>
+    </div>
+    <div class="tool-group" role="group" aria-label="Motion">
+      <span class="tool-label">Motion</span>
+      <div class="seg" id="motion">
+        <button data-motion="on" aria-pressed="true">On</button>
+        <button data-motion="off" aria-pressed="false">Off</button>
+      </div>
+    </div>
+    <button class="picks-btn" id="openPicks" aria-haspopup="dialog">My picks (<span id="pickCount" class="num">0</span>)</button>
+  </div>
+</header>
+
+<dialog class="drawer" id="drawer" aria-labelledby="drawerTitle">
+  <div class="drawer-head"><strong id="drawerTitle">My picks</strong><button class="chrome-btn" id="closePicks">Close</button></div>
+  <div class="drawer-body"><ul id="pickList"></ul><p class="empty" id="pickEmpty">Nothing picked yet. Press "Pick" on any variant. It saves the palette and fonts you're viewing it in.</p></div>
+  <div class="drawer-foot"><button class="chrome-btn primary" id="copyPicks">Copy as text</button><button class="chrome-btn" id="clearPicks">Clear all</button><span class="empty" id="copyStatus" role="status"></span></div>
+</dialog>
+<p class="sr-only" role="status" id="pickStatus"></p>
+
+<main class="board">
+  <section class="board-intro">
+    <h2>Website elements to choose from</h2>
+    <p>Switch the palette and fonts at the top and every element below recolours live. Press <b>Pick</b> on what you like. Each pick remembers the palette and fonts you were viewing, so you can pick the same element in different colours. When you're done, open <b>My picks</b> and copy the list to me.</p>
+    <p>Texts, prices, dates, names and "AI la lucru" are placeholders. Grey boxes with initials stand in for real photos of the two of you. Demo facts must be checked by a practising lawyer and accountant before launch.</p>
+    <div class="palette-note" id="paletteNote" aria-live="polite"></div>
+  </section>
+
+  <!-- NAV -->
+  <section class="group" id="g-nav">
+    <div class="group-head"><h3>Navigation</h3><p>The course is always one click away; the demos are optional.</p></div>
+    <div class="variants">
+      <article class="variant" data-id="nav-a" data-name="Navigation A: classic bar">
+        <div class="variant-head"><span class="variant-name">A <small>Classic bar, underline on hover</small></span></div>
+        <div class="stage" lang="ro">
+          <nav class="nav-a" aria-label="Exemplu A">
+            <span class="logo"><span class="logo-mark"></span>AI la lucru</span>
+            <div class="nav-links"><a href="#g-curr">Programa</a><a href="#g-lab">Încearcă și tu</a><a href="#g-found">Despre noi</a><a href="#g-faq">Întrebări</a></div>
+            <a class="btn" href="#g-price">Vezi cursul</a>
+          </nav>
+        </div>
+      </article>
+      <article class="variant" data-id="nav-b" data-name="Navigation B: floating pill">
+        <div class="variant-head"><span class="variant-name">B <small>Floating pill, frosted, stays on top while scrolling</small></span></div>
+        <div class="stage" lang="ro">
+          <div class="nav-b-wrap">
+            <nav class="nav-b" aria-label="Exemplu B">
+              <span class="logo"><span class="logo-mark"></span>AI la lucru</span>
+              <div class="nav-links"><a href="#g-curr">Programa</a><a href="#g-lab">Încearcă și tu</a><a href="#g-faq">Întrebări</a></div>
+              <a class="btn" href="#g-price">Vezi cursul</a>
+            </nav>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- HERO -->
+  <section class="group" id="g-hero">
+    <div class="group-head"><h3>Hero (first screen)</h3><p>The one orchestrated moment of the page. Pick the one that should carry the site.</p></div>
+    <div class="variants">
+      <article class="variant" data-id="hero-a" data-name="Hero A: founders first">
+        <div class="variant-head"><span class="variant-name">A <small>Founders first; headline settles in word by word</small></span></div>
+        <div class="stage pad" lang="ro">
+          <div class="hero-a">
+            <div class="stack" style="--gap: var(--sp-6)">
+              <h2 class="display h-hero split" data-split>Învață să lucrezi cu AI, alături de doi ingineri de la Adobe.</h2>
+              <p class="lede">Zece sesiuni live, teme corectate în scris și un proiect pornit din munca ta de zi cu zi. Nu trebuie să fii din IT.</p>
+              <div class="cluster"><a class="btn" href="#g-price">Vezi cursul și prețul</a><a class="btn ghost" href="#g-lab">Încearcă și tu</a></div>
+              <div class="facts"><span><strong>Următoarea grupă:</strong> februarie 2027</span><span><strong>20 de locuri</strong></span><span><strong>Online</strong>, în română</span></div>
+            </div>
+            <div class="photos">
+              <figure class="photo"><div class="photo-box"><span>Ș</span></div><figcaption>Fotografie: Ștefan</figcaption></figure>
+              <figure class="photo"><div class="photo-box"><span>C</span></div><figcaption>Fotografie: cofondatorul</figcaption></figure>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="variant" data-id="hero-b" data-name="Hero B: living demo">
+        <div class="variant-head"><span class="variant-name">B <small>Living demo: plays twice when it comes into view, then waits</small></span></div>
+        <div class="stage pad" lang="ro">
+          <div class="hero-b stack" style="--gap: var(--sp-5)">
+            <h2 class="display h-hero">AI-ul te poate scuti de ore întregi de muncă. Îți arătăm cum.</h2>
+            <p class="lede">Un curs live de zece săptămâni, ținut de doi ingineri AI de la Adobe, pentru cei care n-au scris niciodată cod.</p>
+            <div class="cluster"><a class="btn" href="#g-price">Vezi cursul și prețul</a><a class="btn ghost" href="#g-lab">Încearcă și tu</a></div>
+          </div>
+          <div class="demo-window" id="heroDemo">
+            <div class="demo-bar"><span class="demo-label">Exemplu: cabinet de avocatură</span>
+              <button class="icon-btn" id="heroPause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pauză</span></button></div>
+            <p class="sr-only" id="heroTranscript"></p>
+            <div class="demo-body" aria-hidden="true">
+              <div class="msg user" id="heroQ"></div>
+              <div class="msg ai" id="heroA" hidden><div class="who"><i></i>Asistentul tău</div><div class="streamed" id="heroAText"></div></div>
+              <div class="file-chip" id="heroFile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="m9 15 2 2 4-4"/></svg><span><b>contracte_denuntare.xlsx</b><br><span class="muted small">30 de contracte analizate</span></span></div>
+            </div>
+          </div>
+          <p class="demo-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Contractele din exemplu sunt inventate. La curs înveți cum lucrezi cu documente reale fără să pui în pericol datele clienților.</span></p>
+        </div>
+      </article>
+
+      <article class="variant" data-id="hero-c" data-name="Hero C: the corrected document">
+        <div class="variant-head"><span class="variant-name">C <small>The corrected document: a red pen fixes an AI answer</small></span></div>
+        <div class="stage pad" lang="ro">
+          <div class="hero-c">
+            <div class="stack" style="--gap: var(--sp-6)">
+              <h2 class="display h-hero">AI-ul scrie repede. Și greșește fără să clipească.</h2>
+              <p class="lede">Te învățăm să-l verifici, să-i explici clar ce vrei și să-l folosești zi de zi în munca ta. Zece sesiuni live cu doi ingineri AI de la Adobe.</p>
+              <div class="cluster"><a class="btn" href="#g-price">Vezi cursul și prețul</a><a class="btn ghost" href="#g-lab">Încearcă și tu</a></div>
+            </div>
+            <div class="doc" id="heroDoc">
+              <div class="doc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Răspuns scris de AI</div>
+              <p>Pentru un PFA din București, cota standard de TVA este de <span class="fix" style="--delay: var(--d-panel)"><span class="err">19%</span><span class="note" aria-hidden="true">21%</span></span>, iar declarația unică se depune până la <span class="fix" style="--delay: calc(var(--d-hero) + var(--d-page))"><span class="err">15 martie</span><span class="note" aria-hidden="true">25 mai</span></span>. Dacă o depui cu întârziere, plătești penalități.</p>
+              <p class="sr-only">Corecturi: cota standard este 21% din august 2025, iar termenul declarației unice este 25 mai.</p>
+              <div class="stamp">Verificat de tine, nu de AI</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- BUTTONS -->
+  <section class="group" id="g-btn">
+    <div class="group-head"><h3>Buttons</h3><p>Press them: they react to your hand; nothing moves on its own.</p></div>
+    <div class="variants cols-3">
+      <article class="variant" data-id="btn-a" data-name="Buttons A: soft pill">
+        <div class="variant-head"><span class="variant-name">A <small>Soft pill</small></span></div>
+        <div class="stage pad btn-demo" lang="ro"><button class="btn">Rezervă-ți locul</button><button class="btn ghost">Vezi programa</button><span class="btn-note" lang="en">Darkens on hover, sinks slightly on press.</span></div>
+      </article>
+      <article class="variant" data-id="btn-b" data-name="Buttons B: lifted">
+        <div class="variant-head"><span class="variant-name">B <small>Lifted, with a coloured shadow</small></span></div>
+        <div class="stage pad btn-demo" lang="ro"><button class="btn lift">Rezervă-ți locul</button><button class="btn ghost" style="border-radius: var(--r-m)">Vezi programa</button><span class="btn-note" lang="en">Rises on hover, settles on press.</span></div>
+      </article>
+      <article class="variant" data-id="btn-c" data-name="Buttons C: outline that fills">
+        <div class="variant-head"><span class="variant-name">C <small>Outline that fills on hover</small></span></div>
+        <div class="stage pad btn-demo" lang="ro"><button class="btn outline">Rezervă-ți locul</button><button class="btn ghost">Vezi programa</button><span class="btn-note" lang="en">Quietest: colour appears only when you reach for it.</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section class="group" id="g-fit">
+    <div class="group-head"><h3>Who it's for, and who it isn't</h3><p>Filters out the wrong buyers and reassures the right ones.</p></div>
+    <div class="variants">
+      <article class="variant" data-id="fit-a" data-name="Who it's for A: two lists">
+        <div class="variant-head"><span class="variant-name">A <small>Two honest lists</small></span></div>
+        <div class="stage pad" lang="ro">
+          <div class="fit">
+            <div class="yes"><h4 class="h-card">E pentru tine dacă</h4>
+              <ul>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Lucrezi cu documente, e-mailuri și clienți, iar treburile repetitive îți mănâncă ore întregi</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Ai încercat deja ChatGPT, dar nu prea știi cum să-l folosești la muncă</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Poți pune deoparte cam 4 ore pe săptămână, 10 săptămâni la rând</li>
+              </ul></div>
+            <div class="no"><h4 class="h-card">Nu e pentru tine dacă</h4>
+              <ul>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>Vrei să te apuci de programare sau să antrenezi modele AI</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>Vrei să te îmbogățești peste noapte cu AI</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>Vrei doar să te uiți la înregistrări, fără să faci temele</li>
+              </ul></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROFESSION PICKER -->
+  <section class="group" id="g-prof">
+    <div class="group-head"><h3>Profession picker (entry to the demos)</h3><p>Shown only to people who choose to try a demo. Includes "Altceva".</p></div>
+    <div class="variants">
+      <article class="variant" data-id="prof-a" data-name="Profession picker A: chips">
+        <div class="variant-head"><span class="variant-name">A <small>Chips</small></span></div>
+        <div class="stage pad" lang="ro">
+          <h3 class="h-card prof-q">Cu ce te ocupi?</h3>
+          <div class="cluster pick-group" role="group" aria-label="Profesia">
+            <button class="chip" aria-pressed="true">Avocat</button><button class="chip" aria-pressed="false">Contabil</button><button class="chip" aria-pressed="false">Marketing</button><button class="chip" aria-pressed="false">Antreprenor</button><button class="chip" aria-pressed="false">Altceva</button>
+          </div>
+        </div>
+      </article>
+      <article class="variant" data-id="prof-b" data-name="Profession picker B: cards">
+        <div class="variant-head"><span class="variant-name">B <small>Cards with a hint of what you'll see</small></span></div>
+        <div class="stage pad" lang="ro">
+          <h3 class="h-card prof-q">Cu ce te ocupi?</h3>
+          <div class="prof-cards pick-group" role="group" aria-label="Profesia">
+            <button class="prof-card" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0z"/></svg><b>Avocat</b><span>Contracte, clienți, termene</span></button>
+            <button class="prof-card" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg><b>Contabil</b><span>Facturi, extrase, ANAF</span></button>
+            <button class="prof-card" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM16 8a5 5 0 0 1 0 8"/></svg><b>Marketing</b><span>Campanii, texte, rapoarte</span></button>
+            <button class="prof-card" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20V9l8-5 8 5v11M9 20v-6h6v6"/></svg><b>Antreprenor</b><span>Vânzări, clienți, organizare</span></button>
+            <button class="prof-card" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg><b>Altceva</b><span>Exemple din munca de birou</span></button>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- LAB -->
+  <section class="group" id="g-lab">
+    <div class="group-head"><h3>Demos (scripted, nothing runs live)</h3><p>Three short demos. Pick the ones worth keeping.</p></div>
+    <div class="variants">
+      <article class="variant" data-id="lab-context" data-name="Demo: context">
+        <div class="variant-head"><span class="variant-name">Context <small>Tap what the AI should know; the letter rewrites itself</small></span></div>
+        <div class="stage pad" lang="ro">
+          <div class="lab-head"><h3 class="display h-lab">Același AI. Alt context.</h3><p>Spune-i AI-ului ce trebuie să știe și vezi cum se schimbă răspunsul.</p></div>
+          <div class="lab-task"><b>Cererea:</b> „Răspunde-i clientului care întreabă dacă poate renunța la contractul de închiriere.”</div>
+          <div class="ctx-cards">
+            <button class="ctx" data-slot="client" aria-pressed="false"><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Contractul clientului</button>
+            <button class="ctx" data-slot="me" aria-pressed="false"><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Cine sunt eu</button>
+            <button class="ctx" data-slot="style" aria-pressed="false"><svg class="plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Cum scriu eu</button>
+          </div>
+          <div class="doc letter" aria-live="polite">
+            <p class="slot" data-k="greet" style="view-transition-name: slot-greet">Bună ziua,</p>
+            <p class="slot" data-k="client" style="view-transition-name: slot-client">În general, un contract de închiriere poate înceta înainte de termen în anumite condiții, în funcție de ce au convenit părțile.</p>
+            <p class="slot" data-k="me" style="view-transition-name: slot-me">Vă recomand să citiți contractul și să consultați un avocat.</p>
+            <p class="slot" data-k="close" style="view-transition-name: slot-close">Cu stimă.</p>
+          </div>
+          <div class="meter"><span>Cât de util e răspunsul</span><span class="meter-bar"><i id="ctxMeter"></i></span></div>
+        </div>
+      </article>
+
+      <article class="variant" data-id="lab-lie" data-name="Demo: catch the mistake">
+        <div class="variant-head"><span class="variant-name">Catch the mistake <small>Wrong statements in red; hover, tap or Tab to see why</small></span></div>
+        <div class="stage pad" lang="ro">
+          <div class="lab-head"><h3 class="display h-lab">Unde a greșit AI-ul?</h3><p>Treci cu mouse-ul peste textul roșu (sau atinge-l, pe telefon) ca să vezi de ce e greșit.</p></div>
+          <div class="doc lie-text">
+            <p>Pentru un PFA din România, <span class="bad" role="button" tabindex="0" aria-expanded="false" aria-controls="why" data-why="0">cota standard de TVA este de 19%</span>. Declarația unică se depune o dată pe an, la ANAF, online prin SPV sau pe hârtie. <span class="bad" role="button" tabindex="0" aria-expanded="false" aria-controls="why" data-why="1">Termenul-limită este 15 martie</span>, iar dacă întârzii, plătești penalități.</p>
+          </div>
+          <div class="why idle" id="why" aria-live="polite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg><div id="whyText">Atinge un text roșu ca să vezi explicația.</div></div>
+        </div>
+      </article>
+
+      <article class="variant" data-id="lab-agent" data-name="Demo: agent at work">
+        <div class="variant-head"><span class="variant-name">Agent at work <small>Approve the plan, watch it go through the files</small></span></div>
+        <div class="stage pad" lang="ro">
+          <div class="lab-head"><h3 class="display h-lab">Un agent, opt facturi, un extras de cont.</h3><p>Aprobi planul, iar agentul se apucă singur de treabă. Tu verifici doar ce a marcat.</p></div>
+          <div class="agent-grid">
+            <div class="panel"><h4>Planul agentului</h4>
+              <ol class="plan" id="agentPlan">
+                <li><span class="st">1</span>Citește cele 8 facturi din dosar</li>
+                <li><span class="st">2</span>Scoate din fiecare furnizorul, data și suma</li>
+                <li><span class="st">3</span>Le compară cu plățile din extras</li>
+                <li><span class="st">4</span>Marchează ce nu se potrivește</li>
+              </ol>
+              <div class="files" id="agentFiles"></div>
+              <div class="counter" id="agentCount">0 din 8 facturi citite</div>
+            </div>
+            <div class="panel"><h4>Rezultat: verificare_octombrie.xlsx</h4>
+              <div class="sheet-wrap" tabindex="0" role="region" aria-label="Tabel rezultat"><table class="sheet"><thead><tr><th scope="col">Furnizor</th><th scope="col" class="r">Factură</th><th scope="col" class="r paid">Plătit</th><th scope="col">Stare</th></tr></thead>
+                <tbody id="agentRows"></tbody></table></div>
+              <p class="sheet-empty" id="sheetEmpty">Tabelul se completează când aprobi planul.</p>
+            </div>
+          </div>
+          <div class="agent-actions"><button class="btn" id="agentGo">Aprobă planul</button><span class="agent-result" id="agentResult" role="status"></span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FORMAT -->
+  <section class="group" id="g-format">
+    <div class="group-head"><h3>How the course works</h3><p>Webinar, homework at home, written feedback.</p></div>
+    <div class="variants">
+      <article class="variant" data-id="fmt-a" data-name="Format A: three connected steps">
+        <div class="variant-head"><span class="variant-name">A <small>Three connected steps; the line draws once</small></span></div>
+        <div class="stage pad" lang="ro">
+          <h3 class="display h-section" style="margin-bottom: var(--sp-10)">Cum arată o săptămână</h3>
+          <div class="steps" id="steps">
+            <div class="step"><span class="n">1</span><h4 class="h-card">Sesiunea live</h4><p>90 de minute, joi seara. Îți arătăm exemple reale din mai multe meserii și răspundem la întrebări.</p></div>
+            <div class="step"><span class="n">2</span><h4 class="h-card">Tema, din munca ta</h4><p>O faci când ai timp, cam 2–3 ore. O parte e aceeași pentru toți, cealaltă pornește de la ce faci tu zi de zi.</p></div>
+            <div class="step"><span class="n">3</span><h4 class="h-card">Feedback scris</h4><p>Îți corectăm tema personal, în scris. Între sesiuni ne poți întreba orice în grupul privat al cursului.</p></div>
+          </div>
+        </div>
+      </article>
+      <article class="variant" data-id="fmt-b" data-name="Format B: the week as a calendar">
+        <div class="variant-head"><span class="variant-name">B <small>The week as a calendar</small></span></div>
+        <div class="stage pad" lang="ro">
+          <h3 class="display h-section">O săptămână din curs</h3>
+          <div class="week">
+            <div class="day live reveal" style="--i:0"><b>Joi</b>Sesiunea live, 19:00–20:30</div>
+            <div class="day hw reveal" style="--i:1"><b>Vineri</b>Începi tema</div>
+            <div class="day reveal" style="--i:2"><b>Sâmbătă</b>Pauză</div>
+            <div class="day hw reveal" style="--i:3"><b>Duminică</b>Lucrezi la temă, pe un caz din munca ta</div>
+            <div class="day hw reveal" style="--i:4"><b>Luni</b>Trimiți tema</div>
+            <div class="day fb reveal" style="--i:5"><b>Marți</b>Primești corecturile în scris</div>
+            <div class="day reveal" style="--i:6"><b>Miercuri</b>Pui întrebări în grupul cursului</div>
+          </div>
+          <div class="week-key"><span><i style="background: var(--accent)"></i>Sesiune live</span><span><i style="background: color-mix(in srgb, var(--fill) 26%, var(--card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 15%, transparent)"></i>Temă</span><span><i style="background: color-mix(in srgb, var(--accent) 20%, var(--card)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 15%, transparent)"></i>Feedback</span></div>
+          <p class="week-legend">Cam 4 ore pe săptămână, cu tot cu sesiunea. Înregistrarea o primești a doua zi.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CURRICULUM -->
+  <section class="group" id="g-curr">
+    <div class="group-head"><h3>Curriculum</h3><p>A is compact. B tells it as a journey: the line fills and the lessons light up as you scroll the page.</p></div>
+    <div class="variants">
+      <article class="variant" data-id="cur-a" data-name="Curriculum A: expandable list">
+        <div class="variant-head"><span class="variant-name">A <small>Expandable list</small></span></div>
+        <div class="stage pad" lang="ro">
+          <h3 class="display h-section" style="margin-bottom: var(--sp-6)">Ce vei ști să faci după 10 săptămâni</h3>
+          <div class="acc" id="currAcc"></div>
+        </div>
+      </article>
+      <article class="variant" data-id="cur-b" data-name="Curriculum B: journey line">
+        <div class="variant-head"><span class="variant-name">B <small>Journey line, driven by page scroll</small></span></div>
+        <div class="stage pad" lang="ro">
+          <div class="journey">
+            <div class="journey-intro"><h3 class="display h-section">De la primul asistent la propriul sistem</h3><p class="muted">Zece săptămâni, câte un pas pe săptămână. Fiecare temă devine o piesă din proiectul tău final.</p></div>
+            <div class="spine" id="spine"><span class="spine-fill" id="spineFill"></span></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOUNDERS -->
+  <section class="group" id="g-found">
+    <div class="group-head"><h3>Founders</h3><p>B turns your two stories into the course's two final-project paths.</p></div>
+    <div class="variants">
+      <article class="variant" data-id="fnd-a" data-name="Founders A: two portraits">
+        <div class="variant-head"><span class="variant-name">A <small>Two portraits with real bios</small></span></div>
+        <div class="stage pad" lang="ro">
+          <h3 class="display h-section" style="margin-bottom: var(--sp-8)">Cu cine înveți</h3>
+          <div class="founders-a">
+            <div class="founder"><figure class="photo"><div class="photo-box"><span>C</span></div></figure><div><h4 class="h-card">[Nume complet]</h4><div class="role">Inginer AI, Adobe</div><p>A construit cel mai folosit agent AI intern de la Adobe. Te învață cum aduci AI-ul într-o firmă așa încât datele să rămână în siguranță, iar colegii chiar să-l folosească.</p></div></div>
+            <div class="founder"><figure class="photo"><div class="photo-box"><span>Ș</span></div></figure><div><h4 class="h-card">Ștefan [Nume]</h4><div class="role">Inginer la Adobe, fondator [compania ta]</div><p>Pe lângă jobul de la Adobe, a pus pe picioare o firmă în care AI-ul face o bună parte din treabă. Te învață cum îl pui la muncă într-o afacere mică.</p></div></div>
+          </div>
+          <p class="affil">Cursul e organizat de [Firma SRL].</p>
+        </div>
+      </article>
+      <article class="variant" data-id="fnd-b" data-name="Founders B: two paths">
+        <div class="variant-head"><span class="variant-name">B <small>Two paths: inside a company, or in your own business</small></span></div>
+        <div class="stage pad" lang="ro">
+          <h3 class="display h-section" style="margin-bottom: var(--sp-3)">Două drumuri. Alegi unul pentru proiectul final.</h3>
+          <p class="lede" style="margin-bottom: var(--sp-8)">Pe fiecare te ghidează cel care l-a parcurs deja.</p>
+          <div class="tracks">
+            <div class="track"><div class="who"><div class="photo-box"><span>C</span></div><div><b>[Nume complet]</b><small>Inginer AI, Adobe</small></div></div><h4 class="h-card">În firma în care lucrezi</h4>
+              <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Automatizezi o sarcină reală de la serviciu</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Măsori cât timp câștigi</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Le arăți colegilor sau șefului rezultatele, cu cifre</li></ul></div>
+            <div class="track"><div class="who"><div class="photo-box"><span>Ș</span></div><div><b>Ștefan [Nume]</b><small>Fondator [compania ta]</small></div></div><h4 class="h-card">În propria afacere sau cabinet</h4>
+              <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Pui AI-ul să te ajute în munca de zi cu zi</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Creezi un serviciu nou pentru clienți</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Îl încerci cu primii clienți</li></ul></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="group" id="g-price">
+    <div class="group-head"><h3>Pricing</h3><p>The price never animates. Every cost is stated, including Claude Pro.</p></div>
+    <div class="variants">
+      <article class="variant" data-id="price-a" data-name="Pricing A: one price, dark band">
+        <div class="variant-head"><span class="variant-name">A <small>One price on a dark band</small></span></div>
+        <div class="stage pad band" lang="ro">
+          <div class="price-a">
+            <div class="stack" style="--gap: var(--sp-4)">
+              <h3 class="display h-section">Un singur preț, fără costuri ascunse.</h3>
+              <p class="lede muted">În grupa din februarie sunt doar 20 de locuri, ca să avem timp pentru fiecare.</p>
+              <p class="guarantee"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Dacă renunți înainte de a șasea sesiune, <b>îți dăm toți banii înapoi</b>. Ne scrii un e-mail și îi primești în 5 zile lucrătoare.</span></p>
+            </div>
+            <div class="price-card">
+              <div class="price">2.990 lei<span class="price-sub">cu TVA inclus. Sau în 3 rate lunare de 1.000 de lei (3.000 de lei în total).</span></div>
+              <ul class="incl">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>10 sesiuni live de câte 90 de minute, cu înregistrările disponibile 6 luni</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Fiecare temă, corectată în scris</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Proiectul final, analizat de noi</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Factură pe persoană fizică sau pe firmă</li>
+              </ul>
+              <a class="btn" href="#g-cta">Rezervă-ți locul</a>
+              <div class="fine">
+                <span>Plata se face pe pagina următoare, cu cardul sau prin transfer bancar. Factura o primești pe e-mail.</span>
+                <span>Prima sesiune: joi, 4 februarie 2027. Ultima: joi, 8 aprilie 2027.</span>
+                <span>Separat, ai nevoie de un abonament Claude Pro pe durata cursului: în jur de 20 de dolari (cam 100 de lei) pe lună.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+      <article class="variant" data-id="price-b" data-name="Pricing B: you pay or your company pays">
+        <div class="variant-head"><span class="variant-name">B <small>You pay or your company pays, same price</small></span></div>
+        <div class="stage pad" lang="ro">
+          <h3 class="display h-section" style="text-align: center">Același preț, indiferent cine plătește</h3>
+          <div class="price-b">
+            <div class="card pcard main"><h4 class="h-card">Plătești tu</h4><div class="price">2.990 lei<span class="price-sub">cu TVA inclus</span></div>
+              <ul class="incl"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Sau în 3 rate lunare de 1.000 de lei</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Banii înapoi dacă renunți înainte de a șasea sesiune</li></ul><a class="btn" href="#g-cta">Rezervă-ți locul</a></div>
+            <div class="card pcard"><h4 class="h-card">Plătește firma</h4><div class="price">2.471 lei<span class="price-sub">+ TVA, adică tot 2.990 de lei</span></div>
+              <ul class="incl"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Factură pe firmă, cheltuială deductibilă</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Banii înapoi dacă renunți înainte de a șasea sesiune</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Primești programa și o adeverință de participare</li></ul><a class="btn ghost" href="#g-cta">Cere factură proformă</a></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section class="group" id="g-proof">
+    <div class="group-head"><h3>What participants say</h3><p>Sample texts only. At launch this section stays hidden until the first group gives real reviews.</p></div>
+    <div class="variants">
+      <article class="variant" data-id="proof-a" data-name="Testimonials A: still quotes">
+        <div class="variant-head"><span class="variant-name">A <small>Still quotes, easy to read</small></span></div>
+        <div class="stage pad" lang="ro">
+          <div class="quotes">
+            <figure class="quote reveal" style="--i:0"><blockquote>„Agentul meu verifică acum facturile lunare. Eu doar mă uit peste ce a marcat.”</blockquote><figcaption class="by"><div>Exemplu de recenzie<span>Contabilă, Cluj</span></div></figcaption></figure>
+            <figure class="quote reveal" style="--i:1"><blockquote>„Am înțeles, în sfârșit, de ce inventează AI-ul lucruri și cum îl prind cu ocaua mică.”</blockquote><figcaption class="by"><div>Exemplu de recenzie<span>Avocat, București</span></div></figcaption></figure>
+            <figure class="quote reveal" style="--i:2"><blockquote>„Proiectul meu final a ajuns să fie folosit de toată echipa.”</blockquote><figcaption class="by"><div>Exemplu de recenzie<span>Manager de marketing, Iași</span></div></figcaption></figure>
+          </div>
+          <p class="sample" style="margin-top: var(--sp-6)">Texte de exemplu, nu recenzii reale.</p>
+        </div>
+      </article>
+      <article class="variant" data-id="proof-b" data-name="Testimonials B: slow strip with pause">
+        <div class="variant-head"><span class="variant-name">B <small>Slow strip with pause (not recommended: moving text is hard to read for this audience)</small></span></div>
+        <div class="stage pad" lang="ro">
+          <div class="proof-controls"><span class="sample">Texte de exemplu, nu recenzii reale.</span><button class="icon-btn" id="mqPause"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><span>Pauză</span></button></div>
+          <div class="marquee" id="mq"><div class="marquee-track" id="mqTrack"></div></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="group" id="g-faq">
+    <div class="group-head"><h3>Questions</h3><p>Answers the real objections: client data, time, no technical background, refunds, company invoice.</p></div>
+    <div class="variants">
+      <article class="variant" data-id="faq-a" data-name="FAQ A: list">
+        <div class="variant-head"><span class="variant-name">A <small>Simple list</small></span></div>
+        <div class="stage pad" lang="ro"><h3 class="display h-section" style="margin-bottom: var(--sp-6)">Întrebări frecvente</h3><div class="acc faq" data-faq></div></div>
+      </article>
+      <article class="variant" data-id="faq-b" data-name="FAQ B: with a person to ask">
+        <div class="variant-head"><span class="variant-name">B <small>With a real person to ask</small></span></div>
+        <div class="stage pad" lang="ro">
+          <div class="faq-b">
+            <div class="card ask"><div class="photo-box"><span>Ș</span></div><h4 class="h-card">Ai altă întrebare?</h4><p class="muted small">Scrie-ne. Îți răspunde unul dintre noi, nu un robot, de obicei în aceeași zi.</p><a class="btn ghost" href="#g-faq">Trimite-ne un mesaj</a></div>
+            <div><h3 class="display h-section" style="margin-bottom: var(--sp-6)">Întrebări frecvente</h3><div class="acc faq" data-faq></div></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="group" id="g-cta">
+    <div class="group-head"><h3>Closing</h3><p>The last push to sign up.</p></div>
+    <div class="variants cols-2">
+      <article class="variant" data-id="cta-a" data-name="Closing A: signed note">
+        <div class="variant-head"><span class="variant-name">A <small>A signed note from the two of you</small></span></div>
+        <div class="stage pad cta-a" lang="ro">
+          <h3 class="display h-section">Ne vedem în februarie?</h3>
+          <p class="lede">Douăzeci de locuri, zece săptămâni și un mod de lucru cu AI care îți rămâne și după curs.</p>
+          <a class="btn" href="#g-price">Rezervă-ți locul</a>
+          <svg class="signature" id="sig" viewBox="0 0 260 70" aria-hidden="true"><path pathLength="1" d="M8 48c10-22 22-34 30-30s-6 30-14 32 14-22 30-24 4 22 14 22 16-26 26-26-4 24 6 24 18-18 26-18-6 16 4 16 20-14 30-14M150 52c18-4 50-8 100-10"/></svg>
+          <p class="sig-caption">Ștefan și [numele colegului]</p>
+        </div>
+      </article>
+      <article class="variant" data-id="cta-b" data-name="Closing B: sticky bottom bar">
+        <div class="variant-head"><span class="variant-name">B <small>A bar that follows you at the bottom of the page</small></span></div>
+        <div class="stage" lang="ro">
+          <div class="page-mock" aria-hidden="true"><span class="line" style="width: 60%"></span><span class="line" style="width: 85%"></span><span class="line" style="width: 70%"></span><span class="line" style="width: 40%"></span></div>
+          <div class="sticky-bar"><span class="info"><b>2.990 lei</b><span>Grupa din februarie, 20 de locuri</span></span><a class="btn" href="#g-price">Rezervă-ți locul</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <section class="group" id="g-footer">
+    <div class="group-head"><h3>Footer</h3><p>Legal details Romanian buyers expect, including the ANPC links required for online sales.</p></div>
+    <div class="variants">
+      <article class="variant" data-id="footer-a" data-name="Footer A: simple and complete">
+        <div class="variant-head"><span class="variant-name">A <small>Simple and complete</small></span></div>
+        <div class="stage" lang="ro">
+          <footer class="footer">
+            <div class="stack" style="--gap: var(--sp-3)"><span class="logo"><span class="logo-mark"></span>AI la lucru</span><p class="muted small">Curs live de AI pentru profesioniști, în română.</p></div>
+            <div><h5>Curs</h5><ul><li><a href="#g-curr">Programa</a></li><li><a href="#g-price">Preț și înscriere</a></li><li><a href="#g-faq">Întrebări</a></li></ul></div>
+            <div><h5>Contact</h5><ul><li><a href="#g-footer">salut@[domeniu].ro</a></li><li><a href="#g-footer">07xx xxx xxx</a></li></ul></div>
+            <div><h5>Informații legale</h5><ul><li><a href="#g-footer">Termeni și condiții</a></li><li><a href="#g-footer">Confidențialitate</a></li><li><a href="#g-footer">Cookie-uri</a></li><li><a href="#g-footer">Politica de rambursare</a></li></ul></div>
+            <div class="legal"><span>[Firma SRL], CUI [ ], Nr. Reg. Com. [ ], [adresa sediului].</span><span class="anpc"><a href="#g-footer">ANPC</a><a href="#g-footer">Soluționarea alternativă a litigiilor (SAL)</a></span></div>
+          </footer>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const PALETTES = [
+    { id: '3', name: 'Sage & mint', note: 'Fresh and calm, "you can do this". No Romanian competitor uses green, so it stands out most.', dots: ['#F4F7F2', '#0B6E62', '#E3B23C'] },
+    { id: '2', name: 'Voroneț blue', note: 'Calm, institutional trust. Lawyers and accountants read blue as safe; apricot keeps it warm.', dots: ['#F6F8FB', '#1F4E99', '#F3B562'] },
+    { id: '5', name: 'Petrol & brass', note: 'Reviewers\' recommendation. Premium and quiet: petrol on light pages, brass saved for the dark price and closing bands.', dots: ['#F7F3EC', '#134E5E', '#E3B566'] },
+    { id: '6', name: 'Notebook & marker', note: 'The most playful option. The school notebook: ballpoint blue, highlighter yellow, a teacher\'s red pen.', dots: ['#FFF9EC', '#2340B8', '#FFE066'] },
+  ];
+  const FONTS = { '1': 'Fraunces + Onest', '2': 'Newsreader + Hanken', '3': 'Bricolage + Figtree' };
+  const KEY = 'ai-course-board-v2';
+  const params = new URLSearchParams(location.search);
+  const validP = id => PALETTES.some(p => p.id === id);
+  const validF = id => Object.prototype.hasOwnProperty.call(FONTS, id);
+  let state = { palette: '3', font: '1', motion: 'on', picks: [] };
+  try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || '{}');
+    if (validP(saved.palette)) state.palette = saved.palette;
+    if (validF(saved.font)) state.font = saved.font;
+    if (saved.motion === 'off') state.motion = 'off';
+    if (Array.isArray(saved.picks)) state.picks = saved.picks.filter(x => x && validP(x.palette) && validF(x.font) && typeof x.id === 'string');
+  } catch (e) {}
+  if (validP(params.get('p'))) state.palette = params.get('p');
+  if (validF(params.get('f'))) state.font = params.get('f');
+  if (params.get('m') === 'off' || params.get('m') === 'on') state.motion = params.get('m');
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} };
+  const mq = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = () => state.motion === 'off' || mq.matches;
+  const variantName = id => (document.querySelector(`.variant[data-id="${id}"]`) || {}).dataset?.name || id;
+
+  /* ---------- Toolbar ---------- */
+  const sw = document.getElementById('swatches');
+  PALETTES.forEach(p => {
+    const b = document.createElement('button');
+    b.className = 'swatch'; b.dataset.p = p.id; b.setAttribute('aria-pressed', 'false');
+    const dots = document.createElement('span'); dots.className = 'swatch-dots'; dots.setAttribute('aria-hidden', 'true');
+    p.dots.forEach(c => { const i = document.createElement('i'); i.style.background = c; dots.appendChild(i); });
+    b.append(dots, document.createTextNode(p.name));
+    b.addEventListener('click', () => { state.palette = p.id; apply(); save(); });
+    sw.appendChild(b);
+  });
+  document.querySelectorAll('#fonts button').forEach(b => b.addEventListener('click', () => { state.font = b.dataset.font; apply(); save(); }));
+  document.querySelectorAll('#motion button').forEach(b => b.addEventListener('click', () => { state.motion = b.dataset.motion; apply(); save(); hero.restart(); }));
+  mq.addEventListener('change', () => hero.restart());
+
+  function apply() {
+    root.dataset.palette = state.palette; root.dataset.font = state.font;
+    root.classList.toggle('reduce-motion', state.motion === 'off');
+    sw.querySelectorAll('.swatch').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === state.palette)));
+    document.querySelectorAll('#fonts button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.font === state.font)));
+    document.querySelectorAll('#motion button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.motion === state.motion)));
+    const p = PALETTES.find(x => x.id === state.palette);
+    const note = document.getElementById('paletteNote');
+    note.textContent = '';
+    const b = document.createElement('b'); b.textContent = p.name + '. ';
+    note.append(b, document.createTextNode(p.note));
+    renderPicks();
+  }
+
+  /* ---------- Picks ---------- */
+  const heart = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+  const pickStatus = document.getElementById('pickStatus');
+  document.querySelectorAll('.variant').forEach(v => {
+    const b = document.createElement('button');
+    b.className = 'pick'; b.innerHTML = heart + '<span>Pick</span>';
+    const srn = document.createElement('span'); srn.className = 'sr-only'; srn.textContent = ' ' + v.dataset.name; b.appendChild(srn);
+    b.addEventListener('click', () => {
+      const i = state.picks.findIndex(x => x.id === v.dataset.id && x.palette === state.palette && x.font === state.font);
+      if (i >= 0) { state.picks.splice(i, 1); pickStatus.textContent = 'Removed ' + v.dataset.name; }
+      else { state.picks.push({ id: v.dataset.id, palette: state.palette, font: state.font }); pickStatus.textContent = 'Picked ' + v.dataset.name; }
+      save(); renderPicks();
+    });
+    v.querySelector('.variant-head').appendChild(b);
+  });
+  function renderPicks() {
+    document.querySelectorAll('.variant').forEach(v => {
+      const on = state.picks.some(x => x.id === v.dataset.id && x.palette === state.palette && x.font === state.font);
+      const b = v.querySelector('.pick'); b.setAttribute('aria-pressed', String(on)); b.querySelector('span').textContent = 'Pick';
+    });
+    document.getElementById('pickCount').textContent = state.picks.length;
+    const list = document.getElementById('pickList'); list.textContent = '';
+    state.picks.forEach(x => {
+      const li = document.createElement('li');
+      const b = document.createElement('b'); b.textContent = variantName(x.id);
+      const s = document.createElement('span'); s.textContent = `${PALETTES.find(p => p.id === x.palette).name}, ${FONTS[x.font]}`;
+      li.append(b, s); list.appendChild(li);
+    });
+    document.getElementById('pickEmpty').hidden = state.picks.length > 0;
+  }
+  const dlg = document.getElementById('drawer'), openBtn = document.getElementById('openPicks');
+  openBtn.addEventListener('click', () => { dlg.showModal(); document.getElementById('closePicks').focus(); });
+  function closeDrawer() {
+    if (!dlg.open || dlg.classList.contains('closing')) return;
+    if (reduced()) { dlg.close(); return; }
+    dlg.classList.add('closing');
+    dlg.addEventListener('animationend', onCloseEnd);
+  }
+  function onCloseEnd(e) { if (e.target !== dlg || e.animationName !== 'sheet-out') return; dlg.removeEventListener('animationend', onCloseEnd); dlg.close(); }
+  document.getElementById('closePicks').addEventListener('click', closeDrawer);
+  dlg.addEventListener('cancel', e => { if (!e.cancelable) return; e.preventDefault(); closeDrawer(); });
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeDrawer(); });
+  dlg.addEventListener('close', () => { dlg.removeEventListener('animationend', onCloseEnd); dlg.classList.remove('closing'); openBtn.focus(); });
+  document.getElementById('clearPicks').addEventListener('click', () => {
+    if (!state.picks.length || !confirm('Clear all picks?')) return;
+    state.picks = []; save(); renderPicks();
+  });
+  document.getElementById('copyPicks').addEventListener('click', async () => {
+    const txt = 'My picks:\n' + state.picks.map(x => `- ${variantName(x.id)} (${PALETTES.find(p => p.id === x.palette).name}, ${FONTS[x.font]})`).join('\n');
+    const status = document.getElementById('copyStatus');
+    let ok = false;
+    try { await navigator.clipboard.writeText(txt); ok = true; }
+    catch (err) {
+      const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      dlg.appendChild(ta); ta.select(); try { ok = document.execCommand('copy'); } catch (e2) {} ta.remove();
+    }
+    status.textContent = ok ? 'Copied.' : 'Copy failed: select the list and copy it by hand.';
+    setTimeout(() => { status.textContent = ''; }, 2400);
+  });
+
+  /* ---------- Headline split (by word, screen readers read the real text) ---------- */
+  document.querySelectorAll('[data-split]').forEach(h => {
+    const text = h.textContent.trim();
+    h.textContent = '';
+    const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = text;
+    const vis = document.createElement('span'); vis.setAttribute('aria-hidden', 'true');
+    text.split(/\s+/).forEach((w, i) => {
+      const s = document.createElement('span'); s.className = 'word'; s.style.setProperty('--w', i); s.textContent = w;
+      vis.append(s, document.createTextNode(' '));
+    });
+    h.append(sr, vis);
+  });
+
+  /* ---------- Reveal on view ---------- */
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    const t = en.target;
+    t.classList.add('is-in');
+    if (t.id === 'heroDoc') t.classList.add('marked');
+    if (t.id === 'sig') t.classList.add('draw');
+    io.unobserve(t);
+  }), { threshold: 0.25 });
+  document.querySelectorAll('.reveal, [data-split], #heroDoc, #steps').forEach(el => io.observe(el));
+  const sigEl = document.getElementById('sig');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { sigEl.classList.add('draw'); o.disconnect(); } }), { threshold: 0 }).observe(sigEl);
+  setTimeout(() => sigEl.classList.add('draw'), 3000);
+
+  /* ---------- Hero B living demo ---------- */
+  const hero = (() => {
+    const Q = 'Am aici 30 de contracte de închiriere. În care dintre ele chiriașul poate denunța contractul fără penalități?';
+    const A = 'Le-am citit pe toate. În șapte dintre ele, chiriașul poate denunța contractul fără penalități după primul an (art. 7 sau art. 9). La alte trei, clauzele nu sunt clare, așa că le-am marcat ca să te uiți tu peste ele. Tabelul complet e gata.';
+    const qEl = document.getElementById('heroQ'), aBox = document.getElementById('heroA'), aEl = document.getElementById('heroAText'), fEl = document.getElementById('heroFile');
+    const btn = document.getElementById('heroPause'), box = document.getElementById('heroDemo');
+    document.getElementById('heroTranscript').textContent = 'Exemplu de conversație. Întrebare: ' + Q + ' Răspuns: ' + A;
+    let ctrl = null, paused = false, visible = false, plays = 0;
+    const MAX_PLAYS = 2;
+    const setBtn = label => { btn.querySelector('span').textContent = label; };
+    function showFinal() { qEl.textContent = Q; aBox.hidden = false; aEl.textContent = A; fEl.classList.add('show'); }
+    function sleep(ms, signal) {
+      return new Promise((res, rej) => {
+        if (signal.aborted) return rej(new DOMException('aborted', 'AbortError'));
+        const t = setTimeout(res, ms);
+        signal.addEventListener('abort', () => { clearTimeout(t); rej(new DOMException('aborted', 'AbortError')); }, { once: true });
+      });
+    }
+    async function gate(signal) { while (paused || !visible || document.hidden) await sleep(200, signal); }
+    async function play(signal) {
+      await gate(signal);
+      qEl.textContent = ''; aBox.hidden = true; aEl.textContent = ''; fEl.classList.remove('show');
+      await sleep(500, signal);
+      for (let i = 1; i <= Q.length; i++) {
+        await gate(signal);
+        qEl.textContent = Q.slice(0, i);
+        const c = document.createElement('span'); c.className = 'typing-caret'; qEl.appendChild(c);
+        await sleep(26, signal);
+      }
+      qEl.textContent = Q; await sleep(600, signal);
+      aBox.hidden = false;
+      const words = A.split(' ');
+      aEl.textContent = '';
+      const spans = words.map(w => { const s = document.createElement('span'); s.className = 'w'; s.textContent = w; aEl.append(s, document.createTextNode(' ')); return s; });
+      for (let i = 0; i < spans.length; i++) { await gate(signal); spans[i].classList.add('on'); await sleep(/[.,]$/.test(words[i]) ? 220 : 60, signal); }
+      await sleep(400, signal); fEl.classList.add('show');
+    }
+    async function run() {
+      ctrl?.abort(); ctrl = new AbortController(); const { signal } = ctrl;
+      btn.hidden = reduced();
+      if (reduced()) { showFinal(); plays = MAX_PLAYS; return; }
+      try {
+        while (plays < MAX_PLAYS) {
+          await play(signal); plays++;
+          if (plays < MAX_PLAYS) for (let t = 0; t < 18; t++) { await gate(signal); await sleep(200, signal); }
+        }
+        setBtn('Vezi din nou', false);
+      } catch (e) { if (e.name !== 'AbortError') throw e; }
+    }
+    btn.addEventListener('click', () => {
+      if (plays >= MAX_PLAYS) { plays = MAX_PLAYS - 1; paused = false; setBtn('Pauză', false); run(); return; }
+      paused = !paused; setBtn(paused ? 'Continuă' : 'Pauză', paused);
+    });
+    new IntersectionObserver(es => es.forEach(e => { visible = e.isIntersecting; }), { threshold: 0.3 }).observe(box);
+    return { start: run, restart() { plays = 0; paused = false; setBtn('Pauză', false); run(); } };
+  })();
+
+  /* ---------- Context demo ---------- */
+  const SLOTS = {
+    client: ['În general, un contract de închiriere poate înceta înainte de termen în anumite condiții, în funcție de ce au convenit părțile.', 'Potrivit art. 7 din contractul dumneavoastră, după primul an îl puteți denunța unilateral, fără penalități, cu un preaviz de 30 de zile. Primul an s-a încheiat pe 1 martie.'],
+    me: ['Vă recomand să citiți contractul și să consultați un avocat.', 'Vă pot pregăti notificarea până joi și o putem trimite prin executor judecătoresc, ca să aveți dovada comunicării.'],
+    greet: ['Bună ziua,', 'Stimate domnule Popescu,'],
+    close: [['Cu stimă.'], ['Rămân la dispoziția dumneavoastră.', 'Cu stimă,', 'Av. Ioana Marin']],
+  };
+  const ctxBtns = document.querySelectorAll('.ctx');
+  let skipVT = false;
+  function setSlot(k, on) {
+    const el = document.querySelector(`.letter .slot[data-k="${k}"]`);
+    const v = SLOTS[k][on ? 1 : 0];
+    el.textContent = '';
+    (Array.isArray(v) ? v : [v]).forEach((line, i) => { if (i) el.appendChild(document.createElement('br')); el.appendChild(document.createTextNode(line)); });
+    if (on) { el.classList.add('fresh'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('fresh'), 1600); }
+  }
+  ctxBtns.forEach(b => b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true';
+    b.setAttribute('aria-pressed', String(on));
+    const keys = b.dataset.slot === 'style' ? ['greet', 'close'] : [b.dataset.slot];
+    const swap = () => { document.querySelectorAll('.letter .slot.fresh').forEach(x => x.classList.remove('fresh')); keys.forEach(k => setSlot(k, on)); };
+    if (document.startViewTransition && !reduced() && !skipVT) {
+      const vt = document.startViewTransition(swap);
+      vt.ready.catch(() => {}); vt.finished.catch(() => {});
+    } else swap();
+    const n = [...ctxBtns].filter(x => x.getAttribute('aria-pressed') === 'true').length;
+    document.getElementById('ctxMeter').style.transform = `scaleX(${0.25 + n * 0.25})`;
+  }));
+
+  /* ---------- Catch the mistake ---------- */
+  const WHY = [
+    ['Informație depășită', 'Din 1 august 2025, cota standard este 21%. AI-ul a învățat din texte mai vechi și nu știe ce s-a schimbat de atunci.'],
+    ['Sună convingător, dar e greșit', 'Termenul corect e 25 mai. AI-ul n-a verificat nimic: a scris ce i s-a părut plauzibil, la fel de sigur pe el ca atunci când are dreptate.'],
+  ];
+  const whyBox = document.getElementById('why'), whyText = document.getElementById('whyText');
+  const bads = document.querySelectorAll('.bad');
+  function showWhy(el) {
+    bads.forEach(x => x.setAttribute('aria-expanded', String(x === el)));
+    const [t, d] = WHY[+el.dataset.why];
+    whyText.textContent = ''; const b = document.createElement('b'); b.textContent = t; whyText.append(b, document.createTextNode(d));
+    whyBox.classList.remove('idle');
+  }
+  function resetWhy() { bads.forEach(x => x.setAttribute('aria-expanded', 'false')); whyText.textContent = 'Atinge un text roșu ca să vezi explicația.'; whyBox.classList.add('idle'); }
+  bads.forEach(el => {
+    el.addEventListener('mouseenter', () => showWhy(el));
+    el.addEventListener('focus', () => showWhy(el));
+    el.addEventListener('click', () => showWhy(el));
+    el.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); showWhy(el); }
+      if (e.key === 'Escape') { resetWhy(); }
+    });
+  });
+
+  /* ---------- Agent demo ---------- */
+  const filesEl = document.getElementById('agentFiles');
+  for (let i = 1; i <= 8; i++) { const s = document.createElement('span'); s.textContent = `factura_0${i}`; filesEl.appendChild(s); }
+  const ROWS = [
+    ['Enel', '412,50', '412,50', 'ok'], ['Orange', '186,00', '186,00', 'ok'], ['Dedeman', '2.340,00', '2.430,00', 'Diferență de 90 de lei'], ['eMAG', '899,99', '899,99', 'ok'],
+    ['Digi', '64,00', '64,00', 'ok'], ['OMV', '615,20', '—', 'Nu apare în extras'], ['Kaufland', '238,40', '238,40', 'ok'], ['Mega Image', '151,75', '151,75', 'ok'],
+  ];
+  const rowsEl = document.getElementById('agentRows');
+  function skeleton() {
+    rowsEl.textContent = '';
+    for (let i = 0; i < 8; i++) {
+      const tr = document.createElement('tr'); tr.className = 'skeleton'; tr.setAttribute('aria-hidden', 'true');
+      ['60%', '70%', '70%', '50%'].forEach((w, i) => { const td = document.createElement('td'); if (i === 1) td.className = 'r'; if (i === 2) td.className = 'r paid'; const s = document.createElement('span'); s.style.width = w; td.appendChild(s); tr.appendChild(td); });
+      rowsEl.appendChild(tr);
+    }
+  }
+  skeleton();
+  const goBtn = document.getElementById('agentGo');
+  let agentRunning = false;
+  async function runAgent(fastOverride) {
+    if (agentRunning) return; agentRunning = true;
+    const plan = document.querySelectorAll('#agentPlan li'), files = filesEl.querySelectorAll('span'), count = document.getElementById('agentCount'), res = document.getElementById('agentResult');
+    plan.forEach(li => li.className = ''); files.forEach(f => f.classList.remove('read')); res.classList.remove('show'); res.textContent = ''; count.textContent = '0 din 8 facturi citite';
+    rowsEl.textContent = ''; document.getElementById('sheetEmpty').hidden = true;
+    goBtn.setAttribute('aria-disabled', 'true'); goBtn.textContent = 'Lucrează…';
+    const fast = fastOverride || reduced(); const w = ms => new Promise(r => setTimeout(r, fast ? 0 : ms));
+    plan[0].className = 'run';
+    for (let i = 0; i < files.length; i++) { await w(220); files[i].classList.add('read'); count.textContent = `${i + 1} din 8 facturi citite`; }
+    plan[0].className = 'done'; plan[1].className = 'run'; await w(500);
+    plan[1].className = 'done'; plan[2].className = 'run';
+    const trs = ROWS.map(r => {
+      const tr = document.createElement('tr'); tr.className = 'pending' + (r[3] !== 'ok' ? ' flag' : '');
+      [r[0], r[1], r[2]].forEach((v, i) => { const td = document.createElement('td'); td.textContent = v; if (i) td.className = i === 2 ? 'r paid' : 'r'; tr.appendChild(td); });
+      const st = document.createElement('td'); st.textContent = r[3] === 'ok' ? 'În regulă' : r[3]; st.className = r[3] === 'ok' ? 'ok' : 'bad-cell'; tr.appendChild(st);
+      rowsEl.appendChild(tr); return tr;
+    });
+    for (const tr of trs) { await w(180); tr.classList.remove('pending'); }
+    plan[2].className = 'done'; plan[3].className = 'run'; await w(500);
+    plan[3].className = 'done'; res.textContent = ''; const rb = document.createElement('b'); rb.textContent = 'Două probleme'; res.append(rb, document.createTextNode(', găsite în 40 de secunde. De mână ți-ar fi luat cam un sfert de oră, iar la 200 de facturi pe lună, ore întregi.')); res.classList.add('show');
+    goBtn.removeAttribute('aria-disabled'); goBtn.textContent = 'Pornește din nou'; agentRunning = false;
+  }
+  goBtn.addEventListener('click', () => { if (goBtn.getAttribute('aria-disabled') !== 'true') runAgent(false); });
+
+  /* ---------- Curriculum ---------- */
+  const LESSONS = [
+    ['0', 'Pregătirea', 'Îți faci conturile și instalezi Claude pe calculator, după un ghid video. Verificăm împreună că totul merge înainte de prima sesiune.', 'conturile făcute și totul instalat'],
+    ['1', 'Un asistent care te cunoaște', '20 de minute despre cum „gândește” AI-ul și de ce greșește. Apoi îi pregătești un dosar cu tot ce trebuie să știe despre tine, despre munca ta și despre cum scrii.', 'un asistent care te cunoaște, testat pe 3 sarcini reale'],
+    ['2', 'Agenți: AI-ul care duce treaba la capăt', 'Un agent își face singur un plan și lucrează direct cu fișierele tale. Tu aprobi planul și verifici rezultatul.', 'o sarcină de câteva ore, făcută cap-coadă de un agent'],
+    ['3', 'Experiența ta, transformată în rețete', 'Ce faci des și bine devine o rețetă pe care AI-ul o urmează de fiecare dată la fel: instrucțiuni, exemple, verificări.', 'o rețetă testată pe 5 cazuri reale'],
+    ['4', 'AI conectat la e-mail, calendar și documente', 'Ce are voie să facă și ce nu, cum îți cere voie înainte să trimită ceva, cum protejezi datele clienților și cum te aperi de instrucțiuni ascunse în e-mailuri.', 'o automatizare între două aplicații, care nu trimite nimic fără acordul tău, și planul proiectului final'],
+    ['5', 'Cât de des greșește AI-ul', 'Strângi cazuri reale din munca ta, numeri câte greșeli face AI-ul și le reduci. Afli și cât te costă de fiecare dată când îl folosești.', '15 cazuri verificate și un asistent pe care te poți baza mai mult'],
+    ['6', 'Treburi care se fac singure', 'AI-ul se apucă de lucru la o oră fixă sau când primești un anumit e-mail, cu ajutorul unor platforme fără cod, cum sunt n8n sau Make. Și ce faci când ceva nu merge.', 'o sarcină care se face singură în fiecare săptămână'],
+    ['7', 'O aplicație pe care doar o descrii', 'Cum e făcută o aplicație, explicat în 20 de minute. Apoi îți construiești una mică și sigură, pentru munca ta.', 'o aplicație mică, folosită și de altcineva'],
+    ['8', 'Când treaba e mai mare', 'Cum împarți un proiect mare în pași: pe unii îi fac mai mulți agenți care lucrează împreună, la alții decizi tu. Plus povestea celui mai folosit agent intern de la Adobe.', 'proiectul final, pus cap la cap'],
+    ['9', 'Două drumuri', 'Alegi unde îți duci proiectul: în firma în care lucrezi, cu cifre pe care le arăți echipei sau șefului, ori în propria afacere sau cabinet, în munca de zi cu zi sau într-un serviciu nou.', 'proiectul final, cu rezultate măsurate'],
+    ['10', 'Ziua prezentărilor', 'Fiecare își prezintă proiectul și primește păreri de la noi și de la ceilalți.', 'un mod de lucru cu AI care îți rămâne și după curs'],
+  ];
+  const chev = '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+  let accSeq = 0;
+  function makeAcc(container, items, numbered) {
+    items.forEach(it => {
+      const pid = 'acc-p-' + (++accSeq);
+      const item = document.createElement('div'); item.className = 'acc-item';
+      const btn = document.createElement('button'); btn.className = 'acc-trigger'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', pid);
+      if (numbered) { const no = document.createElement('span'); no.className = 'no'; no.textContent = it.no; btn.appendChild(no); }
+      const t = document.createElement('span'); t.className = 't'; t.textContent = it.t; btn.appendChild(t);
+      btn.insertAdjacentHTML('beforeend', chev);
+      const panel = document.createElement('div'); panel.className = 'acc-panel'; panel.id = pid;
+      const inner = document.createElement('div'); const p = document.createElement('p'); p.textContent = it.d;
+      if (it.o) { const o = document.createElement('span'); o.className = 'outcome'; o.textContent = 'Rezultat: ' + it.o + '.'; p.appendChild(o); }
+      inner.appendChild(p); panel.appendChild(inner);
+      btn.addEventListener('click', () => { const open = item.classList.toggle('open'); btn.setAttribute('aria-expanded', String(open)); });
+      item.append(btn, panel); container.appendChild(item);
+    });
+  }
+  makeAcc(document.getElementById('currAcc'), LESSONS.map(l => ({ no: l[0], t: l[1], d: l[2], o: l[3] })), true);
+  document.querySelector('#currAcc .acc-item:nth-child(3) .acc-trigger').click();
+
+  const spine = document.getElementById('spine');
+  const PHASES = { '1': 'Bazele', '4': 'AI în aplicațiile tale', '7': 'Construiești singur', '9': 'Proiectul tău' };
+  LESSONS.forEach(l => {
+    if (PHASES[l[0]]) { const ph = document.createElement('p'); ph.className = 'phase'; ph.textContent = PHASES[l[0]]; spine.appendChild(ph); }
+    const d = document.createElement('div'); d.className = 'lesson';
+    const dot = document.createElement('span'); dot.className = 'dot'; dot.setAttribute('aria-hidden', 'true'); dot.textContent = l[0];
+    const h = document.createElement('h4'); h.textContent = l[1];
+    const p = document.createElement('p'); p.textContent = l[2];
+    const o = document.createElement('p'); o.className = 'outcome'; const ob = document.createElement('b'); ob.textContent = 'Rezultat: '; o.append(ob, document.createTextNode(l[3] + '.'));
+    d.append(dot, h, p, o); spine.appendChild(d);
+  });
+  const fill = document.getElementById('spineFill'), lessons = [...spine.querySelectorAll('.lesson')];
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    const line = innerHeight * 0.6, r = spine.getBoundingClientRect();
+    const prog = Math.max(0, Math.min(1, (line - r.top) / r.height));
+    fill.style.setProperty('--prog', prog.toFixed(3));
+    lessons.forEach(ls => ls.classList.toggle('lit', ls.getBoundingClientRect().top + 16 < line));
+  }
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  addEventListener('resize', onScroll); onScroll();
+
+  /* ---------- FAQ ---------- */
+  const FAQ = [
+    { t: 'Pot lucra cu documentele clienților mei?', d: 'Da, dacă respecți câteva reguli. Îți arătăm ce date nu trimiți niciodată unui AI, cum anonimizezi documentele, cum te asiguri că conversațiile tale nu sunt folosite la antrenarea modelelor și când merită un abonament pentru firme. Vorbim pe larg despre toate astea în lecția 4.' },
+    { t: 'Am nevoie de cunoștințe tehnice?', d: 'Nu. Cursul e gândit pentru oameni care n-au scris niciodată cod. Partea tehnică ți-o explicăm pe înțeles, iar când te blochezi, te ajutăm.' },
+    { t: 'Cât timp îmi ia pe săptămână?', d: 'Cam 4 ore: 90 de minute de sesiune live și 2–3 ore de temă, când îți convine.' },
+    { t: 'Ce se întâmplă dacă pierd o sesiune?', d: 'Primești înregistrarea a doua zi, iar tema o faci la fel ca ceilalți. Înregistrările rămân disponibile 6 luni.' },
+    { t: 'Pot primi factură pe firmă?', d: 'Da. Pe lângă factură, primești programa cursului și o adeverință de participare.' },
+    { t: 'Ce este Claude și de ce nu ChatGPT?', d: 'Claude e un asistent AI, la fel ca ChatGPT. L-am ales pentru că acum are cele mai bune unelte pentru agenți și automatizări. Abonamentul costă în jur de 20 de dolari (cam 100 de lei) pe lună, iar tot ce înveți merge la fel de bine și în ChatGPT sau Gemini.' },
+    { t: 'Și dacă nu mi se potrivește?', d: 'Dacă renunți înainte de a șasea sesiune, îți dăm toți banii înapoi. Ne scrii un e-mail și îi primești în 5 zile lucrătoare.' },
+  ];
+  document.querySelectorAll('[data-faq]').forEach(c => makeAcc(c, FAQ, false));
+
+  /* ---------- Marquee ---------- */
+  const MQ = [['„Am înțeles de ce AI-ul inventează lucruri.”', 'Avocat, București'], ['„Facturile lunare le verifică acum agentul.”', 'Contabilă, Cluj'], ['„E primul curs la care cineva chiar mi-a corectat tema.”', 'HR, Timișoara'], ['„Am lansat un serviciu nou în săptămâna 9.”', 'Antreprenor, Brașov'], ['„Colegii folosesc zilnic ce am construit.”', 'Marketing, Iași']];
+  const track = document.getElementById('mqTrack');
+  [false, true].forEach(dup => MQ.forEach(m => {
+    const c = document.createElement('div'); c.className = 'card mq'; if (dup) c.setAttribute('aria-hidden', 'true');
+    const b = document.createElement('b'); b.textContent = m[1] + ', exemplu';
+    c.append(document.createTextNode(m[0]), b); track.appendChild(c);
+  }));
+  const mqBtn = document.getElementById('mqPause'), mqEl = document.getElementById('mq');
+  mqBtn.addEventListener('click', () => { const p = mqEl.classList.toggle('paused'); mqBtn.querySelector('span').textContent = p ? 'Continuă' : 'Pauză'; });
+
+  /* ---------- Single-choice groups ---------- */
+  document.querySelectorAll('.pick-group').forEach(g => g.querySelectorAll('button').forEach(b => b.addEventListener('click', () => g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b))))));
+
+
+  /* ---------- Typographic glue: no breaks at hyphens or between numbers and units ---------- */
+  (function glue() {
+    const walker = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    const hy = /([A-Za-zĂÂÎȘȚăâîșț0-9]+(?:-[A-Za-zĂÂÎȘȚăâîșț]+)+)/g;
+    nodes.forEach(n => {
+      if (!n.parentElement.closest('.stage') || n.parentElement.closest('script, style, .word, .w')) return;
+      let t = n.nodeValue.replace(/(\d) (lei|de lei|zile|ore|minute|de minute|de facturi|de contracte|de locuri)/g, '$1\u00A0$2');
+      if (!hy.test(t)) { if (t !== n.nodeValue) n.nodeValue = t; return; }
+      hy.lastIndex = 0;
+      const wrap = document.createElement('span'); let last = 0, m;
+      while ((m = hy.exec(t))) {
+        wrap.appendChild(document.createTextNode(t.slice(last, m.index)));
+        const sp = document.createElement('span'); sp.className = 'nw'; sp.textContent = m[0]; wrap.appendChild(sp);
+        last = m.index + m[0].length;
+      }
+      wrap.appendChild(document.createTextNode(t.slice(last)));
+      n.parentNode.replaceChild(wrap, n);
+    });
+  })();
+  apply(); hero.start();
+  if (params.get('state') === 'end') {
+    skipVT = true; ctxBtns.forEach(b => b.click()); skipVT = false;
+    showWhy(bads[0]);
+    runAgent(true);
+  }
+})();
+</script>
+</body>
+</html>

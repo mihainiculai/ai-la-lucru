@@ -1,0 +1,22 @@
+# Funnel round 3: what changed (screenshots for round 4: shots/funnel5/)
+
+- **plan.html:**
+  - the trailing `white-space: nowrap` is gone from `.lesson-tag`
+  - `.task` uses `grid-template-columns: minmax(0, 1fr)`
+  - no card edge touches the screen at 320px
+- **confirmare.html:**
+  - the in-app hint now closes with `</p>`, so the "Ce urmează" list renders all 4 steps
+  - the calendar label is shortened
+- **Lead dialog:**
+  - the phone tick says "Pot renunța oricând."
+  - the consent text gives the real frequency ("în primele două săptămâni, câte un exemplu la două zile, apoi programa și data de start") and updates when the job chip changes
+- **Certificate qualifier (emis de noi / LUCID LABS S.R.L., fără recunoaștere ANC):** landing price list, FAQ, plan bridge
+- **emails.md:**
+  - `data_rata_2` rule: payment date + 1 month, capped at month-end, the same as checkout and Stripe
+  - A2 for marketers now uses the 30-day lowest-price example and the ROAS-average example
+  - A0 marketing synced ("nu din bănuieli")
+- **firma.html:**
+  - new "Unde lucrezi" select (firmă / cabinet sau societate de avocați / birou de contabilitate)
+  - the boss email's data line adapts: professional secrecy for lawyers, client data (CNP, IBAN, salaries) for accountants
+  - the first field is "Cui îi scrii (șef, partener, HR)"
+- **Copy:** all 11 funnel3 copy replacements applied.

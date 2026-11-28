@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>Cursul, plătit de firmă | AI la lucru</title>
+<meta name="description" content="Cum convingi firma să plătească „AI la lucru”: un e-mail gata scris pentru șef, proformă, factură pe firmă și preț special pentru echipe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="funnel.css">
+<style>
+/* Hero: the whole page in three steps */
+.hero { display: grid; gap: var(--sp-6); }
+.steps3 { display: grid; gap: var(--sp-2); counter-reset: st; }
+.steps3 li { display: grid; grid-template-columns: 32px 1fr; gap: var(--sp-3); align-items: center; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-m); background: var(--card); box-shadow: 0 0 0 1px var(--line); font-size: var(--fs-s); }
+.steps3 li::before { counter-increment: st; content: counter(st); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--accent); color: var(--on-accent); font-weight: 650; font-variant-numeric: tabular-nums; }
+.steps3 b { font-weight: 650; }
+
+/* The e-mail builder */
+.builder { display: grid; gap: var(--sp-5); }
+.builder-fields { display: grid; gap: var(--sp-3); align-content: start; }
+.mail { display: flex; flex-direction: column; gap: var(--sp-3); }
+.mail-head { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); font-size: var(--fs-xs); color: var(--text-2); }
+.mail-body { padding: var(--sp-5); border-radius: var(--r-m); background: var(--card); box-shadow: 0 0 0 1px var(--line); font-size: var(--fs-s); line-height: 1.65; white-space: pre-wrap; }
+.mail-body .fill { background: color-mix(in srgb, var(--fill) 45%, transparent); border-radius: 4px; padding: 0 2px; }
+.mail-body .fill.done { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+
+/* Why it pays off: three plain rows */
+.why { display: grid; gap: 0; }
+.why li { display: grid; grid-template-columns: 28px 1fr; gap: var(--sp-3); padding: var(--sp-4) 0; border-top: 1px solid var(--line); }
+.why li:last-child { border-bottom: 1px solid var(--line); }
+.why svg { width: 24px; height: 24px; color: var(--accent); margin-top: 2px; }
+.why b { display: block; font-weight: 650; margin-bottom: 2px; }
+.why p { color: var(--text-2); font-size: var(--fs-s); line-height: 1.5; }
+
+/* Cost table */
+.facts { display: grid; gap: 0; border-radius: var(--r-l); overflow: hidden; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 12px 28px -18px rgb(20 40 46 / 0.22); }
+.facts div { display: grid; grid-template-columns: 1fr; gap: 2px; padding: var(--sp-3) var(--sp-5); border-top: 1px solid var(--line); }
+.facts div:first-child { border-top: 0; }
+.facts dt { font-size: var(--fs-xs); font-weight: 650; color: var(--text-2); }
+.facts dd { font-size: var(--fs-s); }
+.facts dd b { font-weight: 650; }
+.note { font-size: var(--fs-xs); color: var(--text-2); line-height: 1.5; }
+
+.pro { display: grid; gap: var(--sp-3); }
+.two { display: grid; gap: var(--sp-10); }
+@media (min-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: var(--sp-12); align-items: center; }
+  .builder { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); gap: var(--sp-6) var(--sp-10); align-items: start; }
+  .builder-head { grid-column: 1 / -1; }
+  .mail-actions .btn { flex: 1 1 100%; }
+  .builder-fields { position: sticky; top: calc(var(--nav-h) + var(--sp-6)); }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-12); align-items: start; }
+  .facts div { grid-template-columns: 160px 1fr; gap: var(--sp-4); align-items: baseline; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Sari la conținut</a>
+<header class="topbar"><div class="wrap topbar-inner">
+  <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span>AI la lucru</a>
+  <a class="back" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>Despre curs</a>
+</div></header>
+
+<main id="main">
+  <section class="section" data-theme="sand">
+    <div class="wrap hero">
+      <div class="stack" style="--gap: var(--sp-4)">
+        <h1 class="display h1">Cursul, plătit de firmă</h1>
+        <p class="lede">Formarea profesională e o cheltuială obișnuită pentru firme. Ai nevoie doar de un e‑mail bun către șef. Ți l‑am scris noi.</p>
+        <div class="cluster"><a class="btn" href="#email">Completează e‑mailul pentru șef</a><a class="btn ghost" href="#proforma">Cere proforma</a></div>
+      </div>
+      <ol class="steps3" aria-label="Cum funcționează">
+        <li><span><b>Trimiți e‑mailul</b> de mai jos șefului sau celor de la HR.</span></li>
+        <li><span><b>Firma plătește</b> prin transfer, pe proformă, sau cu cardul.</span></li>
+        <li><span><b>Firma primește factura</b>, iar tu, locul în grupă.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" data-theme="white" id="email" aria-labelledby="mailTitle">
+    <div class="wrap builder">
+      <div class="stack builder-head" style="--gap: var(--sp-2)"><h2 class="display h2" id="mailTitle">E‑mailul pentru șef</h2><p class="muted small">Completează câmpurile de mai jos. Textul se actualizează pe loc.</p></div>
+      <div class="builder-fields">
+        <div class="field"><label for="fKind">Unde lucrezi</label><select class="input" id="fKind"><option value="firma">Într-o firmă</option><option value="avocat">Într-un cabinet sau o societate de avocați</option><option value="contabil">Într-un birou de contabilitate</option></select></div>
+        <div class="field"><label for="fBoss">Cum i te adresezi (șef, partener, HR)</label><input class="input" id="fBoss" autocomplete="off" placeholder="De exemplu: doamnă Popescu"></div>
+        <div class="field"><label for="fProc">Ce proces ai vrea să automatizezi</label><input class="input" id="fProc" autocomplete="off" placeholder="De exemplu: raportul lunar de vânzări"></div>
+        <div class="field"><label for="fName">Numele tău</label><input class="input" id="fName" autocomplete="name" placeholder="Prenume și nume"></div>
+        <div class="cluster mail-actions"><button class="btn" type="button" id="shareMail" hidden>Trimite e‑mailul</button><button class="btn" type="button" id="copyMail">Copiază e‑mailul</button><a class="btn ghost" id="mailto" href="#">Deschide în aplicația de e‑mail</a></div>
+      </div>
+      <div class="mail">
+        <div class="mail-head"><span>Previzualizare</span><span id="mailState" role="status">3 câmpuri de completat</span></div>
+        <p class="mail-body" id="mailBody"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-theme="cream" aria-labelledby="whyTitle">
+    <div class="wrap two">
+      <div class="stack" style="--gap: var(--sp-5)">
+        <h2 class="display h2" id="whyTitle">De ce merită pentru firmă</h2>
+        <ul class="why">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h16M6 16V9M12 16V5M18 16v-4"/></svg><div><b>Un proces de-al firmei, automatizat</b><p>Proiectul final pornește de la o sarcină reală din munca ta și se termină cu o automatizare care chiar merge.</p></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg><div><b>Reguli clare pentru datele firmei</b><p>Ce poți trimite unui AI și ce nu, cum anonimizezi documentele și cum setezi contul ca datele să nu fie folosite la antrenare.</p></div></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><div><b>Nu iei ore din programul de lucru</b><p>Sesiunile sunt marțea și joia, 19:00–20:30, între 2 februarie și 4 martie.</p></div></li>
+        </ul>
+        <p class="small"><a class="link" href="index.html#program">Vezi programa pe săptămâni</a></p>
+      </div>
+      <div class="stack" style="--gap: var(--sp-4)">
+        <h2 class="display h2">Cost și plată</h2>
+        <dl class="facts">
+          <div><dt>Preț</dt><dd><b>1.809,92 lei + TVA</b> (2.190 de lei cu TVA)</dd></div>
+          <div><dt>Plată</dt><dd>Prin transfer, pe bază de proformă, sau cu cardul firmei</dd></div>
+          <div><dt>În rate</dt><dd>2 × 1.095 de lei, cu factură pentru fiecare rată</dd></div>
+          <div><dt>Factură</dt><dd>Pe firmă, pe cabinet sau pe SCA (cu CUI sau CIF), transmisă prin e‑Factura</dd></div>
+          <div><dt>Pentru echipe</dt><dd>2–5 colegi: preț special, stabilit împreună</dd></div>
+          <div><dt>La final</dt><dd>Certificat de absolvire AI la lucru, dacă predai proiectul</dd></div>
+          <div><dt>Inclus</dt><dd>Abonamentul Claude pentru 2 luni și un mediu de exersare, cu documente de test</dd></div>
+        </dl>
+        <p class="note">La firmele plătitoare de impozit pe profit, cursul intră de regulă la cheltuielile deductibile cu pregătirea profesională a angajaților. Pentru angajat nu e venit impozabil, dacă formarea are legătură cu postul lui. Microîntreprinderile plătesc impozit pe venituri, așa că deductibilitatea nu contează la ele. Verifică oricum cu contabilul firmei.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" data-theme="white" aria-labelledby="proTitle">
+    <div class="narrow">
+      <form class="card pad pro" id="proforma" novalidate>
+        <div class="stack" style="--gap: var(--sp-1)"><h2 class="h3" id="proTitle">Cere proforma</h2><p class="muted small">Pentru un loc, o primești imediat pe e‑mail și îți păstrăm locul 3 zile lucrătoare. Pentru 2 sau mai mulți colegi îți scriem întâi cu oferta pentru echipă.</p></div>
+        <div class="row2">
+          <div class="field"><label for="pCui">CUI / CIF <span class="muted" style="font-weight:500">(firmă, cabinet sau SCA, fără RO)</span></label><input class="input" id="pCui" inputmode="numeric" placeholder="12345678" required aria-describedby="pCui-err"><span class="err" id="pCui-err" aria-live="polite"></span></div>
+          <div class="field"><label for="pSeats">Câte locuri</label><select class="input" id="pSeats"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+        </div>
+        <div class="field"><label for="pFirm">Denumirea firmei sau a cabinetului</label><input class="input" id="pFirm" autocomplete="organization" required aria-describedby="pFirm-err"><span class="err" id="pFirm-err" aria-live="polite"></span></div>
+        <div class="field"><label for="pName">Numele participanților <span class="muted" style="font-weight:500">(opțional)</span></label><input class="input" id="pName" autocomplete="name"></div>
+        <div class="field"><label for="pEmail">E‑mailul la care trimitem proforma</label><input class="input" id="pEmail" type="email" inputmode="email" autocomplete="email" required aria-describedby="pEmail-err"><span class="err" id="pEmail-err" aria-live="polite"></span></div>
+        <div><button class="btn" type="submit">Trimite-mi proforma</button></div>
+        <p class="small" id="proDone" hidden tabindex="-1"><b>Gata.</b> <span id="proMsg">Proforma ajunge pe e‑mail în cel mult o zi lucrătoare.</span></p>
+        <p class="note">Ai deja aprobarea? <a class="link" href="inscriere.html?factura=firma">Înscrie-te direct, cu factură pe firmă</a></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" data-theme="ink">
+  <div class="wrap footer-row">
+    <a class="logo" href="index.html"><span class="logo-mark" aria-hidden="true"></span>AI la lucru</a>
+    <span class="legal tiny">LUCID LABS S.R.L., CUI RO54838465, Nr. Reg. Com. J2026037089001, Str. Nerva Traian 27-33, Sc. B, Et. 1, Ap. BIR. 6, Sector 3, București.</span>
+    <span class="anpc"><a href="https://anpc.ro/">ANPC</a><a href="https://anpc.ro/ce-este-sal/">SAL</a></span>
+  </div>
+</footer>
+
+<script src="funnel.js"></script>
+<script>
+(function () {
+  const F = window.Funnel, { $ } = F;
+  const lead = F.store.get('lead') || {};
+
+  // ---------- The e-mail, built live from three fields ----------
+  const fields = { boss: $('#fBoss'), proc: $('#fProc'), name: $('#fName') };
+  const kind = $('#fKind');
+  if (lead.prof === 'avocat' || lead.prof === 'contabil') kind.value = lead.prof;
+  const DATA_LINE = { firma: 'reguli clare despre ce date ale firmei pot fi folosite cu AI și ce nu', avocat: 'reguli de lucru cu AI care respectă secretul profesional: ce nu iese niciodată din cabinet și cum anonimizăm actele', contabil: 'reguli pentru datele clienților (CNP, IBAN, salarii) când lucrăm cu AI, cu anonimizare și contul setat să nu folosească datele la antrenare' };
+  if (lead.name) fields.name.value = lead.name;
+  const parts = v => {
+    const boss = v.boss || '[doamnă / domnule …]', proc = v.proc || '[numele procesului]', name = v.name || '[numele tău]';
+    return [
+      ['Subiect: Cerere de aprobare pentru un curs de AI\n\nBună ziua, '], [boss, !!v.boss],
+      [',\n\nAș vrea să particip la „AI la lucru”, un curs live de 5 săptămâni despre folosirea inteligenței artificiale în munca de zi cu zi. Sesiunile au loc marțea și joia, între 19:00 și 20:30, după program, din 2 februarie până pe 4 martie. Cursul e ținut de Ștefan Uifalean și Mihai Niculai, ingineri în inteligență artificială la Adobe.\n\nCe ar câștiga echipa:\n- un proiect final construit pe un proces real ' + ({ firma: 'din firmă', avocat: 'din cabinet', contabil: 'din birou' })[kind.value] + ': '], [proc, !!v.proc],
+      [';\n- ' + DATA_LINE[kind.value] + ';\n- automatizări pe care le pot folosi și colegii;\n- un certificat de absolvire.\n\nCostul este de 2.190 de lei cu TVA (1.809,92 lei + TVA), cu factură pe firmă. Se poate plăti integral sau în 2 rate de 1.095 de lei, prin transfer pe bază de proformă sau cu cardul firmei. Abonamentul Claude pentru 2 luni e inclus în preț. Înscrierile se închid pe 31 ianuarie.\n\nDetalii: ' + new URL('index.html', location.href).href + '\n\nMulțumesc,\n'], [name, !!v.name]
+    ];
+  };
+  function render() {
+    const v = { boss: fields.boss.value.trim(), proc: fields.proc.value.trim(), name: fields.name.value.trim() };
+    const body = $('#mailBody'); body.textContent = '';
+    parts(v).forEach(([t, filled]) => { if (filled === undefined) body.appendChild(document.createTextNode(t)); else { const m = document.createElement('span'); m.className = 'fill' + (filled ? ' done' : ''); m.textContent = t; body.appendChild(m); } });
+    const left = Object.values(v).filter(x => !x).length;
+    const st = left ? `${left} ${left === 1 ? 'câmp' : 'câmpuri'} de completat` : 'Gata de trimis'; if ($('#mailState').textContent !== st) $('#mailState').textContent = st;
+    const text = parts(v).map(p => p[0]).join('');
+    $('#mailto').href = 'mailto:?subject=' + encodeURIComponent('Cerere de aprobare pentru un curs de AI') + '&body=' + encodeURIComponent(text.replace(/^Subiect:[^\n]*\n\n/, ''));
+    return text;
+  }
+  Object.values(fields).forEach(f => f.addEventListener('input', render));
+  kind.addEventListener('change', render);
+  render();
+  $('#copyMail').addEventListener('click', () => { F.copy(render(), 'E‑mailul e copiat. Lipește-l într-un e‑mail nou.'); F.track('firma_mail_copied'); });
+  $('#mailto').addEventListener('click', () => F.track('firma_mail_open'));
+  if (navigator.share && matchMedia('(pointer: coarse)').matches) {
+    const sh = $('#shareMail'); sh.hidden = false; $('#copyMail').classList.add('ghost');
+    sh.addEventListener('click', async () => { try { await navigator.share({ title: 'Cerere de aprobare pentru un curs de AI', text: render() }); F.track('firma_mail_shared'); } catch (e) {} });
+  }
+
+  // ---------- Pro forma request ----------
+  if (lead.email) $('#pEmail').value = lead.email;
+  $('#proforma').addEventListener('keydown', e => { if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return; e.preventDefault(); const f = [...e.target.form.querySelectorAll('input.input, select.input')]; const nx = f[f.indexOf(e.target) + 1]; (nx || e.target.form.querySelector('button[type="submit"]')).focus(); });
+  $('#proforma').addEventListener('submit', e => {
+    e.preventDefault();
+    let first = null;
+    const chk = (id, ok, msg) => { $('#' + id + '-err').textContent = ok ? '' : msg; $('#' + id).setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !first) first = $('#' + id); };
+    chk('pCui', /^\s*(RO)?\s*\d{2,10}\s*$/i.test($('#pCui').value), 'Scrie un CUI sau CIF valid, de 2–10 cifre.');
+    chk('pFirm', $('#pFirm').value.trim().length > 1, 'Scrie denumirea firmei sau a cabinetului.');
+    chk('pEmail', F.emailOk($('#pEmail').value), 'Scrie o adresă de e‑mail validă.');
+    if (first) { first.focus(); return; }
+    if (!F.enrollOpen() || (F.COHORT.seatsLeft != null && F.COHORT.seatsLeft <= 0)) { F.toast('Înscrierile pentru grupa din februarie s-au închis.'); return; }
+    const seats = +$('#pSeats').value;
+    F.track('proforma_requested', { seats, source: 'firma' });
+    $('#proMsg').textContent = seats > 1 ? `Îți scriem în cel mult o zi lucrătoare cu oferta pentru ${seats} locuri.` : 'Proforma ajunge pe e‑mail în cel mult o zi lucrătoare.';
+    if (seats === 1) { F.store.set('order', { method: 'transfer', who: 'firma', plan: 'integral', email: $('#pEmail').value.trim(), name: $('#pName').value.trim(), firm: $('#pFirm').value.trim(), cui: $('#pCui').value.trim(), at: Date.now() }); location.href = 'confirmare.html'; return; }
+    $('#proDone').hidden = false; $('#proDone').focus(); e.target.querySelector('button[type="submit"]').hidden = true;
+  });
+  F.track('firma_view');
+})();
+</script>
+</body>
+</html>
