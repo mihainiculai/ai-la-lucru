@@ -358,17 +358,17 @@ html { scrollbar-gutter: stable; }
 .opt b { display: block; font-size: var(--fs-m); font-weight: 650; }
 .opt small { display: block; font-size: var(--fs-s); color: var(--text-2); line-height: 1.35; }
 .opt.wide { grid-column: 1 / -1; min-height: 60px; }
-.other-row { display: none; gap: var(--sp-2); margin-top: var(--sp-4); }
+.other-row { display: none; gap: var(--sp-3); margin-top: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-m); background: var(--card); box-shadow: inset 0 0 0 2px var(--accent); }
 .other-row.show { display: grid; animation: show-in var(--d-panel) var(--ease-decelerate) both; }
 @keyframes show-in { from { opacity: 0; transform: translateY(-4px); } }
-.other-row label { font-size: var(--fs-s); font-weight: 650; }
-.other-field { display: flex; align-items: center; gap: var(--sp-2); padding: 6px 6px 6px var(--sp-4); border-radius: var(--r-pill); background: var(--card); box-shadow: inset 0 0 0 1.5px var(--control-line); transition: box-shadow var(--d-hover) var(--ease-standard); }
+.other-row label { display: block; font-size: var(--fs-m); font-weight: 650; }
+.other-field { display: flex; align-items: center; gap: var(--sp-2); padding: 6px 6px 6px var(--sp-4); border-radius: var(--r-pill); background: var(--sec-bg); box-shadow: inset 0 0 0 1.5px var(--control-line); transition: box-shadow var(--d-hover) var(--ease-standard); }
 .other-field:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
 .other-field input { flex: 1; min-width: 0; min-height: 40px; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-m); }
 .other-field input::placeholder { color: var(--text-2); opacity: 1; }
 .other-field .btn { flex: none; }
-.other-hint { font-size: var(--fs-s); color: var(--text-2); }
-@media (min-width: 900px) { .other-row { width: calc(50% - var(--sp-2)); margin-left: auto; } }
+.other-hint { margin-top: 2px; font-size: var(--fs-s); line-height: 1.4; color: var(--text-2); text-wrap: pretty; }
+@media (min-width: 900px) { .other-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--sp-8); margin-top: var(--sp-4); padding: var(--sp-5) var(--sp-6); border-radius: var(--r-l); } }
 @media (max-width: 599px) { .other-field { flex-direction: column; align-items: stretch; padding: 6px; border-radius: var(--r-l); } .other-field input { padding: 0 var(--sp-3); min-height: 44px; } }
 @media (max-width: 899px) { .opt { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: var(--sp-2); row-gap: 2px; align-content: start; min-height: 0; padding: var(--sp-3); } .opt > span:not(.dot) { display: contents; } .opt small { grid-column: 1 / -1; } }
 @media (min-width: 900px) { .picker { grid-template-columns: repeat(4, minmax(0, 1fr)); } .opt.wide { grid-column: auto; min-height: 76px; } }
@@ -845,6 +845,10 @@ a { text-underline-offset: 3px; }
   .week-tbl td.both::before { content: none; }
   .week-tbl td::before { content: attr(data-l); flex: none; width: 28px; font-size: var(--fs-xs); font-weight: 650; line-height: 1.6; color: var(--text-2); }
 }
+.week-total { display: grid; gap: 2px; margin-top: var(--sp-6); padding: var(--sp-4) var(--sp-5); border-radius: var(--r-m); background: color-mix(in srgb, var(--fill) 26%, var(--sec-bg)); font-size: var(--fs-s); line-height: 1.45; }
+.week-total b { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-l); letter-spacing: -0.015em; }
+@media (min-width: 900px) { .week-total { margin-top: var(--sp-10); max-width: 440px; } }
+@media (min-width: 600px) { .fit { align-items: stretch; } }
 </style>
 </head>
 <body>
@@ -919,7 +923,7 @@ a { text-underline-offset: 3px; }
           <button class="opt" aria-pressed="false" data-prof="manager"><span class="dot" aria-hidden="true"></span><span><b>Manager</b><small>Echipă, proiecte, rapoarte</small></span></button>
           <button class="opt" aria-pressed="false" data-prof="altceva" id="optOther"><span class="dot" aria-hidden="true"></span><span><b>Altceva</b><small>Scrie tu ce faci</small></span></button>
         </div>
-        <div class="other-row" id="otherRow"><label for="otherInput">Cu ce te ocupi?</label><div class="other-field"><input id="otherInput" type="text" maxlength="40" autocomplete="organization-title" placeholder="De exemplu: medic, arhitect, profesor"><button class="btn sm" id="otherGo">Vezi exemplele</button></div><p class="other-hint">Dacă lași gol, îți arătăm exemplele generale de birou.</p></div>
+        <div class="other-row" id="otherRow"><div class="other-text"><label for="otherInput">Cu ce te ocupi?</label><p class="other-hint">Scrie meseria ta și îți alegem exemplele cele mai apropiate. Dacă lași gol, vezi exemplele generale de birou.</p></div><div class="other-field"><input id="otherInput" type="text" maxlength="40" autocomplete="organization-title" placeholder="De exemplu: medic, arhitect, profesor"><button class="btn sm" id="otherGo">Vezi exemplele</button></div></div>
       </div>
 
       <div class="demo-body" id="carouselStep" hidden>
@@ -1031,6 +1035,7 @@ a { text-underline-offset: 3px; }
           <div class="step"><span class="n">2</span><h3 class="h3">O temă după fiecare sesiune</h3><p>1–2 ore, pe un caz din munca ta. Dacă te blochezi, ne scrii în grup.</p></div>
           <div class="step"><span class="n">3</span><h3 class="h3">Feedback la fiecare temă</h3><p>Scris, înainte de sesiunea următoare.</p></div>
         </div>
+        <p class="week-total"><b>Cam 6&nbsp;ore pe săptămână</b><span>3&nbsp;ore live și două teme de 1–2&nbsp;ore, făcute când îți convine.</span></p>
       </div>
       <div class="card planner">
         <div class="planner-head"><h3 class="h3">Săptămâna, zi cu zi</h3><p class="muted small">Ce facem noi, ce faci tu și când ne vedem live.</p></div>
@@ -1093,7 +1098,7 @@ a { text-underline-offset: 3px; }
         <p class="price-sub">TVA inclus. Sau 2 rate lunare de 1.095&nbsp;de&nbsp;lei, fără niciun cost în plus. Factură pe tine sau <a class="inline-link" href="firma.html">pe firmă</a>.</p>
         <a class="btn" href="inscriere.html" data-cta="pret">Rezervă-ți locul</a>
         <p class="not-ready"><button type="button" class="text-btn" data-plan-open>Încă te gândești? Primește gratuit planul pentru meseria ta</button></p>
-        <div class="fine"><span>Plată securizată și drept de retragere în 14 zile.</span><span>Prima sesiune: marți, 2&nbsp;februarie 2027. Înscrierile se închid pe 31&nbsp;ianuarie.</span></div>
+        <div class="fine"><span>Plată securizată și drept de retragere în 14 zile.</span><span>Prima sesiune: marți, 2&nbsp;februarie 2027. Înscrierile se închid pe 31&nbsp;ianuarie. Sunt 20&nbsp;de&nbsp;locuri.</span></div>
       </div>
     </div>
   </section>
