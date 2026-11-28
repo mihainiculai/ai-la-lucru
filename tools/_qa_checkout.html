@@ -1,0 +1,56 @@
+<!doctype html><html><body style="margin:0">
+<iframe id="f" width="390" height="844" style="border:0"></iframe>
+<pre id="out">running</pre>
+<script>
+// Headless checkout test (msedge --headless=new --dump-dom): fills the 4 steps and checks the saved order.
+(async () => {
+  const out = [], log = (k, v) => out.push(k + '=' + v), f = document.getElementById('f'), sl = ms => new Promise(r => setTimeout(r, ms));
+  const load = async (path, before) => {
+    let html = await (await fetch(path, { cache: 'no-store' })).text();
+    html = html.replace('<head>', '<head><base href="/"><script>window.requestAnimationFrame = cb => setTimeout(() => cb(performance.now()), 16);' + (before || '') + '<\/script>');
+    f.srcdoc = html; await new Promise(r => f.addEventListener('load', r, { once: true })); await sl(500);
+    return [f.contentWindow, f.contentDocument];
+  };
+  try {
+    localStorage.clear();
+    localStorage.setItem('ai-la-lucru-lead', JSON.stringify({ email: 'ana@test.ro', name: 'Ana', prof: 'contabil', marketing: true }));
+    let [w, d] = await load('/inscriere.html?azi=2026-12-01');
+    const $ = s => d.querySelector(s), set = (id, v) => { const e = $('#' + id); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); };
+    log('prefillEmail', $('#email').value); log('prefillMarketing', $('#marketing').checked);
+    $('[data-next="0"]').click(); await sl(200); log('step1EmptyNameError', !!$('#name-err').textContent);
+    set('name', 'Ana Popescu'); $('[data-next="0"]').click(); await sl(500);
+    log('step2Open', $('#sec-plan').classList.contains('open'));
+    d.querySelector('input[name="plan"][value="rate"]').click(); await sl(100); $('[data-next="1"]').click(); await sl(500);
+    d.querySelector('input[name="who"][value="firma"]').click(); await sl(100);
+    set('cui', '12345678'); set('firm', 'Test SRL'); set('faddr', 'Str. X 1, București');
+    $('[data-next="2"]').click(); await sl(300); log('badCuiError', $('#cui-err').textContent);
+    set('cui', 'RO54838465'); $('[data-next="2"]').click(); await sl(500);
+    log('step4Open', $('#sec-pay').classList.contains('open'));
+    log('sum1', $('#sum1').textContent); log('sum2', $('#sum2').textContent); log('sum3', $('#sum3').textContent);
+    log('totalText', ($('#rowTotalRate') || {}).textContent ? $('#rowTotalRate').textContent.replace(/\s+/g, ' ').trim() : '-');
+    $('#payBtn').click(); await sl(300); log('termsError', $('#terms-err').textContent);
+    $('#terms').click(); $('#payBtn').click(); await sl(400);
+    const o = JSON.parse(localStorage.getItem('ai-la-lucru-order') || 'null');
+    log('order', o ? JSON.stringify({ plan: o.plan, who: o.who, cui: o.cui, firm: o.firm, addr: o.addr, method: o.method, marketing: o.marketing, email: o.email }) : 'none');
+    // reload: details come back
+    localStorage.removeItem('ai-la-lucru-order');
+    [w, d] = await load('/inscriere.html');
+    log('resumeName', d.querySelector('#name').value);
+    // confirmation with the order
+    localStorage.setItem('ai-la-lucru-order', JSON.stringify(o));
+    [w, d] = await load('/confirmare.html');
+    log('confTitle', d.querySelector('#title').textContent); log('confInv', d.querySelector('#invText').textContent.slice(0, 120));
+    localStorage.removeItem('ai-la-lucru-order');
+    [w, d] = await load('/confirmare.html');
+    log('confEmptyTitle', d.querySelector('#title').textContent); log('confEmptySeal', d.querySelector('.seal').hidden);
+    // plan page answers keep a later opt-in
+    localStorage.setItem('ai-la-lucru-lead', JSON.stringify({ email: 'ana@test.ro', name: 'Ana', prof: 'contabil', marketing: false }));
+    [w, d] = await load('/plan.html?p=contabil&nou=1');
+    const ob = d.querySelector('#optinBtn'); if (ob) { ob.click(); await sl(100); }
+    const qs = d.querySelector('#qs'); if (qs) { qs.dispatchEvent(new Event('submit', { cancelable: true })); await sl(100); }
+    log('leadMarketingAfterAnswers', JSON.parse(localStorage.getItem('ai-la-lucru-lead')).marketing);
+  } catch (e) { log('ERROR', e.message + ' ' + (e.stack || '').split('\n')[1]); }
+  localStorage.clear();
+  document.getElementById('out').textContent = out.join('\n');
+})();
+</script></body></html>

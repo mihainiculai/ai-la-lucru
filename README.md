@@ -63,7 +63,24 @@ Placeholders still to replace:
 - the IBAN;
 - the team price.
 
+## Before deploying
+
+1. **Stamp asset versions** after any change to `funnel.js`, `funnel.css` or `demos.js`. Otherwise returning visitors can get an old cached script with a new page:
+   ```
+   python tools/bump_assets.py
+   ```
+2. **Make the social preview absolute.** In `index.html`, `plan.html` and `firma.html`, change `og:image` to `https://<domain>/og.png` and add `og:url`. To regenerate the image, run `python tools/make_og.py`.
+3. **Serve `404.html`** as the not-found page. It uses root-relative paths. `robots.txt` blocks `/tools/`.
+4. **Replace the placeholders:**
+   - legal pages: terms, privacy, cookies, withdrawal;
+   - the contact email and phone;
+   - the IBAN on `confirmare.html`;
+   - the founder photos.
+5. **Swap the stubs for real services.** See "Stubs" above.
+
 ## Tools
 
 - `tools/snap.py`: headless Edge screenshots. Usage: `python tools/snap.py OUTDIR name=../index.html#section,390x844 ...`
-- `tools/_bartest.html`: harness for the sticky price bar.
+- `tools/_bartest.html`, `tools/_qa_checkout.html`, `tools/_qa_lead.html`: headless test harnesses. Run them with `msedge --headless=new --dump-dom http://127.0.0.1:5180/tools/<file>`.
+- `tools/apply_edits.py`: applies reviewer find/replace JSON safely. An edit is applied only when its text matches exactly once.
+- `tools/bump_assets.py`: stamps asset versions. `tools/make_og.py` builds the social image and favicons.

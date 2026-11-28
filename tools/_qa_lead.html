@@ -1,0 +1,41 @@
+<!doctype html><html><body style="margin:0">
+<iframe id="f" width="390" height="844" style="border:0"></iframe>
+<pre id="out">running</pre>
+<script>
+// Headless test of the free-plan dialog and the firm page (msedge --headless=new --dump-dom).
+(async () => {
+  const out = [], log = (k, v) => out.push(k + '=' + v), f = document.getElementById('f'), sl = ms => new Promise(r => setTimeout(r, ms));
+  const load = async (path) => {
+    let html = await (await fetch(path.split('?')[0], { cache: 'no-store' })).text();
+    const qs = path.includes('?') ? path.slice(path.indexOf('?')) : '';
+    html = html.replace('<head>', '<head><base href="/"><script>window.requestAnimationFrame = cb => setTimeout(() => cb(performance.now()), 16); history.replaceState(null, "", "/' + path.split('?')[0].replace(/^\//, '') + qs + '");<\/script>');
+    f.srcdoc = html; await new Promise(r => f.addEventListener('load', r, { once: true })); await sl(700);
+    return [f.contentWindow, f.contentDocument];
+  };
+  try {
+    localStorage.clear();
+    let [w, d] = await load('/index.html?prof=marketing&demo=0');
+    const $ = s => d.querySelector(s);
+    $('#planOpen').click(); await sl(500);
+    log('dialogOpen', $('#planDialog').open);
+    log('title', $('#planDlgTitle').textContent);
+    $('#planForm').requestSubmit(); await sl(200);
+    log('errEmail', $('#leadEmail-err').textContent); log('errName', $('#leadName-err').textContent);
+    log('focusAfterErr', d.activeElement && d.activeElement.id);
+    $('#leadEmail').value = 'ion@test.ro'; $('#leadName').value = 'Ion';
+    $('#planForm').requestSubmit(); await sl(600);
+    const lead = JSON.parse(localStorage.getItem('ai-la-lucru-lead') || 'null');
+    log('lead', lead ? JSON.stringify({ email: lead.email, name: lead.name, prof: lead.prof, marketing: lead.marketing }) : 'none');
+    // FAQ headings + see-all
+    log('faqH3', d.querySelectorAll('#faq h3.acc-h').length);
+    // firm page: email builder and proforma validation
+    [w, d] = await load('/firma.html');
+    const g = s => d.querySelector(s);
+    const prev = (g('#mailPreview') || g('[id*="review"]') || {}).textContent || '';
+    log('firmPreviewHasPrice', /2\.190/.test(prev));
+    const pc = g('#pCui'); if (pc) { pc.value = 'RO'; const form = pc.closest('form'); form.requestSubmit(); await sl(200); log('firmCuiErr', g('#pCui-err') ? g('#pCui-err').textContent : '?'); }
+  } catch (e) { log('ERROR', e.message + ' ' + (e.stack || '').split('\n')[1]); }
+  localStorage.clear();
+  document.getElementById('out').textContent = out.join('\n');
+})();
+</script></body></html>

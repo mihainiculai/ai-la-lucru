@@ -60,7 +60,7 @@ The lab gives us `meserie`. The four optional one-tap questions in the research 
 
 # A. Nurture after opt-in (days 0–15)
 
-Trigger: the plan dialog is submitted, from the lab ("Primește gratuit planul pentru …") or from "Nu știi încă? / Nu ești gata?" in the price and closing sections. A0 goes to everyone; A1–A8 only to `marketing = true`. A lead who opts in later on plan.html starts at A1 the next day. One email every two days after day 1. Exit immediately on purchase, and pause while a pro forma is pending (`proforma_trimisa`).
+Trigger: the plan dialog is submitted, from the lab ("Primește gratuit planul pentru …") or from "Încă te gândești? / Nu ești gata?" in the price and closing sections. A0 goes to everyone; A1–A8 only to `marketing = true`. A lead who opts in later on plan.html starts at A1 the next day. One email every two days after day 1. Exit immediately on purchase, and pause while a pro forma is pending (`proforma_trimisa`).
 
 **Holiday pause.** A1–A8 are not sent from 23 December to 3 January. Each lead's next A email goes on 4 January and the rest keep their spacing from there. H1 is the only email in the pause. A0 is never paused.
 
