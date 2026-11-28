@@ -67,6 +67,8 @@ html { scroll-behavior: smooth; font-feature-settings: "kern" 1, "liga" 1, "calt
 body { margin: 0; background: var(--bg); color: var(--text); font: 17px/1.55 var(--font-body); overflow-x: clip; }
 @media (min-width: 900px) { body { font-size: var(--fs-l); } :root { --fs-xs: 14px; --fs-s: 16px; --fs-m: 18px; --fs-l: 20px; } }
 h1, h2, h3, h4, p, ul, ol, figure, blockquote { margin: 0; }
+p, li { text-wrap: pretty; }
+h2, h3 { text-wrap: balance; }
 p { text-wrap: pretty; }
 @media (max-width: 599px) { p { text-wrap: wrap; } }
 ul, ol { padding: 0; list-style: none; }
@@ -843,7 +845,7 @@ html[data-prog="b"] #program .prep svg { background: #E3B566; color: #0F1C24; }
         </div>
       </div>
       <div class="hero-photos">
-        <figure><div class="photo-box" aria-hidden="true"><span>Ș</span></div><figcaption><b><a class="li-link" href="https://www.linkedin.com/in/uifaleanstefan/" target="_blank" rel="noopener">Ștefan Uifalean<span class="sr-only"> pe LinkedIn (se deschide într-o filă nouă)</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.45h-4v-5.72c0-1.36-.03-3.12-1.9-3.12-1.9 0-2.2 1.49-2.2 3.02v5.82h-4z"/></svg><span class="sr-only"> pe LinkedIn</span></a></b><ul class="creds"><li>Inginer în inteligență artificială<span>Adobe</span></li><li>Master în inteligență artificială<span>Bocconi, Milano</span></li><li>Fondator<span>Lucid Labs SRL</span></li></ul></figcaption></figure>
+        <figure><div class="photo-box" aria-hidden="true"><span>Ș</span></div><figcaption><b><a class="li-link" href="https://www.linkedin.com/in/uifaleanstefan/" target="_blank" rel="noopener">Ștefan Uifalean<span class="sr-only"> pe LinkedIn (se deschide într-o filă nouă)</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.45h-4v-5.72c0-1.36-.03-3.12-1.9-3.12-1.9 0-2.2 1.49-2.2 3.02v5.82h-4z"/></svg><span class="sr-only"> pe LinkedIn</span></a></b><ul class="creds"><li>Inginer în inteligență artificială<span>Adobe</span></li><li>Master în inteligență artificială<span>Bocconi, Milano</span></li><li>Fondator<span>Lucid Labs</span></li></ul></figcaption></figure>
         <figure><div class="photo-box" aria-hidden="true"><span>M</span></div><figcaption><b><a class="li-link" href="https://www.linkedin.com/in/mihai-niculai/" target="_blank" rel="noopener">Mihai Niculai<span class="sr-only"> pe LinkedIn (se deschide într-o filă nouă)</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1v6.45h-4v-5.72c0-1.36-.03-3.12-1.9-3.12-1.9 0-2.2 1.49-2.2 3.02v5.82h-4z"/></svg><span class="sr-only"> pe LinkedIn</span></a></b><ul class="creds"><li>Inginer în inteligență artificială<span>Adobe</span></li><li>Master în inteligență artificială<span>Academia de Studii Economice</span></li><li>Creatorul Singularity<span>agentul AI intern al Adobe</span></li></ul></figcaption></figure>
       </div>
     </div>
@@ -964,7 +966,7 @@ html[data-prog="b"] #program .prep svg { background: #E3B566; color: #0F1C24; }
       <h2 class="display dlg-title" id="planDlgTitle" tabindex="-1">Planul tău pentru munca de avocat</h2>
       <p class="dlg-lede">5 sarcini pe care le poți da AI-ului chiar de luni, scrise pentru meseria ta.</p>
       <ul class="dlg-points">
-        <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>La fiecare: ce îi dai, ce primești și ce verifici tu</span></li>
+        <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Pentru fiecare sarcină: ce îi dai AI-ului, ce primești și ce verifici</span></li>
         <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Textul pentru AI e gata scris. Îl copiezi și îl folosești.</span></li>
         <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Îl vezi imediat și îl primești și pe e‑mail</span></li>
       </ul>
@@ -1052,7 +1054,7 @@ html[data-prog="b"] #program .prep svg { background: #E3B566; color: #0F1C24; }
         <p class="price-sub">TVA inclus. Sau 2 rate lunare de 1.095&nbsp;de&nbsp;lei, fără niciun cost în plus. Factură pe tine sau <a class="inline-link" href="firma.html">pe firmă</a>.</p>
         <a class="btn" href="inscriere.html" data-cta="pret">Rezervă-ți locul</a>
         <p class="not-ready"><button type="button" class="text-btn" data-plan-open>Încă te gândești? Primește gratuit planul pentru meseria ta</button></p>
-        <div class="fine"><span>Prima sesiune: marți, 2&nbsp;februarie 2027. Înscrierile se închid pe 31&nbsp;ianuarie.</span></div>
+        <div class="fine"><span>Plată securizată și 14 zile drept de retragere.</span><span>Prima sesiune: marți, 2&nbsp;februarie 2027. Înscrierile se închid pe 31&nbsp;ianuarie.</span></div>
       </div>
     </div>
   </section>
@@ -1074,7 +1076,7 @@ html[data-prog="b"] #program .prep svg { background: #E3B566; color: #0F1C24; }
       <h2 class="display h2">Ne vedem în februarie?</h2>
       <p class="lede">Douăzeci de locuri, cinci săptămâni și un mod de lucru cu AI care îți rămâne și după curs.</p>
       <a class="btn" href="inscriere.html" data-cta="final">Rezervă-ți locul</a>
-      <p class="not-ready"><button type="button" class="text-btn" id="planOpen2" data-plan-open>Nu ești gata? Primește gratuit planul pentru meseria ta</button></p>
+      <p class="not-ready"><button type="button" class="text-btn" id="planOpen2" data-plan-open>Încă te gândești? Primește gratuit planul pentru meseria ta</button></p>
       <div class="signoff"><span class="faces" aria-hidden="true"><span>Ș</span><span>M</span></span><p><b>Ștefan Uifalean și Mihai Niculai</b><small>Ingineri în inteligență artificială la Adobe</small></p></div>
     </div>
   </section>
@@ -1097,8 +1099,8 @@ html[data-prog="b"] #program .prep svg { background: #E3B566; color: #0F1C24; }
   <a class="btn sm" href="inscriere.html" data-cta="bar">Rezervă-ți locul</a>
 </aside>
 
-<script src="demos.js?v=20261128a"></script>
-<script src="funnel.js?v=20261128a"></script>
+<script src="demos.js?v=20261128b"></script>
+<script src="funnel.js?v=20261128b"></script>
 <script>
 (() => {
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
