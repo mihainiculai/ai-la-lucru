@@ -17,7 +17,7 @@ Written 27 November 2026 and revised the same day after funnel review 1 (`review
 - Before the start, students install Claude by following a video guide, and the instructors check together with them that it works. The Claude subscription is included for 2 months: from Tuesday 26 January (a week before the start, so the setup check runs on the real account) until about 26 March, three weeks after the last session. Each student gets a seat in our Claude Team workspace, invited on their own email. Students who enroll after 26 January are invited the day they pay.
 - Price 2.190 lei VAT included, or 2 monthly instalments of 1.095 lei (same total, no extra cost). There are only two instalments; never mention a third. Invoice to a person or a company. 20 seats. Enrollment closes Sunday 31 January 2027, 23:59.
 - Bank transfer: the checkout sends a pro forma and holds the seat for 3 working days, but no later than 31 January. The seat is the buyer's when the payment arrives.
-- Certificate: whoever hands in the final project gets a "certificat de absolvire". The owners dropped the issuer and ANC qualifier from the copy.
+- Certificate: whoever hands in the final project gets "certificatul AI la lucru". Not called "certificat de absolvire", which in Romania is the name of the ANC-accredited diploma.
 
 **Marked items that need an owner decision before sending**
 
@@ -33,7 +33,7 @@ Written 27 November 2026 and revised the same day after funnel review 1 (`review
 
 - **Consent.** Only leads with `marketing = true` (they ticked the box in the plan dialog, or opted in later on plan.html) get A1–A8, H1, B, C2 and C3. Everyone gets A0, but for a lead without consent A0 is the plan only, with no course promotion. Transactional emails go regardless of consent: C1 (the one reminder the checkout discloses), P1–P2 (the pro forma the buyer asked for) and D (the purchase).
 - **D1 must include** the statutory 14-day withdrawal information (OUG 34/2014), with the T&C and the withdrawal form attached. Nothing else: no refund promise, no "before session 6" rule, no third instalment.
-- **Links.** `{{link_programa}}` (the syllabus on the landing page) in the early emails, which explain the course. `{{link_inscriere}}` (the checkout) in every email where the reader has already decided or a deadline is close: A7, B3, B4, B5, B5-alt, B6, B7, B7b, C and P.
+- **Links.** `{{link_programa}}` (the syllabus on the landing page) in the early emails, which explain the course. `{{link_inscriere}}` (the checkout) in every email where the reader has already decided or a deadline is close: A7, B4, B5, B5-alt, B6, B7, B7b, C and P. B3 uses `{{link_programa}}`.
 - **Claude** is always "abonamentul Claude, inclus în preț, 2 luni". Never quote a separate cost.
 
 - Sender: "Ștefan de la AI la lucru". Reply-to: an inbox that Ștefan and Mihai read every day. Every email asks for a reply, and several promise a same-day answer, so the inbox has to be staffed.
@@ -66,7 +66,7 @@ Trigger: the plan dialog is submitted, from the lab ("Primește gratuit planul p
 
 **Leads who opt in during the launch window (7–31 January)** get a compressed version: A0 on day 0, A1 on day 1, A2 on day 2, A3 on day 4. Lawyers and accountants also get A5 on day 6. After that they receive only the dated B emails that are still ahead of them. If an A email and a B email fall on the same day, the B email is sent and the A email moves to the next day.
 
-**Leads who opt in after 31 January** get A0–A6. A7 and A8 stay paused until the next cohort has confirmed dates and a price.
+**Leads who opt in after 31 January** get A0–A6, without A4: A4 names the February dates ("Pe 4 martie", "Dacă februarie e o lună încărcată"). Send A4 only once the next cohort's dates replace them. A7 and A8 stay paused until the next cohort has confirmed dates and a price.
 
 ---
 
@@ -79,7 +79,7 @@ Trigger: the plan dialog is submitted, from the lab ("Primește gratuit planul p
 - **No demo assumption:** leads also sign up from the price and closing sections without running the demos, so A0 never mentions them.
 - **Subject:** Planul tău de AI pentru munca de {{meserie}}
   - altceva: Planul tău de AI pentru munca de birou
-- **Preview:** Cinci sarcini pe care le poți da AI-ului de luni. Una o poți încerca azi, în zece minute.
+- **Preview:** Cinci sarcini din munca ta pe care le poți da AI-ului. Pe prima o poți încerca chiar azi.
 
 ```text
 Salut, {{prenume}},
@@ -257,7 +257,7 @@ Un client care e deja la avocat nu are ce face cu sfatul ăsta.
 
 Apoi primește contractul clientului și află cine ești și cum scrii. Același AI scrie:
 
-„Conform art. 7 din contract, după primul an îl puteți denunța fără penalități, cu un preaviz de 30 de zile. […] Vă pregătesc notificarea până joi.”
+„Conform art. 7 din contractul pentru spațiu, după primul an îl puteți denunța fără penalități, cu preaviz de 30 de zile. […] Vă pregătesc notificarea până joi și o trimitem prin executor judecătoresc.”
 [/DACĂ]
 
 [DACĂ meserie = contabil]
@@ -311,7 +311,7 @@ Apoi află unde ai rămas, ce plan ai și cum scrii. Același AI scrie:
 AI-ul nu s-a făcut mai deștept între cele două variante. A aflat doar ce știai tu. Fără context se poartă ca un stagiar bun în prima zi: scrie corect, politicos și general, pentru că nu știe nimic despre client, despre tine sau despre cum lucrezi.
 
 [DACĂ foloseste_ai = zilnic]
-Dacă folosești AI-ul zilnic, lista de mai jos o știi deja. Sari la final: la curs diferența nu e promptul, ci faptul că instrucțiunile tale devin rețete pe care le rulezi pe fișiere, fără să le mai lipești.
+Dacă folosești AI-ul zilnic, lista de mai jos o știi deja. Ce aduce cursul în plus pentru tine: instrucțiunile tale devin rețete pe care le rulezi direct pe fișiere, fără să le mai lipești de fiecare dată.
 [/DACĂ]
 
 Înainte de orice cerere, verifică dacă i-ai dat trei lucruri:
@@ -372,7 +372,7 @@ Pe site ai văzut două greșeli ale AI-ului: reducerea calculată față de pre
 [DACĂ meserie = avocat]
 A scris că termenul general de prescripție pentru o acțiune în pretenții e de 5 ani. E de 3 ani (art. 2517 Cod civil). Cinci ani e regula din Franța: probabil a amestecat sursele.
 
-A mai citat „Decizia ÎCCJ nr. 18 din 31 aprilie 2019”. Aprilie are 30 de zile: decizia nu există. În noiembrie 2026, CEDO a interzis doi ani unui avocat român să mai reprezinte pe cineva acolo, pentru citări inventate de AI pe care nu le-a verificat.
+A mai citat „Decizia ÎCCJ nr. 18 din 31 aprilie 2019”. Aprilie are 30 de zile: decizia nu există. În noiembrie 2026, CEDO i-a interzis unui avocat român, pentru doi ani, să mai reprezinte clienți acolo: citase jurisprudență inventată de AI, fără s-o verifice.
 [/DACĂ]
 
 [DACĂ meserie = contabil]
@@ -476,32 +476,32 @@ Unui agent îi dai o sarcină. Își face un plan, tu îl aprobi, apoi lucrează
 Așa a lucrat agentul din al treilea exemplu de pe site.
 
 [DACĂ meserie = avocat]
-A citit opt contracte de închiriere și le-a comparat cu modelul cabinetului. Șase erau ca în model. A marcat două: la contractul 3, un preaviz de 90 de zile în loc de 30, iar la contractul 7, o penalitate de trei chirii în loc de una.
+A citit opt contracte de închiriere și le-a comparat cu modelul cabinetului. Șase erau ca în model. A marcat două: la contractul 3, un preaviz de 90 de zile în loc de 30, iar la contractul 6, o penalitate de trei chirii în loc de una.
 [/DACĂ]
 
 [DACĂ meserie = contabil]
-A citit opt facturi și le-a comparat cu extrasul de cont. Șase erau în regulă. A marcat două: Dedeman, cu factura de 2.340 de lei și plata de 2.430 (90 de lei diferență), și OMV, care nu apare deloc în extras.
+A citit extrasul de cont, a luat facturile din SPV și le-a potrivit. Șase erau în regulă. A marcat două: Dedeman, o plată de 2.340 de lei fără factură în SPV, și OMV, o factură de 615,20 lei care nu apare în extras.
 [/DACĂ]
 
 [DACĂ meserie = marketing]
-A citit rezultatele a opt campanii, a calculat costul pe client și l-a comparat cu bugetul. Șase erau în regulă. A marcat două: retargetingul, cu un cost pe client aproape triplu, și Video Reels, care și-a consumat bugetul fără niciun client.
+A citit rezultatele a opt campanii, a calculat costul pe client și l-a comparat cu bugetul. Șase erau în regulă. A marcat două: retargetingul, cu un cost pe client de 64 de lei, față de o medie de 18, și Lead ads, fără nicio conversie din 12 noiembrie.
 [/DACĂ]
 
 [DACĂ meserie = antreprenor]
-A citit opt comenzi noi, a verificat stocul și a scris confirmările. A marcat două: #1043, o bancă de grădină care nu mai e în stoc, și #1046, cu adresa incompletă. Celelalte șase confirmări așteptau doar aprobarea ta.
+A citit opt cereri de ofertă, a căutat prețurile în lista firmei și a scris ofertele. A marcat două: bucătăria cerută de Familia Stan, la care lipsesc dimensiunile, și rafturile pentru o grădiniță care le vrea în 2 săptămâni, deși termenul firmei e de 6. Celelalte șase oferte așteptau doar să le citești și să le trimiți.
 [/DACĂ]
 
 [DACĂ meserie = altceva]
 A citit opt e-mailuri, a găsit cererile de întâlnire și le-a verificat în calendarul tău. A marcat două: întâlnirea cu un coleg, care se suprapunea cu o ședință, și cererea unei colege, fără nicio oră. Celelalte șase erau gata de confirmat.
 [/DACĂ]
 
-În demo a durat câteva secunde, pentru că era pregătit dinainte. Pe fișierele tale durează mai mult și, uneori, agentul greșește. De aceea, verifici rândurile marcate și, la început, încă vreo două nemarcate, luate la întâmplare.
+Pe site a durat 40 de secunde, pentru că totul era pregătit dinainte. Pe fișierele tale durează mai mult și, uneori, agentul greșește. De aceea, verifici rândurile marcate și, la început, încă vreo două nemarcate, luate la întâmplare.
 
 Cum recunoști o sarcină bună pentru un agent? Bifează trei lucruri:
 
 1. Multe documente de același fel: facturi, contracte, comenzi, e-mailuri.
 
-2. O regulă clară după care le verifici: modelul cabinetului, extrasul, bugetul, stocul, calendarul.
+2. O regulă clară după care le verifici: modelul cabinetului, extrasul, bugetul, lista de prețuri, calendarul.
 
 3. Un rezultat pe care îl verifici repede: un tabel cu o coloană „Stare”, în care ies în evidență doar excepțiile.
 
@@ -533,7 +533,7 @@ Trimite-mi cele trei rânduri ca răspuns la e-mailul ăsta. Îți spun sincer d
 ## A4. A week of the course
 
 - **Timing:** day 7, 09:00
-- **Segment:** Leads not bought (`marketing = true`). The optional block goes only to leads with `ore_saptamana` under 4.
+- **Segment:** Leads not bought (`marketing = true`). The optional block goes only to leads with `ore_saptamana = sub3` (under 3 hours), as the condition and the text say.
 - **Subject:** Cum arată o săptămână din curs (și cât timp îți ia)
 - **Preview:** Marți și joi seara, live. Între sesiuni, o temă pe un caz din munca ta.
 
@@ -622,7 +622,7 @@ Comenzile au nume, adrese și telefoane. Pentru stoc și rapoarte AI-ul nu are n
 Dacă lucrezi într-o firmă, începe cu punctul 4. Multe firme au deja reguli despre ce instrumente AI ai voie să folosești și cu ce date. E mai ușor să le afli acum decât după.
 [/DACĂ]
 
-La curs, lecția 4 e despre asta, iar o ține Mihai. A creat Singularity, cel mai folosit agent AI intern de la Adobe, așa că se ocupă zi de zi de întrebarea „cum rămân datele în siguranță”. Programa e aici:
+La curs, lecția 4 e despre asta și o ține Mihai, care a creat Singularity, cel mai folosit agent AI intern de la Adobe. Întrebarea „cum rămân datele în siguranță” e pentru el una de zi cu zi.  Programa e aici:
 
 {{link_programa}}
 
@@ -637,7 +637,7 @@ Dacă ai o situație anume și nu știi dacă e în regulă, descrie-mi-o, făr�
 
 - **Timing:** day 11, 09:00
 - **Segment:** Leads not bought (`marketing = true`)
-- **Subject:** Povestea lui Singularity
+- **Subject:** Cine suntem și ce te învață fiecare
 - **Preview:** Cine suntem, ce am construit și de ce cursul se termină cu două drumuri.
 
 ```text
@@ -659,7 +659,7 @@ De aici vin și cele două drumuri din lecția 9. Îți duci proiectul în firma
 
 Cursul e live, în română, cu teme și feedback scris, pentru că AI-ul se învață pe munca ta, cu cineva care se uită la ce ai făcut și îți spune unde te-ai împotmolit. Tot de aceea grupa are doar 20 de locuri.
 
-Programa și înscrierea, aici:
+Programa, lecție cu lecție:
 
 {{link_programa}}
 
@@ -689,19 +689,16 @@ Ce primești:
 - un grup în care îți răspundem la întrebări în aceeași zi;
 - înregistrările tuturor sesiunilor, disponibile 6 luni;
 - instalarea lui Claude verificată împreună, înainte de start;
-- proiectul final, analizat de noi, și, dacă îl predai, certificatul de absolvire.
+- proiectul final, analizat de noi, și, dacă îl predai, certificatul AI la lucru.
 
 Cât costă: 2.190 de lei, cu TVA inclus. Sau 2 rate lunare de 1.095 de lei, același total. Factura o emitem pe numele tău sau pe firmă.
 
 Abonamentul Claude e inclus în preț, pentru 2 luni, la fel și un mediu de exersare cu documente de test. Și din ziua în care te înscrii ne poți scrie direct, cu orice întrebare, înainte de start.
 
-
-
 Câte locuri: 20, ca să avem timp pentru fiecare temă.
 [OPȚIONAL, doar dacă cifra e reală în momentul trimiterii: Mai sunt {{locuri_ramase}} locuri libere.]
 
 Până când: înscrierile se închid duminică, 31 ianuarie 2027, la 23:59, sau mai devreme, dacă se ocupă locurile.
-
 
 Te înscrii aici:
 
@@ -712,7 +709,7 @@ Dacă ai o întrebare înainte să te hotărăști, răspunde-mi aici. Îți ră
 Ștefan
 
 [DACĂ platitor = firma]
-P.S. Dacă plătește firma, am pregătit un e-mail gata scris pentru șef sau pentru HR, cu prețul, factura pe firmă și certificatul de absolvire. Îl găsești aici: {{link_firma}}
+P.S. Dacă plătește firma, am pregătit un e-mail gata scris pentru șef sau pentru HR, cu prețul, factura pe firmă și certificatul AI la lucru. Îl găsești aici: {{link_firma}}
 [/DACĂ]
 ```
 
@@ -739,7 +736,7 @@ Salut, {{prenume}},
 „Folosesc ChatGPT, nu Claude.” La curs lucrăm în Claude, pentru că acum are cele mai bune unelte pentru agenți și automatizări. Principiile se aplică la fel și în ChatGPT.
 
 [DACĂ platitor = firma]
-„Trebuie să plătească firma.” Se poate, cu factură pe firmă, iar la final primești un certificat de absolvire. E-mailul gata scris pentru șef sau pentru HR e aici: {{link_firma}}
+„Trebuie să plătească firma.” Se poate, cu factură pe firmă, iar la final primești certificatul AI la lucru. E-mailul gata scris pentru șef sau pentru HR e aici: {{link_firma}}
 [/DACĂ]
 
 Dacă e altceva sau vrei să vorbim, alege 15 minute la telefon sau pe Zoom, cu mine sau cu Mihai. Dacă din discuție reiese că nu e cursul potrivit pentru tine, îți spunem direct.
@@ -816,7 +813,7 @@ Salut, {{prenume}},
 
 Sper că ai avut sărbători liniștite.
 
-Îți scriu pentru că datele grupei din februarie sunt fixe, iar până la start mai sunt mai puțin de patru săptămâni. Pe scurt:
+Grupa din februarie are datele stabilite, iar până la start mai sunt mai puțin de patru săptămâni. Pe scurt:
 
 - prima sesiune: marți, 2 februarie, la 19:00, pe Zoom;
 - zece sesiuni live, marțea și joia, 19:00–20:30, până joi, 4 martie;
@@ -825,7 +822,6 @@ Sper că ai avut sărbători liniștite.
 - 20 de locuri.
 
 Înscrierile se închid duminică, 31 ianuarie, la 23:59. Data nu e aleasă la întâmplare: până la prima sesiune vrem ca fiecare să aibă Claude instalat și verificat împreună cu noi, ca prima sesiune să înceapă cu lucru, nu cu probleme tehnice.
-
 
 Toate detaliile, lecție cu lecție:
 
@@ -862,7 +858,7 @@ Verificarea contractelor primite față de modelul cabinetului.
 - Lecția 1: un asistent care îți cunoaște modelele de contract și felul în care le scrii clienților.
 - Lecția 2: un agent care citește contractele dintr-un dosar și scoate clauzele de încetare, preavizul și penalitățile.
 - Lecția 3: rețeta ta de verificare, aceeași de fiecare dată.
-- Lecția 4: regulile de confidențialitate: ce date intră, ce date nu.
+- Lecția 4: regulile de confidențialitate, adică ce date intră și ce date nu.
 - La final: un tabel cu abaterile față de model și o notă pentru client, gata de revizuit de tine.
 [/DACĂ]
 
@@ -939,6 +935,8 @@ Săptămâna 5, Proiectul tău. Îl duci în firmă sau în propria afacere, îl
 
 Prima sesiune e marți, 2 februarie. Înscrierile se închid duminică, 31 ianuarie, la 23:59.
 
+Programa completă, cu ce faci în fiecare sesiune:
+
 {{link_programa}}
 
 Dacă vrei să știi cum s-ar aplica vreo lecție la munca ta, răspunde-mi aici și îți dau un exemplu concret.
@@ -952,8 +950,8 @@ Dacă vrei să știi cum s-ar aplica vreo lecție la munca ta, răspunde-mi aici
 
 - **Timing:** Wednesday 20 January 2027, 09:00
 - **Segment:** Leads not bought (`marketing = true`). The company block goes to `platitor = firma`. Lawyers and accountants see the confidentiality question first; accountants get one extra paragraph on the year-end closing. The withdrawal answer is marked `⚖`.
-- **Subject:** Șase întrebări de pus înainte să te înscrii
-- **Preview:** Cunoștințe tehnice, timp, Claude sau ChatGPT, factură pe firmă, înregistrări.
+- **Subject:** Întrebări de pus înainte să te înscrii, cu răspunsuri scurte
+- **Preview:** Cunoștințe tehnice, timp, înregistrări, Claude, factură pe firmă și dreptul de retragere.
 
 ```text
 Salut, {{prenume}},
@@ -981,13 +979,13 @@ De ce Claude și nu ChatGPT?
 Claude e un asistent AI, la fel ca ChatGPT. L-am ales pentru că acum are cele mai bune unelte pentru agenți și automatizări. Abonamentul Claude e inclus în preț, pentru 2 luni. Principiile pe care le înveți se aplică și în ChatGPT.
 
 Pot primi factură pe firmă?
-Da. Alegi factura pe firmă la înscriere sau ceri o proformă. La final, dacă îți predai proiectul, primești un certificat de absolvire.
+Da. Alegi factura pe firmă la înscriere sau ceri o proformă. La final, dacă îți predai proiectul, primești certificatul AI la lucru.
 
 Și dacă nu mi se potrivește?
-Ca persoană fizică, ai 14 zile de la plată ca să te retragi, fără să spui de ce. Dacă ai cerut să începi mai devreme și sesiunile au început, plătești doar sesiunile ținute. După aceste 14 zile, plata nu se mai returnează. Dreptul ăsta e pentru persoane fizice; la factura pe firmă nu se aplică. Tocmai de aceea, întreabă-ne înainte: răspunde-mi aici sau alege 15 minute cu unul dintre noi. Îți spunem sincer dacă e cursul potrivit.
+Ca persoană fizică, ai 14 zile de la plată ca să te retragi, fără să spui de ce. Dacă ai cerut să începi înainte să treacă cele 14 zile și sesiunile au început deja, plătești doar sesiunile ținute până atunci, câte 219 lei pe sesiune. După aceste 14 zile, plata nu se mai returnează. Dreptul ăsta e pentru persoane fizice; la factura pe firmă nu se aplică. Tocmai de aceea, întreabă-ne înainte: răspunde-mi aici sau alege 15 minute cu unul dintre noi. Îți spunem sincer dacă e cursul potrivit.
 
 [DACĂ platitor = firma]
-Dacă trebuie să-i ceri aprobarea șefului, ai aici un e-mail gata scris pentru el: {{link_firma}}
+Dacă trebuie să-i ceri aprobarea șefului, ai aici un e-mail gata scris pentru șef sau pentru HR: {{link_firma}}
 [/DACĂ]
 
 Restul detaliilor și înscrierea:
@@ -1073,7 +1071,7 @@ Nu prelungim termenul, pentru că până marți avem de verificat cu fiecare că
 Ca să ai totul într-un loc:
 - zece sesiuni live, marțea și joia, 19:00–20:30, până pe 4 martie;
 - o temă după fiecare sesiune, cu feedback scris înainte de următoarea;
-- înregistrări disponibile 6 luni și certificat de absolvire, dacă predai proiectul final;
+- înregistrări disponibile 6 luni și certificatul AI la lucru, dacă predai proiectul final;
 - 2.190 de lei cu TVA inclus sau 2 rate lunare de 1.095 de lei;
 - factură pe tine sau pe firmă;
 - abonamentul Claude, inclus 2 luni, și un mediu de exersare cu documente de test;
@@ -1104,7 +1102,7 @@ Dacă te-ai hotărât, locul se rezervă în momentul plății:
 
 {{link_inscriere}}
 
-Imediat după plată primești un e-mail cu factura, calendarul sesiunilor și ghidul video pentru instalarea lui Claude. Înainte de marți verificăm împreună că totul merge, iar marți, la 19:00, ne vedem la prima sesiune.
+Imediat după plată primești un e-mail cu pașii următori și calendarul sesiunilor, iar o oră mai târziu, ghidul video pentru instalarea lui Claude. Înainte de marți verificăm împreună că totul merge, iar marți, la 19:00, ne vedem la prima sesiune.
 
 Dacă te-ai hotărât să nu vii acum, e perfect în regulă. Rămâi pe listă și îți scriem când stabilim datele grupei următoare.
 
@@ -1117,8 +1115,8 @@ Dacă te-ai hotărât să nu vii acum, e perfect în regulă. Rămâi pe listă 
 
 - **Timing:** Sunday 31 January 2027, 19:00
 - **Segment:** leads who have not bought **and did not open or click B7**. Skip this email if your tool cannot measure opens reliably (Apple Mail Privacy Protection inflates opens). In that case send it only to leads who did not click B7.
-- **Subject:** Mai sunt câteva ore
-- **Preview:** Înscrierile se închid azi la 23:59.
+- **Subject:** Înscrierile se închid azi, la 23:59
+- **Preview:** Un singur rând, cu linkul de înscriere.
 
 ```text
 Salut, {{prenume}},
@@ -1209,7 +1207,7 @@ Dacă te-a oprit altceva, de exemplu plata de pe cardul firmei sau o întrebare 
 ```text
 Salut, {{prenume}},
 
-Ieri ai ajuns până la plată și te-ai oprit. E în regulă: o decizie de 2.190 de lei nu se ia în grabă.
+Ieri ai început înscrierea, dar n-ai finalizat plata. E în regulă: o decizie de 2.190 de lei nu se ia în grabă.
 
 Dacă ai o întrebare la care n-ai găsit răspuns pe site, hai să vorbim 15 minute, la telefon sau pe Zoom, cu mine sau cu Mihai. Dacă din discuție reiese că nu e cursul potrivit pentru tine, îți spunem direct.
 
@@ -1243,7 +1241,7 @@ P.S. Dacă aștepți aprobarea de la firmă, e-mailul gata scris pentru șef sau
 ```text
 Salut, {{prenume}},
 
-E ultimul meu e-mail despre înscrierea începută acum câteva zile. Locul nu e încă al tău: se rezervă doar după plată, ca să fie corect pentru toată lumea.
+Îți mai scriu o dată despre înscrierea începută acum câteva zile. Locul nu e încă al tău: se rezervă doar după plată, ca să fie corect pentru toată lumea.
 
 Înscrierile pentru grupa din februarie se închid duminică, 31 ianuarie, la 23:59, sau mai devreme, dacă se ocupă cele 20 de locuri. Prima sesiune e marți, 2 februarie.
 
@@ -1315,7 +1313,7 @@ Dacă ceva nu e în regulă pe proformă, de exemplu denumirea firmei sau CUI-ul
 - **Timing:** 09:00 on the day `data_expirare_rezervare` falls. Skip it if P1 went out less than 12 hours earlier.
 - **Segment:** `proforma_trimisa` and not `a_cumparat`
 - **Subject:** Azi expiră rezervarea locului tău
-- **Preview:** Locul e păstrat până diseară, la 23:59. Dacă ai plătit deja, nu trebuie să faci nimic.
+- **Preview:** Locul e păstrat până diseară, la 23:59. Încă nu vedem plata în cont.
 
 ```text
 Salut, {{prenume}},
@@ -1362,7 +1360,7 @@ Ce urmează, pas cu pas:
 
 3. Instalarea. [DACĂ plata înainte de 24 ianuarie] Pe 25 ianuarie îți trimit ghidul video pentru Claude. Nu trebuie să faci nimic până atunci. [/DACĂ] [DACĂ plata din 24 ianuarie încolo] Peste o oră îți trimit ghidul video pentru Claude. [/DACĂ] Apoi verificăm împreună, pe {{data_verificare}}, că totul merge.
 
-4. Abonamentul Claude e inclus în preț, nu plătești nimic în plus. Primești pe e-mail invitația în contul Claude plătit de noi pe 26 ianuarie, sau în ziua în care plătești, dacă te înscrii după. Contul rămâne activ până pe 26 martie, ca să ai timp să termini proiectul în liniște.
+4. Abonamentul Claude e inclus în preț, nu plătești nimic în plus. [DACĂ plata înainte de 26 ianuarie] Pe 26 ianuarie primești pe e-mail invitația în contul Claude de curs, plătit de noi. [/DACĂ] [DACĂ plata din 26 ianuarie încolo] Azi primești pe e-mail invitația în contul Claude de curs, plătit de noi. [/DACĂ] Contul rămâne activ până pe 26 martie, ca să ai timp să termini proiectul în liniște.
 
 Totul e aici, într-un singur loc:
 
@@ -1379,7 +1377,7 @@ Factura e emisă pe {{nume_firma}}. Dacă firma are nevoie de programă sau de a
 
 Dreptul de retragere.
 [DACĂ nu plata_firma] Ca persoană fizică, te poți retrage până pe {{data_limita_retragere}} (14 zile de la plată), fără să spui de ce. Ne scrii la {{email_contact}} sau ne trimiți formularul atașat. Îți returnăm plata în cel mult 14 zile, pe același card sau în același cont. [/DACĂ]
-[DACĂ nu plata_firma ȘI cerere_incepere] Ai cerut să începi cursul înainte de această dată. Dacă te retragi după ce au început sesiunile, păstrăm 219 de lei pentru fiecare sesiune live ținută până atunci și îți returnăm restul. [/DACĂ]
+[DACĂ nu plata_firma ȘI cerere_incepere] Ai cerut să începi cursul înainte de această dată. Dacă te retragi după ce au început sesiunile, păstrăm 219 lei pentru fiecare sesiune live ținută până atunci și îți returnăm restul. [/DACĂ]
 [DACĂ nu plata_firma ȘI plan_rate] Dacă te retragi în acest termen, a doua rată nu se mai încasează. [/DACĂ]
 [DACĂ plata_firma] Factura e pe firmă, așa că dreptul de retragere de 14 zile nu se aplică. Detaliile sunt în Termenii și condițiile atașate. [/DACĂ]
 Termenii pe care i-ai acceptat și formularul de retragere sunt atașați la acest e-mail.
@@ -1403,7 +1401,7 @@ Salut, {{prenume}},
 
 [DACĂ plata înainte de 24 ianuarie]Mai e o săptămână până la prima sesiune.[/DACĂ][DACĂ plata din 24 ianuarie încolo]Prima sesiune e marți, 2 februarie.[/DACĂ] Înainte de ea avem o singură treabă: Claude instalat și verificat. Durează puțin, iar dacă te blochezi, te ajutăm.
 
-1. Accepți invitația în contul Claude de curs, plătit de noi, pe care ai primit-o pe e-mail. Dacă ai deja un cont Claude pe aceeași adresă, alege să păstrezi ambele conturi, ca istoricul tău personal să rămână al tău. După curs decizi tu dacă îți faci abonamentul tău.
+1. Accepți invitația în contul Claude de curs, plătit de noi. [DACĂ plata înainte de 26 ianuarie] O primești pe e-mail pe 26 ianuarie. [/DACĂ] [DACĂ plata din 26 ianuarie încolo] Ai primit-o azi, pe e-mail. [/DACĂ] Dacă ai deja un cont Claude pe aceeași adresă, alege să păstrezi ambele conturi, ca istoricul tău personal să rămână al tău. După curs decizi tu dacă îți faci abonamentul tău.
 
 2. Urmărești ghidul video și instalezi Claude, pas cu pas. Ghidul e pe pagina de pregătire, la fel ca toate celelalte:
 
@@ -1436,7 +1434,7 @@ Intri de aici:
 {{link_zoom}}
 
 Ce să ai la îndemână:
-- Claude deschis, cu contul tău Pro;
+- Claude deschis, în contul de curs primit de la noi;
 - trei sarcini din munca ta pe care le faci des, scrise pe o foaie sau într-un document. Prima temă e un asistent care te cunoaște, testat chiar pe ele;
 - dacă poți, un laptop sau un calculator, nu telefonul. O să vrei să încerci în timp ce ne urmărești pe ecran.
 
@@ -1473,7 +1471,7 @@ Răspunsurile le citim amândoi și schimbăm sesiunile următoare în funcție 
 
 Dacă ai rămas în urmă cu o temă, nu-i nimic. Spune-mi unde te-ai blocat și găsim o variantă mai mică, pe care s-o termini până joi.
 
-Și ca să fie spus: dacă ceva nu merge, spune-mi acum. Prefer să aflu azi și să reparăm, decât în martie.
+Și încă ceva: dacă ceva nu merge, spune-mi acum. Prefer să aflu azi și să reparăm, decât în martie.
 
 Înregistrările și temele sunt, ca de obicei, aici:
 
@@ -1493,15 +1491,15 @@ Răspunde-mi direct la e-mailul ăsta. Îți răspund în aceeași zi.
 - **Transfer buyers:** whoever paid the first instalment by transfer gets the second pro forma attached and the payment details from P1 instead of the card link.
 - **[DE CONFIRMAT]:** whether instalments are charged automatically to the saved card (variant A) or paid by the student through a link (variant B). Keep one variant and delete the other.
 - **Subject:**
-  - A doua și ultima rată, pe {{data_rata}}
+  - A doua și ultima rată, pe {{data_rata_2}}
 - **Preview:**
   - variant A: 1.095 de lei, de pe cardul folosit la înscriere. Nu trebuie să faci nimic.
-  - variant B: 1.095 de lei, cu linkul din e-mail, până pe {{data_rata}}.
+  - variant B: 1.095 de lei, cu linkul din e-mail, până pe {{data_rata_2}}.
 
 ```text
 Salut, {{prenume}},
 
-Îți scriu ca să nu te ia prin surprindere: pe {{data_rata}} urmează a doua și ultima rată pentru AI la lucru, de 1.095 de lei.
+Îți scriu ca să nu te ia prin surprindere: pe {{data_rata_2}} urmează a doua și ultima rată pentru AI la lucru, de 1.095 de lei.
 
 [VARIANTA A, plată automată]
 Suma se debitează automat de pe cardul cu care ai plătit la înscriere. Nu trebuie să faci nimic. Dacă între timp ți-ai schimbat cardul sau vrei să plătești de pe altul, îl actualizezi aici:
@@ -1510,7 +1508,7 @@ Suma se debitează automat de pe cardul cu care ai plătit la înscriere. Nu tre
 [/VARIANTA A]
 
 [VARIANTA B, plată prin link]
-O plătești aici, oricând până pe {{data_rata}}:
+O plătești aici, oricând până pe {{data_rata_2}}:
 
 {{link_plata_rata}}
 [/VARIANTA B]
@@ -1534,19 +1532,19 @@ Dacă ai o problemă cu plata sau ai nevoie de câteva zile în plus, răspunde-
 | A3 | Day 5 (window: day 4) | Ce face un agent cât îți bei tu cafeaua |
 | A4 | Day 7 (not sent during the window) | Cum arată o săptămână din curs (și cât timp îți ia) |
 | A5 | Day 9 (window: day 6, lawyers and accountants only) | Pot să-i dau AI-ului documentele clienților? |
-| A6 | Day 11 (not sent during the window) | Povestea lui Singularity |
+| A6 | Day 11 (not sent during the window) | Cine suntem și ce te învață fiecare |
 | A7 | Day 13, only while enrollment is open | Grupa din februarie: preț, rate și factură pe firmă |
 | A8 | Day 15, only while enrollment is open | Ce te oprește? |
 | H1 | Tue 29 Dec 2026, 10:00 (A1–A8 paused 23 Dec – 3 Jan) | O sarcină din plan pentru zilele dintre sărbători |
 | B1 | Thu 7 Jan 2027, 09:00 | Prima sesiune e marți, 2 februarie |
 | B2 | Tue 12 Jan, 09:00 | Ce poate construi un [meserie] în 5 săptămâni (one subject per profession) |
 | B3 | Fri 15 Jan, 09:00 | Ce facem în cele cinci săptămâni |
-| B4 | Wed 20 Jan, 09:00 | Șase întrebări de pus înainte să te înscrii |
+| B4 | Wed 20 Jan, 09:00 | Întrebări de pus înainte să te înscrii, cu răspunsuri scurte |
 | B5 | Mon 25 Jan, 09:00, only if ≤ 8 seats and true | Mai sunt {{locuri_ramase}} locuri în grupa din februarie |
 | B5-alt | Mon 25 Jan, 09:00, otherwise | Cum arată prima sesiune, marți, 2 februarie |
 | B6 | Thu 28 Jan, 09:00 | Înscrierile se închid duminică seara |
 | B7 | Sun 31 Jan, 09:00 | Ultima zi de înscriere |
-| B7b | Sun 31 Jan, 19:00, optional, to non-openers or non-clickers of B7 | Mai sunt câteva ore |
+| B7b | Sun 31 Jan, 19:00, optional, to non-openers or non-clickers of B7 | Înscrierile se închid azi, la 23:59 |
 | B8 | Mon 1 Feb, 10:00 | Înscrierile s-au închis. Ce urmează |
 | C1 | 1 h after checkout started without payment | Ți-a rămas înscrierea neterminată |
 | C2 | 24 h after | Te pot ajuta cu ceva înainte să te hotărăști? |
@@ -1557,7 +1555,7 @@ Dacă ai o problemă cu plata sau ai nevoie de câteva zile în plus, răspunde-
 | D2 | Mon 25 Jan 09:00 (later buyers: 1 h after D1) | Pregătim totul pentru prima sesiune |
 | D3 | Mon 1 Feb, 10:00 | Mâine la 19:00 începem |
 | D4 | Wed 10 Feb, 10:00 (after session 3) | Ce ți-a folosit până acum? |
-| D-rate | 3 days before instalment 2 (the last one) | A doua și ultima rată, pe {{data_rata}} |
+| D-rate | 3 days before instalment 2 (the last one) | A doua și ultima rată, pe {{data_rata_2}} |
 
 # What to configure in the email tool
 
@@ -1575,7 +1573,7 @@ Dacă ai o problemă cu plata sau ai nevoie de câteva zile în plus, răspunde-
 
 - `{{link_plan}}` = `plan.html?p={{meserie}}`
 - `{{link_programa}}` = `index.html?pentru={{meserie}}#program`, the syllabus on the landing page. Used in A2–A6, B1, B2 and B3.
-- `{{link_inscriere}}` = `inscriere.html`, carrying the email tool's contact token so the server can prefill the checkout (never the raw email in the URL). Used in A7, B3, B4, B5, B5-alt, B6, B7, B7b, C1–C3, P1 and P2. In C1–C3 it reopens the checkout with the saved details.
+- `{{link_inscriere}}` = `inscriere.html`, carrying the email tool's contact token so the server can prefill the checkout (never the raw email in the URL). Used in A7, B4, B5, B5-alt, B6, B7, B7b, C1–C3, P1 and P2. In C1–C3 it reopens the checkout with the saved details.
 - `{{link_firma}}`: the company pack
 - `{{link_apel}}`: the 15-minute booking page
 - New tags for D emails: `{{link_pregatire}}` (onboarding page with the calendar, video guide, group, recordings), `{{link_zoom}}`, `{{link_plata_rata}}`

@@ -11,7 +11,7 @@
       "title": "Firul de 40 de e-mailuri pe care trebuie să-l închizi",
       "pain": "Citești de la coadă la cap un fir din Outlook cu șase oameni în CC ca să afli ce s-a decis și ce se așteaptă de la tine.",
       "give": "Firul copiat din Outlook, cu numele înlocuite cu roluri: Furnizor, Șef departament, Coleg vânzări.",
-      "get": "Ce s-a decis în 5 rânduri, poziția fiecăruia, ce e încă deschis și un răspuns de sub 150 de cuvinte.",
+      "get": "Ce s-a decis în 5 rânduri, poziția fiecăruia, ce e încă deschis și un răspuns de cel mult 150 de cuvinte.",
       "prompt": "Ești asistentul meu de birou și mă ajuți să închid un fir lung de e-mailuri. Mai jos e firul copiat din Outlook, de la cel mai vechi la cel mai nou mesaj; numele sunt înlocuite cu roluri (Furnizor, Șef departament, Coleg vânzări). Vreau, în ordinea asta:\n1) ce s-a decis deja, în maximum 5 rânduri;\n2) un tabel Persoană | Ce cere sau propune | Data ultimului mesaj;\n3) întrebările rămase deschise și cine trebuie să răspundă la fiecare;\n4) o ciornă de răspuns din partea mea, sub 150 de cuvinte, care propune o decizie: [ce vreau să obțin].\nNu inventa sume, termene sau angajamente care nu apar în text. Dacă două mesaje se contrazic, spune-mi explicit. Marchează cu „DE VERIFICAT” tot ce ai dedus, nu citit.\n\nFirul:\n[lipește aici firul]",
       "check": "Recitește ultimele 2–3 mesaje din fir și verifică fiecare sumă, dată și „am stabilit că” din ciornă față de textul original.",
       "saves": "Estimare: 20–30 de minute la fiecare fir",
@@ -30,7 +30,7 @@
       "course": "La curs, felul în care scrii minuta devine o rețetă, aceeași după fiecare ședință."
     },
     {
-      "title": "Raportul săptămânal pe care îl asamblezi de mână",
+      "title": "Raportul săptămânal pe care îl faci de mână",
       "pain": "Lunea dimineața aduni cifre din trei fișiere Excel și din e-mailurile echipei, apoi rescrii același text cu alte numere.",
       "give": "Raportul de săptămâna trecută, cifrele de acum copiate din Excel și 3–4 notițe despre ce s-a întâmplat.",
       "get": "Raportul în structura ta obișnuită, cu diferențele față de săptămâna trecută și ce trebuie să afle șeful.",

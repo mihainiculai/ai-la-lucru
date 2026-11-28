@@ -53,7 +53,7 @@
     },
     {
       "title": "Cercetare juridică fără practică judiciară inventată",
-      "pain": "În noiembrie 2026, CEDO a interzis doi ani unui avocat român să mai reprezinte pe cineva acolo, pentru citări inventate de AI.",
+      "pain": "În noiembrie 2026, CEDO i-a interzis unui avocat român, pentru doi ani, să mai reprezinte clienți acolo: citase jurisprudență inventată de AI.",
       "give": "Problema de drept, în două-trei fraze, fără fapte care identifică clientul",
       "get": "Argumente pro și contra, acte normative de verificat și cuvinte-cheie pentru ReJust, ROLII și Sintact",
       "prompt": "Ești avocat și mă ajuți să pregătesc o cercetare în dreptul român, nu să o înlocuiești. Problema: [problema de drept, fără nume și fără număr de dosar]. Dă-mi:\n1. Argumentele pentru și contra, fiecare într-o frază.\n2. Actele normative care ar putea fi relevante, cu articolul doar dacă ești sigur; altfel scrie „ARTICOL DE IDENTIFICAT”.\n3. 5–8 combinații de cuvinte-cheie pentru căutare pe ReJust, ROLII și în bazele de jurisprudență.\n4. Ce să verific: dacă ICCJ a pronunțat pe tema asta o decizie RIL sau o hotărâre prealabilă.\nNu cita decizii, numere de dosar sau autori. Dacă îți amintești o decizie, descrie-o ca „DE CĂUTAT” și spune cât de sigur ești. Semnalează orice modificare legislativă recentă pe care nu o poți confirma.",

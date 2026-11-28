@@ -8,7 +8,7 @@
   },
   "tasks": [
     {
-      "title": "Aceleași întrebări de la clienți, răspunse o singură dată",
+      "title": "Aceleași întrebări de la clienți, un răspuns scris o dată",
       "pain": "„Unde e comanda?”, „Cât durează livrarea?”, „Pot returna?”: răspunzi seara, pe WhatsApp, la aceleași întrebări, de mână.",
       "give": "30–50 de mesaje recente de la clienți, fără nume și telefoane, plus regulile tale de livrare, retur și plată",
       "get": "Întrebările care se repetă, numărate, un răspuns în vocea firmei pentru fiecare și ce rămâne la tine",
@@ -20,14 +20,14 @@
     },
     {
       "title": "Oferta personalizată din cererea clientului",
-      "pain": "Fiecare cerere vine altfel, pe e-mail sau WhatsApp, iar o ofertă bine scrisă îți ia o seară, deci clientul o primește după o săptămână.",
+      "pain": "Fiecare cerere vine altfel, pe e-mail sau WhatsApp, iar o ofertă bine scrisă îți ia o seară, așa că o amâni și clientul o primește după o săptămână.",
       "give": "Cererea clientului fără nume, lista ta de prețuri, condițiile obișnuite și dacă ești plătitor de TVA",
       "get": "Întrebările de pus clientului și o ofertă structurată, cu prețurile tale, gata de corectat",
       "prompt": "Ești omul de vânzări cu experiență al unei firme din România care face [domeniul tău]. Ai mai jos cererea unui client, lista mea de prețuri și condițiile mele standard.\n\nCererea: [lipește mesajul, cu Client A în loc de nume]\nPrețuri: [produs sau serviciu, unitate, preț fără TVA]\nCondiții: [avans, termen de livrare, garanție, valabilitatea ofertei]\nTVA: [plătitor de TVA, cu cota de … % / neplătitor de TVA]\n\nÎntâi scrie întrebările pe care trebuie să i le pun clientului ca să ofertez corect. Apoi scrie oferta: un paragraf de introducere, un tabel cu poziție, cantitate, preț unitar, total fără TVA, TVA și total cu TVA, apoi condițiile.\n\nFolosește doar prețurile și condițiile mele; unde lipsesc, scrie „DE COMPLETAT”. Calculează TVA doar cu cota de mai sus; dacă nu e completată, lasă coloana goală. Marchează clar orice presupunere despre cantități sau dimensiuni.",
       "check": "Verifică fiecare preț și cantitate față de lista ta, refă adunările din tabel și întreabă-te dacă poți ține termenul de livrare.",
       "saves": "Estimare: cam o oră la o ofertă mai complicată",
       "lesson": 3,
-      "course": "La curs, felul tău de a oferta devine o rețetă: prețurile și condițiile le dai o dată, nu la fiecare cerere."
+      "course": "La curs, felul în care faci oferte devine o rețetă: prețurile și condițiile le dai o dată, nu la fiecare cerere."
     },
     {
       "title": "Facturile neîncasate și mesajele de reamintire",

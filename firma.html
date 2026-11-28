@@ -4,6 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Cursul, plătit de firmă | AI la lucru</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1B4651">
+<!-- At deploy: make og:image and og:url absolute (https://<domain>/og.png) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ro_RO">
+<meta property="og:site_name" content="AI la lucru">
+<meta property="og:title" content="Cursul, plătit de firmă">
+<meta property="og:description" content="Cum convingi firma să plătească „AI la lucru”: un e-mail gata scris pentru șef, proformă, factură pe firmă și preț special pentru echipe.">
+<meta property="og:image" content="og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Cum convingi firma să plătească „AI la lucru”: un e-mail gata scris pentru șef, proformă, factură pe firmă și preț special pentru echipe.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,11 +128,11 @@
           <div><dt>Plată</dt><dd>Prin transfer, pe bază de proformă, sau cu cardul firmei</dd></div>
           <div><dt>În rate</dt><dd>2 × 1.095 de lei, cu factură pentru fiecare rată</dd></div>
           <div><dt>Factură</dt><dd>Pe firmă, pe cabinet sau pe SCA (cu CUI sau CIF), transmisă prin e‑Factura</dd></div>
-          <div><dt>Pentru echipe</dt><dd>2–5 colegi: preț special, stabilit împreună</dd></div>
-          <div><dt>La final</dt><dd>Certificat de absolvire AI la lucru, dacă predai proiectul</dd></div>
+          <div><dt>Pentru echipe</dt><dd>2–5 locuri: preț special, stabilit împreună</dd></div>
+          <div><dt>La final</dt><dd>Certificatul AI la lucru, dacă predai proiectul</dd></div>
           <div><dt>Inclus</dt><dd>Abonamentul Claude pentru 2 luni și un mediu de exersare, cu documente de test</dd></div>
         </dl>
-        <p class="note">La firmele plătitoare de impozit pe profit, cursul intră de regulă la cheltuielile deductibile cu pregătirea profesională a angajaților. Pentru angajat nu e venit impozabil, dacă formarea are legătură cu postul lui. Microîntreprinderile plătesc impozit pe venituri, așa că deductibilitatea nu contează la ele. Verifică oricum cu contabilul firmei.</p>
+        <p class="note">La firmele plătitoare de impozit pe profit, cursul intră de regulă la cheltuielile deductibile cu pregătirea profesională a angajaților. De regulă, pentru angajat nu e venit impozabil, dacă formarea are legătură cu postul lui. Microîntreprinderile plătesc impozit pe venituri, așa că deductibilitatea nu contează la ele. Verifică oricum cu contabilul firmei.</p>
       </div>
     </div>
   </section>
@@ -126,7 +140,7 @@
   <section class="section" data-theme="white" aria-labelledby="proTitle">
     <div class="narrow">
       <form class="card pad pro" id="proforma" novalidate>
-        <div class="stack" style="--gap: var(--sp-1)"><h2 class="h3" id="proTitle">Cere proforma</h2><p class="muted small">Pentru un loc, o primești imediat pe e‑mail și îți păstrăm locul 3 zile lucrătoare. Pentru 2 sau mai mulți colegi îți scriem întâi cu oferta pentru echipă.</p></div>
+        <div class="stack" style="--gap: var(--sp-1)"><h2 class="h3" id="proTitle">Cere proforma</h2><p class="muted small">Pentru un loc, o primești pe e‑mail în cel mult o zi lucrătoare, iar locul ți-l păstrăm 3 zile lucrătoare. Pentru 2–5 locuri îți scriem întâi cu oferta pentru echipă.</p></div>
         <div class="row2">
           <div class="field"><label for="pCui">CUI / CIF <span class="muted" style="font-weight:500">(firmă, cabinet sau SCA, fără RO)</span></label><input class="input" id="pCui" inputmode="numeric" placeholder="12345678" required aria-describedby="pCui-err"><span class="err" id="pCui-err" aria-live="polite"></span></div>
           <div class="field"><label for="pSeats">Câte locuri</label><select class="input" id="pSeats"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
@@ -160,14 +174,14 @@
   const fields = { boss: $('#fBoss'), proc: $('#fProc'), name: $('#fName') };
   const kind = $('#fKind');
   if (lead.prof === 'avocat' || lead.prof === 'contabil') kind.value = lead.prof;
-  const DATA_LINE = { firma: 'reguli clare despre ce date ale firmei pot fi folosite cu AI și ce nu', avocat: 'reguli de lucru cu AI care respectă secretul profesional: ce nu iese niciodată din cabinet și cum anonimizăm actele', contabil: 'reguli pentru datele clienților (CNP, IBAN, salarii) când lucrăm cu AI, cu anonimizare și contul setat să nu folosească datele la antrenare' };
+  const DATA_LINE = { firma: 'reguli clare despre ce date ale firmei pot fi folosite cu AI și ce nu', avocat: 'reguli de lucru cu AI care respectă secretul profesional: ce nu iese niciodată din cabinet și cum anonimizăm actele', contabil: 'reguli pentru datele clienților (CNP, IBAN, salarii) când lucrăm cu AI: anonimizare și cont setat să nu folosească datele la antrenare' };
   if (lead.name) fields.name.value = lead.name;
   const parts = v => {
     const boss = v.boss || '[doamnă / domnule …]', proc = v.proc || '[numele procesului]', name = v.name || '[numele tău]';
     return [
       ['Subiect: Cerere de aprobare pentru un curs de AI\n\nBună ziua, '], [boss, !!v.boss],
-      [',\n\nAș vrea să particip la „AI la lucru”, un curs live de 5 săptămâni despre folosirea inteligenței artificiale în munca de zi cu zi. Sesiunile au loc marțea și joia, între 19:00 și 20:30, după program, din 2 februarie până pe 4 martie. Cursul e ținut de Ștefan Uifalean și Mihai Niculai, ingineri în inteligență artificială la Adobe.\n\nCe ar câștiga echipa:\n- un proiect final construit pe un proces real ' + ({ firma: 'din firmă', avocat: 'din cabinet', contabil: 'din birou' })[kind.value] + ': '], [proc, !!v.proc],
-      [';\n- ' + DATA_LINE[kind.value] + ';\n- automatizări pe care le pot folosi și colegii;\n- un certificat de absolvire.\n\nCostul este de 2.190 de lei cu TVA (1.809,92 lei + TVA), cu factură pe firmă. Se poate plăti integral sau în 2 rate de 1.095 de lei, prin transfer pe bază de proformă sau cu cardul firmei. Abonamentul Claude pentru 2 luni e inclus în preț. Înscrierile se închid pe 31 ianuarie.\n\nDetalii: ' + new URL('index.html', location.href).href + '\n\nMulțumesc,\n'], [name, !!v.name]
+      [',\n\nAș vrea să particip la „AI la lucru”, un curs live de 5 săptămâni despre folosirea inteligenței artificiale în munca de zi cu zi. Sesiunile au loc marțea și joia, între 19:00 și 20:30, după program, din 2 februarie până la 4 martie. Cursul este susținut de Ștefan Uifalean și Mihai Niculai, ingineri în inteligență artificială la Adobe.\n\nCe ar câștiga echipa:\n- un proiect final construit pe un proces real ' + ({ firma: 'din firmă', avocat: 'din cabinet', contabil: 'din birou' })[kind.value] + ': '], [proc, !!v.proc],
+      [';\n- ' + DATA_LINE[kind.value] + ';\n- automatizări pe care le pot folosi și colegii;\n- certificatul AI la lucru.\n\nCostul este de 2.190 de lei cu TVA (1.809,92 lei + TVA), cu factură pe firmă. Se poate plăti integral sau în 2 rate de 1.095 de lei, prin transfer pe bază de proformă sau cu cardul firmei. Abonamentul Claude pentru 2 luni este inclus în preț. Înscrierile se închid pe 31 ianuarie, așa că v-aș ruga să-mi spuneți până atunci dacă firma poate acoperi costul.\n\nDetalii: ' + new URL('index.html', location.href).href + '\n\nMulțumesc,\n'], [name, !!v.name]
     ];
   };
   function render() {
@@ -197,7 +211,7 @@
     e.preventDefault();
     let first = null;
     const chk = (id, ok, msg) => { $('#' + id + '-err').textContent = ok ? '' : msg; $('#' + id).setAttribute('aria-invalid', ok ? 'false' : 'true'); if (!ok && !first) first = $('#' + id); };
-    chk('pCui', /^\s*(RO)?\s*\d{2,10}\s*$/i.test($('#pCui').value), 'Scrie un CUI sau CIF valid, de 2–10 cifre.');
+    chk('pCui', F.cuiOk($('#pCui').value), $('#pCui').value.trim() ? 'CUI-ul nu pare corect. Verifică cifrele.' : 'Scrie CUI-ul sau CIF-ul firmei.');
     chk('pFirm', $('#pFirm').value.trim().length > 1, 'Scrie denumirea firmei sau a cabinetului.');
     chk('pEmail', F.emailOk($('#pEmail').value), 'Scrie o adresă de e‑mail validă.');
     if (first) { first.focus(); return; }

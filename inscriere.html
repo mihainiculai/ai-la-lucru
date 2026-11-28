@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>Înscriere: grupa din februarie | AI la lucru</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#1B4651">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,6 +72,8 @@
 .step-inner { display: flex; flex-direction: column; gap: var(--sp-4); min-height: 0; overflow: hidden; }
 .step-block.open .step-body { grid-template-rows: 1fr; }
 .step-block.open .step-inner { padding-top: var(--sp-4); }
+.step-inner { transition: padding-top var(--d-panel) var(--ease-standard); }
+.step-block.done .step-sum:not(:empty), .step-block.done .step-edit { animation: show-in var(--d-panel) var(--ease-decelerate) both; }
 .step-block.open.settled .step-inner { overflow: visible; }
 .step-next { align-self: stretch; }
 @media (min-width: 600px) { .step-next { align-self: flex-start; min-width: 200px; } }
@@ -81,6 +87,7 @@
   .sum { padding: var(--sp-8); }
   .step-block { padding: var(--sp-6) var(--sp-8); }
 }
+#terms-links .link, .secure .link { display: inline-block; padding-block: var(--sp-1); }
 </style>
 </head>
 <body>
@@ -138,7 +145,7 @@
             <div class="field"><label for="addr">Adresa</label><input class="input" id="addr" name="addr" autocapitalize="words" enterkeyhint="next" autocomplete="street-address" required aria-describedby="addr-err"><span class="err" id="addr-err"></span></div>
             <div class="row2">
               <div class="field"><label for="city">Localitatea</label><input class="input" id="city" name="city" autocapitalize="words" enterkeyhint="next" autocomplete="address-level2" required aria-describedby="city-err"><span class="err" id="city-err"></span></div>
-              <div class="field"><label for="county">Județul</label><input class="input" id="county" name="county" autocapitalize="words" enterkeyhint="next" autocomplete="address-level1" required aria-describedby="county-err"><span class="err" id="county-err"></span></div>
+              <div class="field"><label for="county">Județul / sectorul</label><input class="input" id="county" name="county" autocapitalize="words" enterkeyhint="next" autocomplete="address-level1" required aria-describedby="county-err"><span class="err" id="county-err"></span></div>
             </div>
           </div>
           <div class="firm-fields" id="firmFields" hidden>
@@ -149,7 +156,7 @@
             <span class="err" id="cui-err"></span>
             <div class="field"><label for="firm">Denumirea firmei sau a cabinetului</label><input class="input" id="firm" name="firm" autocapitalize="words" enterkeyhint="next" autocomplete="organization" aria-describedby="firm-err"><span class="err" id="firm-err"></span></div>
             <div class="field"><label for="faddr">Sediul social</label><input class="input" id="faddr" name="faddr" autocapitalize="words" enterkeyhint="next" aria-describedby="faddr-err"><span class="err" id="faddr-err"></span></div>
-            <p class="muted tiny">Firmele pot plăti și prin transfer bancar: îți trimitem proforma pe e‑mail. Ai nevoie de aprobarea șefului? <a class="link" href="firma.html">Pachetul pentru firmă</a> are tot ce trebuie.</p>
+            <p class="muted tiny">Firmele pot plăti și prin transfer bancar: îți trimitem proforma pe e‑mail. Ai nevoie de aprobarea șefului? În <a class="link" href="firma.html">Pachetul pentru firmă</a> găsești un e‑mail gata scris.</p>
           </div>
             <button class="btn step-next" type="button" data-next="2">Continuă</button>
           </div></div>
@@ -160,11 +167,11 @@
           <div class="step-body"><div class="step-inner">
           <div class="choices" role="radiogroup" aria-labelledby="h-pay">
             <label class="choice"><input type="radio" name="method" value="card" checked><span class="dot" aria-hidden="true"></span><span><b>Card</b><small>Visa, Mastercard, Apple Pay sau Google Pay, pe pagina securizată Stripe</small></span></label>
-            <label class="choice"><input type="radio" name="method" value="transfer"><span class="dot" aria-hidden="true"></span><span><b>Transfer bancar</b><small>Îți trimitem proforma pe e‑mail și îți păstrăm locul 3 zile lucrătoare, cel mult până pe 31 ianuarie.</small></span></label>
+            <label class="choice"><input type="radio" name="method" value="transfer"><span class="dot" aria-hidden="true"></span><span><b>Transfer bancar</b><small>Îți trimitem proforma pe e‑mail și îți păstrăm locul 3 zile lucrătoare, dar nu mai târziu de 31 ianuarie.</small></span></label>
           </div>
-          <label class="tick"><input type="checkbox" id="terms" name="terms" required aria-describedby="terms-err terms-links"><span>Am citit și accept termenii și condițiile și am luat la cunoștință informațiile despre dreptul de retragere.</span></label>
+          <label class="tick"><input type="checkbox" id="terms" name="terms" required aria-describedby="terms-err terms-links"><span>Accept termenii și condițiile și confirm că am citit informațiile despre dreptul de retragere.</span></label>
           <p class="tiny muted" id="terms-links" style="margin-top: calc(-1 * var(--sp-2)); padding-left: calc(20px + var(--sp-3))"><a class="link" href="#" data-stub="Prototip: aici se deschid Termenii și condițiile.">Termenii și condițiile</a> · <a class="link" href="#" data-stub="Prototip: aici se deschide pagina despre dreptul de retragere.">Dreptul de retragere</a></p>
-          <label class="tick" id="earlyTick" hidden><input type="checkbox" id="early" name="early" aria-describedby="early-err"><span>Vreau să încep cursul înainte să expire termenul de retragere de 14 zile. Înțeleg că, dacă mă retrag după prima sesiune, plătesc sesiunile ținute până atunci, câte 219 de lei pe sesiune.</span></label>
+          <label class="tick" id="earlyTick" hidden><input type="checkbox" id="early" name="early" aria-describedby="early-err"><span>Vreau să încep cursul înainte să expire termenul de retragere de 14 zile. Înțeleg că, dacă mă retrag după prima sesiune, plătesc sesiunile ținute până atunci, câte 219 lei pe sesiune.</span></label>
           <span class="err" id="early-err"></span>
           <span class="err" id="terms-err"></span>
           <div class="pay-box">
@@ -187,10 +194,10 @@
           <ul class="checks small">
             <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>10 sesiuni live, marțea și joia, 19:00–20:30</span></li>
             <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>2 februarie – 4 martie 2027</span></li>
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Feedback scris la fiecare temă și certificat de absolvire la final</span></li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Feedback scris la fiecare temă și certificatul AI la lucru la final</span></li>
             <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Abonamentul Claude inclus, 2 luni</span></li>
             <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Ne scrii direct, din ziua în care te înscrii</span></li>
-            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Înregistrările, 6 luni</span></li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Acces la înregistrări timp de 6 luni</span></li>
           </ul>
           <div class="rows">
             <div><span id="rowLabel">Curs, plată integrală</span><span id="rowPrice">2.190 lei</span></div>
@@ -229,7 +236,7 @@
   if (q.get('factura') === 'firma' || (lead.answers && lead.answers.plata === 'firma')) form.who.value = 'firma';
 
   $('#refundLine').textContent = C.refund;
-  if (C.seatsLeft != null) $('#seatsNote').textContent = `Mai sunt ${C.seatsLeft} locuri din ${C.seatsTotal}.`;
+  if (C.seatsLeft != null) $('#seatsNote').textContent = `${C.seatsLeft === 1 ? 'A mai rămas un singur loc' : 'Mai sunt ' + C.seatsLeft + ' locuri'} din ${C.seatsTotal}.`;
   if (!F.enrollOpen()) {
     $('#closeLine').textContent = 'Înscrierile pentru grupa din februarie s-au închis. Scrie-ne și îți spunem când deschidem grupa următoare.';
   }
@@ -263,7 +270,7 @@
     if (rate) {
       const d0 = new Date(now), d2 = new Date(d0.getFullYear(), d0.getMonth() + 1, 1); d2.setDate(Math.min(d0.getDate(), new Date(d2.getFullYear(), d2.getMonth() + 1, 0).getDate()));
       const when = d2.toLocaleDateString('ro-RO', { day: 'numeric', month: 'long' });
-      rn.textContent = transfer ? `Acum primești proforma pentru prima rată, ${F.lei(C.rate)}. Pe a doua ți-o trimitem pe ${when}. Total: ${F.lei(C.price)}.` : `Azi plătești ${F.lei(C.rate)}. A doua rată, ${F.lei(C.rate)}, se debitează automat de pe același card pe ${when}. Total: ${F.lei(C.price)}, fără cost în plus.`;
+      rn.textContent = transfer ? `Acum primești proforma pentru prima rată, ${F.lei(C.rate)}. Pe a doua ți-o trimitem pe ${when}. Total: ${F.lei(C.price)}.` : `Azi plătești ${F.lei(C.rate)}. A doua rată, ${F.lei(C.rate)}, se debitează automat de pe același card pe ${when}; te anunțăm cu 3 zile înainte. Total: ${F.lei(C.price)}.`;
     }
   }
   form.addEventListener('change', () => { sync(); syncLegal(); }); sync(); syncLegal();
@@ -278,6 +285,10 @@
   // Abandoned-checkout capture: once we have a valid e‑mail, the reminder (and, with consent, the newsletter) can start
   const capture = () => { if (!F.emailOk($('#email').value)) return; F.store.set('checkout', { email: $('#email').value.trim(), name: $('#name').value.trim(), marketing: $('#marketing').checked, at: Date.now() }); F.track('checkout_email', { marketing: $('#marketing').checked }); };
   $('#email').addEventListener('blur', capture);
+  { const prev = F.store.get('checkout') || {}, lead = F.store.get('lead') || {};
+    if (!$('#email').value) $('#email').value = prev.email || lead.email || '';
+    if (!$('#name').value && prev.name) $('#name').value = prev.name;
+    if (prev.marketing || lead.marketing) $('#marketing').checked = true; }
 
   // One step open at a time
   const steps = $$('.step-block');
@@ -289,6 +300,8 @@
     $('#sum2').textContent = PLAN_LABEL[form.plan.value];
     $('#sum3').textContent = form.who.value === 'firma' ? join(v('firm') && 'Pe firmă: ' + v('firm'), v('cui') && 'CUI ' + v('cui')) : join(v('name') && 'Pe ' + v('name'), v('city'));
   }
+  // screen readers hear each step's state and its summary
+  steps.forEach((s, k) => { const h = s.querySelector('h2'); const sp = document.createElement('span'); sp.className = 'sr-only st'; h.appendChild(sp); const sum = s.querySelector('.step-sum'); if (sum && sum.id) h.setAttribute('aria-describedby', sum.id); });
   function go(i, focus) {
     reached = Math.max(reached, i); summarize();
     steps.forEach((s, k) => {
@@ -297,6 +310,7 @@
       s.classList.toggle('done', !open && k < reached);
       s.classList.toggle('todo', !open && k > reached);
       s.querySelector('.step-body').inert = !open;
+      const st = s.querySelector('h2 .st'); if (st) st.textContent = open ? ', pasul curent' : k < reached ? ', completat' : ', urmează';
     });
     const s = steps[i];
     // scroll only once the step has finished opening, so the smooth scroll doesn't chase moving heights
@@ -323,14 +337,14 @@
   // CUI lookup is a stub (needs ANAF's public API behind a small server)
   $('#cuiFill').addEventListener('click', () => {
     const v = $('#cui').value.replace(/\D/g, '');
-    if (v.length < 2 || v.length > 10) { setErr('cui', 'Scrie un CUI valid, de 2–10 cifre.'); $('#cui').focus(); return; }
+    if (!F.cuiOk(v)) { setErr('cui', 'CUI-ul nu pare corect. Verifică cifrele.'); $('#cui').focus(); return; }
     setErr('cui', '');
     F.toast('Prototip: aici completăm automat datele firmei din ANAF.');
     F.track('cui_lookup_stub');
   });
 
   function setErr(id, msg) { const el = $('#' + id), e = $('#' + id + '-err'); if (e) e.textContent = msg; if (el) el.setAttribute('aria-invalid', msg ? 'true' : 'false'); return !msg; }
-  const MSG = { email: 'Scrie o adresă de e‑mail validă.', name: 'Scrie numele și prenumele.', addr: 'Scrie adresa, ca s-o trecem pe factură.', city: 'Scrie localitatea.', county: 'Scrie județul.', cui: 'Scrie CUI-ul firmei.', firm: 'Scrie denumirea firmei.', faddr: 'Scrie sediul social.' };
+  const MSG = { email: 'Scrie o adresă de e‑mail validă.', name: 'Scrie numele și prenumele.', addr: 'Scrie adresa, ca s-o trecem pe factură.', city: 'Scrie localitatea.', county: 'Scrie județul sau sectorul.', cui: 'Scrie CUI-ul firmei.', firm: 'Scrie denumirea firmei.', faddr: 'Scrie sediul social.' };
   // returns the first invalid field of step k (0-based), or null
   function firstBad(k) {
     let first = null;
@@ -340,10 +354,10 @@
       check('name', $('#name').value.trim().length > 2);
       if ($('#whatsapp').checked && $('#phone').value.replace(/[^0-9]/g, '').length < 9) { setErr('phone', 'Pentru mementouri pe WhatsApp, scrie numărul de telefon.'); if (!first) first = $('#phone'); } else setErr('phone', '');
     }
-    if (k === 2) ['addr', 'city', 'county', 'cui', 'firm', 'faddr'].forEach(id => { const el = $('#' + id); if (el.required) check(id, el.value.trim().length > 1); else setErr(id, ''); });
+    if (k === 2) ['addr', 'city', 'county', 'cui', 'firm', 'faddr'].forEach(id => { const el = $('#' + id); if (!el.required) { setErr(id, ''); return; } if (id === 'cui') { const ok = F.cuiOk(el.value); setErr(id, ok ? '' : el.value.trim() ? 'CUI-ul nu pare corect. Verifică cifrele.' : MSG.cui); if (!ok && !first) first = el; return; } check(id, el.value.trim().length > 1); });
     if (k === 3) {
       if (earlyRequired() && !$('#early').checked) { $('#early-err').textContent = 'Cursul începe în mai puțin de 14 zile, așa că trebuie să bifezi căsuța de mai sus.'; if (!first) first = $('#early'); } else $('#early-err').textContent = '';
-      const t = $('#terms').checked; $('#terms-err').textContent = t ? '' : 'Ca să continui, bifează că accepți termenii.'; if (!t && !first) first = $('#terms');
+      const t = $('#terms').checked; $('#terms-err').textContent = t ? '' : 'Bifează căsuța de mai sus ca să accepți termenii și condițiile.'; if (!t && !first) first = $('#terms');
     }
     return first;
   }
@@ -379,6 +393,7 @@
     if (!validate()) { F.track('checkout_invalid'); return; }
     const btn = $('#payBtn'); btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Se procesează…';
     const order = Object.fromEntries(new FormData(form)); delete order.terms; if (!$('#whatsapp').checked) delete order.phone; order.marketing = $('#marketing').checked;
+    (order.who === 'firma' ? ['addr', 'city', 'county'] : ['cui', 'firm', 'faddr']).forEach(k => delete order[k]);
     order.at = Date.now();
     F.store.set('order', order);
     F.track(order.method === 'transfer' ? 'proforma_requested' : 'purchase', { plan: order.plan, who: order.who, value: order.plan === 'rate' ? C.rate : C.price, currency: 'RON' });

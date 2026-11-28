@@ -18,13 +18,13 @@ window.DEMOS = {
     lie: {
       parts: ['Pentru o acțiune în pretenții, ', { bad: 'termenul general de prescripție este de 5 ani', why: 0 }, '. Instanța supremă a confirmat soluția prin ', { bad: 'Decizia ÎCCJ nr. 18 din 31 aprilie 2019', why: 1 }, ', pe care o poți cita direct în cerere.'],
       why: [
-        ['Termen greșit', 'Termenul general e de 3 ani (art. 2517 Cod civil). În Franța e de 5 ani: probabil AI-ul a amestecat regulile.'],
-        ['Decizie inventată', 'Aprilie are 30 de zile: decizia nu există. AI-ul inventează citări cu număr și dată. În noiembrie 2026, CEDO a interzis doi ani unui avocat român să mai reprezinte pe cineva acolo, pentru citări inventate de AI.'],
+        ['Termen greșit', 'Termenul general e de 3 ani (art. 2517 din Codul civil). În Franța e de 5 ani: probabil AI-ul a amestecat regulile.'],
+        ['Decizie inventată', 'Aprilie are 30 de zile: decizia nu există. AI-ul poate inventa decizii, cu număr și dată. În noiembrie 2026, CEDO i-a interzis unui avocat român să mai reprezinte clienți acolo timp de doi ani, pentru trimiteri inventate de AI.'],
       ],
     },
     agent: {
       title: 'Opt contracte de închiriere, verificate față de modelul cabinetului.',
-      steps: ['Citește contractele', 'Scoate clauzele de încetare', 'Compară cu modelul', 'Marchează abaterile'],
+      steps: ['Citește contractele', 'Extrage clauzele de încetare', 'Compară cu modelul', 'Marchează abaterile'],
       noun: 'contracte citite', caption: 'verificare_contracte.xlsx',
       head: ['Client', 'Preaviz', 'Penalitate', 'Stare'], okLabel: 'Ca în model',
       rows: [['Popescu', '30 de zile', '1 chirie', 'ok'], ['Ionescu', '30 de zile', '1 chirie', 'ok'], ['Stan', '90 de zile', '1 chirie', 'Preaviz: 90 de zile (model: 30)'], ['Dumitru', '30 de zile', '1 chirie', 'ok'], ['Marin', '30 de zile', '1 chirie', 'ok'], ['Radu', '30 de zile', '3 chirii', 'Penalitate: 3 chirii (model: 1)'], ['Lazăr', '30 de zile', '1 chirie', 'ok'], ['Tudor', '30 de zile', '1 chirie', 'ok']],
@@ -47,8 +47,8 @@ window.DEMOS = {
     lie: {
       parts: ['Pentru o firmă plătitoare de TVA, ', { bad: 'cota standard de TVA este de 19%', why: 0 }, '. Iar dacă administratorul își ia dividende în 2026, ', { bad: 'impozitul pe dividende rămâne 10%', why: 1 }, ', reținut la plată.'],
       why: [
-        ['Informație depășită', 'Din 1 august 2025, cota standard este 21%. AI-ul a învățat din texte mai vechi și nu știe ce s-a schimbat de atunci.'],
-        ['Sună convingător, dar e depășit', 'Pentru dividendele plătite din 2026, impozitul e 16%. AI-ul a scris regula veche la fel de sigur pe el ca atunci când are dreptate.'],
+        ['Informație depășită', 'Din 1 august 2025, cota standard este de 21%. AI-ul a învățat din texte mai vechi și nu știe ce s-a schimbat de atunci.'],
+        ['Sună convingător, dar e depășit', 'Pentru dividendele plătite din 2026, impozitul este de 16%. AI-ul a scris regula veche la fel de sigur pe el ca atunci când are dreptate.'],
       ],
     },
     agent: {
@@ -70,13 +70,13 @@ window.DEMOS = {
       chips: ['Reclamele care au mers', 'Ce spun clienții', 'Tonul brandului'],
       a: ['Descoperă secretul unei pieli perfecte!', 'Iarna, pielea trage. Nu trebuie să fie așa.'],
       b: ['Formula noastră inovatoare oferă hidratare intensă pentru toate tipurile de ten.', 'Trei picături seara, după demachiere. Asta e toată rutina.'],
-      c: ['Clienții noștri sunt foarte mulțumiți de rezultate.', 'Cea mai des întâlnită frază din recenziile voastre: „nu mai simt pielea strânsă”.'],
+      c: ['Clienții noștri sunt foarte mulțumiți de rezultate.', 'Fraza care apare cel mai des în recenzii: „nu mai simt pielea strânsă”.'],
       d: [['Comandă acum! #skincare #beauty'], ['Îl încerci două săptămâni și ne spui cum e.']],
     },
     lie: {
       parts: ['De Black Friday, ', { bad: 'calculează reducerea față de prețul de listă', why: 0 }, '. Și adaugă în reclamă: ', { bad: '„87% dintre români cumpără după recomandări de pe Instagram”', why: 1 }, '.'],
       why: [
-        ['Exact ce amendează ANPC', 'Reducerea se calculează față de cel mai mic preț practicat în același magazin în ultimele 30 de zile. ANPC verifică exact asta la fiecare Black Friday.'],
+        ['Exact ce amendează ANPC', 'Reducerea se calculează față de cel mai mic preț practicat în același magazin în ultimele 30 de zile. ANPC verifică asta la fiecare Black Friday.'],
         ['Cifră fără sursă', 'Ce studiu? Nici jumătate din români nu sunt pe Instagram, deci cifra nu are cum să fie reală. AI-ul poate genera cifre și surse care sună credibil. Cere mereu linkul și verifică-l.'],
       ],
     },
@@ -106,11 +106,11 @@ window.DEMOS = {
       parts: ['Bună, Andreea! Am verificat: ', { bad: 'masa ta ajunge mâine până la prânz', why: 0 }, '. Iar dacă nu ți se potrivește, ', { bad: 'o poți returna în 14 zile și îți dăm toți banii înapoi', why: 1 }, '.'],
       why: [
         ['N-a verificat nimic', 'Asistentul nu vede comenzile, dar scrie „am verificat”. Masa e încă în atelier. Un asistent de suport bun caută întâi comanda, apoi răspunde.'],
-        ['A promis ce nu trebuia', 'Masa e făcută pe dimensiunile ei, iar produsele făcute la comandă nu intră la retragerea de 14 zile. Ce promite asistentul în numele firmei poate fi greu de retras.'],
+        ['A promis ce nu trebuia', 'Masa e făcută pe dimensiunile ei, iar la produsele făcute la comandă nu există drept de retragere în 14 zile. Ce promite asistentul în numele firmei te poate obliga.'],
       ],
     },
     agent: {
-      title: 'Opt cereri de ofertă, lista de prețuri și ofertele gata de trimis.',
+      title: 'Opt cereri de ofertă, transformate în oferte gata de trimis.',
       steps: ['Citește cererile', 'Caută prețurile', 'Scrie ofertele', 'Marchează problemele'],
       noun: 'cereri citite', caption: 'oferte_saptamana.xlsx',
       head: ['Client', 'Produs', 'Total', 'Stare'], okLabel: 'Ofertă gata',
@@ -139,7 +139,7 @@ window.DEMOS = {
       ],
     },
     agent: {
-      title: 'Opt e-mailuri, calendarul tău și cererile de întâlnire.',
+      title: 'Opt cereri de întâlnire, verificate în calendarul tău.',
       steps: ['Citește e-mailurile', 'Găsește cererile', 'Verifică calendarul', 'Marchează problemele'],
       noun: 'e-mailuri citite', caption: 'intalniri_saptamana.xlsx',
       head: ['De la', 'Cerere', 'Ora', 'Stare'], okLabel: 'Gata de confirmat',

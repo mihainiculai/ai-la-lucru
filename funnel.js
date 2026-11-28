@@ -25,7 +25,7 @@
     // Tuesday + Thursday, 19:00–20:30 Bucharest (EET, UTC+2 until 28 March 2027)
     sessions: ['2027-02-02', '2027-02-04', '2027-02-09', '2027-02-11', '2027-02-16', '2027-02-18', '2027-02-23', '2027-02-25', '2027-03-02', '2027-03-04'],
     claudePro: 'inclus în preț, 2 luni',
-    refund: 'Ca persoană fizică, ai dreptul legal să te retragi în 14 zile de la plată, fără să spui de ce.',
+    refund: 'Ca persoană fizică, ai dreptul legal să te retragi în 14 zile de la înscriere, fără să spui de ce.',
   };
 
   const PROFS = {
@@ -54,6 +54,8 @@
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const lei = n => n.toLocaleString('ro-RO').replace(/\s/g, '.') + ' lei';
   const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+  // Romanian CUI/CIF: 2–10 digits, last one a check digit (key 753217532); an optional RO prefix is ignored
+  const cuiOk = v => { const d = String(v).trim().replace(/^RO/i, '').trim(); if (!/^\d{2,10}$/.test(d)) return false; const body = d.slice(0, -1).padStart(9, '0'), key = '753217532'; let s = 0; for (let i = 0; i < 9; i++) s += +body[i] * +key[i]; const c = (s * 10) % 11 % 10; return c === +d.slice(-1); };
   const bonusOpen = () => COHORT.bonus.enabled && Date.now() < Date.parse(COHORT.bonus.untilISO);
   const enrollOpen = () => Date.now() < Date.parse(COHORT.closeISO);
 
@@ -99,5 +101,5 @@
     items.forEach(el => io.observe(el));
   }
 
-  window.Funnel = { COHORT, PROFS, track, store, $, $$, reduced, lei, emailOk, bonusOpen, enrollOpen, toast, copy, ics, reveal };
+  window.Funnel = { COHORT, PROFS, track, store, $, $$, reduced, lei, emailOk, cuiOk, bonusOpen, enrollOpen, toast, copy, ics, reveal };
 })();

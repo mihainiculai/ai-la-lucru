@@ -12,3 +12,5 @@ __pycache__/
 Thumbs.db
 # private notes about the owner's other business (kept locally)
 funnel/research/owner_real_cases.md
+!tools/make_og.py
+!tools/apply_edits.py

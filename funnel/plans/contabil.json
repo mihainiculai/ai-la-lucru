@@ -21,8 +21,8 @@
     {
       "title": "Reconcilierea extrasului bancar cu facturile din e-Factura",
       "pain": "O firmă cu sute de mișcări pe lună îți ia ore de bifat sume, iar plățile fără factură în e-Factura le găsești abia la închidere.",
-      "give": "Liniile din extras fără IBAN-uri și nume, plus facturile din e-Factura, câte cel mult 100 de linii o dată.",
-      "get": "Un tabel de potriviri cu grad de siguranță și liste separate cu plățile fără factură și facturile neachitate.",
+      "give": "Liniile din extras fără IBAN-uri și nume, plus facturile din e-Factura, câte cel mult 100 de linii o dată",
+      "get": "Un tabel de potriviri cu grad de siguranță și liste separate cu plățile fără factură și facturile neachitate",
       "prompt": "Ești contabil și faci reconcilierea extrasului bancar pe [luna] pentru Client A cu facturile din e-Factura. Mai jos ai două liste: liniile din extras (dată, sumă, încasare/plată, explicație) și facturile primite și emise (număr, dată, partener codificat, total cu TVA). Potrivește-le după numărul facturii din explicație, sumă și dată. Răspunde cu un tabel: linie extras | factura potrivită | diferență | sigur/probabil/neclar. Apoi trei liste separate: plăți fără factură (marchează separat plățile către furnizori fără factură în SPV, care pot fi avansuri, și distinct comisioanele bancare, salariile, plățile la buget, transferurile între conturi proprii și furnizorii externi care nu emit prin e-Factura), facturi neîncasate sau neachitate, plăți parțiale sau cumulate. Nu presupune o potrivire doar pentru că sumele sunt apropiate și nu inventa facturi.\n\nExtras: [lipește liniile, fără IBAN-uri]\nFacturi: [lipește lista din Saga/SmartBill sau din SPV]",
       "check": "Verifică fiecare potrivire „probabil” și „neclar” cu extrasul original și cu fișa partenerului din Saga/SmartBill, înainte de înregistrare.",
       "saves": "Estimare: cam 30–60 de minute la un extras lung",
@@ -30,7 +30,7 @@
       "course": "La curs, agentul ia tot extrasul și lista din e-Factura direct din fișiere, nu câte 100 de linii lipite."
     },
     {
-      "title": "Notificarea ANAF de risc fiscal la TVA, desfăcută",
+      "title": "Notificarea ANAF de risc fiscal la TVA, lămurită",
       "pain": "ANAF îi scrie clientului că are „risc fiscal la TVA”, fără să spună unde. Tu cauți diferența prin D300, D394, jurnale și e-Factura.",
       "give": "Textul notificării, fără CUI, și totalurile pe lună din D300, D394, jurnale și e-Factura",
       "get": "Ce cere notificarea, unde nu bat totalurile, cauzele de verificat și mesajul pentru administrator",
@@ -43,8 +43,8 @@
     {
       "title": "Schimbarea fiscală explicată pe categorii de clienți",
       "pain": "Apare o lege nouă și 40 de clienți te sună cu aceeași întrebare: „pe mine mă afectează?”. Răspunzi de 40 de ori la telefon.",
-      "give": "Articolele modificate, copiate de pe legislatie.just.ro, și categoriile tale de clienți.",
-      "get": "Un tabel cu cine e afectat și de când, plus câte un e-mail de cel mult 150 de cuvinte pentru fiecare categorie.",
+      "give": "Articolele modificate, copiate de pe legislatie.just.ro, și categoriile tale de clienți",
+      "get": "Un tabel cu cine e afectat și de când, plus câte un e-mail de cel mult 150 de cuvinte pentru fiecare categorie",
       "prompt": "Ești expert contabil și le explici clienților o modificare fiscală. Mai jos ai textul oficial, copiat de pe legislatie.just.ro sau din Monitorul Oficial, și categoriile mele de clienți. Fă: 1) un tabel: categorie de client | ce se schimbă | de când se aplică, cu articolul citat | ce trebuie să facă clientul; 2) pentru fiecare categorie afectată, un e-mail de maximum 150 de cuvinte, pe înțelesul unui administrator care nu e contabil. Folosește doar textul de mai jos: nu completa din memorie cote, plafoane sau termene. Spune explicit unde aplicarea depinde de norme sau ordine ANAF care nu sunt în text și ce nu ți-e clar.\n\nCategorii: [de ex. microîntreprinderi, SRL cu impozit pe profit, PFA în sistem real, plătitori de TVA, firme cu salariați]\nText oficial: [lipește articolele]",
       "check": "Verifică pe legislatie.just.ro data intrării în vigoare și forma actualizată a articolului, apoi dacă au apărut normele sau ordinul ANAF.",
       "saves": "Estimare: cam o oră la fiecare schimbare de lege",
@@ -54,7 +54,7 @@
     {
       "title": "Raportul lunar pentru administrator, din balanță",
       "pain": "Administratorul nu citește balanța, dar vrea să știe dacă a câștigat bani. Fără o pagină clară, te sună și explici tot tu.",
-      "give": "Balanța lunii din Saga sau SmartBill, doar cu conturile sintetice, plus cifrele principale de luna trecută.",
+      "give": "Balanța lunii din Saga sau SmartBill, doar cu conturile sintetice, plus cifrele principale de luna trecută",
       "get": "O pagină: cifrele-cheie cu contul-sursă, comparația cu luna trecută, 3 observații și 3 întrebări",
       "prompt": "Ești expert contabil și pregătești raportul lunar de o pagină pentru administratorul firmei Client A, care nu e contabil. Mai jos e balanța pe [luna], doar cu conturile sintetice, fără analitice și fără rânduri de total. Clasele 6 și 7 le închid în 121 [lunar / la final de an].\nScoate: veniturile lunii (rulajul creditor al lunii, clasa 7) și cheltuielile lunii (rulajul debitor al lunii, clasa 6); rezultatul lunii și cel cumulat; banii în bancă și în casă (512, 531); creanțele de la clienți (4111); datoriile la furnizori (401); obligațiile la buget (4423, 431, 436, 444, 441).\nFormat: tabel cu cifra, contul și coloana din care ai luat-o, comparația cu luna trecută, apoi 3 observații scurte. Dacă firma are profit, dar banii din cont au scăzut, explică în două fraze de ce. La final, 3 întrebări de pus administratorului. Nu calcula ce nu reiese din balanță și nu da sfaturi fiscale. Dacă un cont apare de două ori, oprește-te și spune-mi.\n\nBalanța: [lipește]\nLuna trecută: [cifrele principale]",
       "check": "Verifică fiecare cifră cu contul și coloana din balanță, iar rezultatul cumulat, cu soldul 121 sau cu rulajele cumulate 7 minus 6.",
