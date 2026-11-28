@@ -60,7 +60,7 @@ The lab gives us `meserie`. The four optional one-tap questions in the research 
 
 # A. Nurture after opt-in (days 0–15)
 
-Trigger: the plan dialog is submitted, from the lab ("Primește gratuit planul pentru …") or from "Încă te gândești? / Nu ești gata?" in the price and closing sections. A0 goes to everyone; A1–A8 only to `marketing = true`. A lead who opts in later on plan.html starts at A1 the next day. One email every two days after day 1. Exit immediately on purchase, and pause while a pro forma is pending (`proforma_trimisa`).
+Trigger: the plan dialog is submitted, from the lab ("Primește gratuit planul pentru …") or from "Încă te gândești?" in the price and closing sections. A0 goes to everyone; A1–A8 only to `marketing = true`. A lead who opts in later on plan.html starts at A1 the next day. One email every two days after day 1. Exit immediately on purchase, and pause while a pro forma is pending (`proforma_trimisa`).
 
 **Holiday pause.** A1–A8 are not sent from 23 December to 3 January. Each lead's next A email goes on 4 January and the rest keep their spacing from there. H1 is the only email in the pause. A0 is never paused.
 
@@ -488,7 +488,7 @@ A citit rezultatele a opt campanii, a calculat costul pe client și l-a comparat
 [/DACĂ]
 
 [DACĂ meserie = antreprenor]
-A citit opt cereri de ofertă, a căutat prețurile în lista firmei și a scris ofertele. A marcat două: bucătăria cerută de Familia Stan, la care lipsesc dimensiunile, și rafturile pentru o grădiniță care le vrea în 2 săptămâni, deși termenul firmei e de 6. Celelalte șase oferte așteptau doar să le citești și să le trimiți.
+A citit opt cereri de ofertă, a căutat prețurile în lista firmei și a scris ofertele. A marcat două: bucătăria cerută de familia Stan, la care lipsesc dimensiunile, și rafturile pentru o grădiniță care le vrea în 2 săptămâni, deși termenul firmei e de 6. Celelalte șase oferte așteptau doar să le citești și să le trimiți.
 [/DACĂ]
 
 [DACĂ meserie = altceva]
@@ -622,7 +622,7 @@ Comenzile au nume, adrese și telefoane. Pentru stoc și rapoarte AI-ul nu are n
 Dacă lucrezi într-o firmă, începe cu punctul 4. Multe firme au deja reguli despre ce instrumente AI ai voie să folosești și cu ce date. E mai ușor să le afli acum decât după.
 [/DACĂ]
 
-La curs, lecția 4 e despre asta și o ține Mihai, care a creat Singularity, cel mai folosit agent AI intern de la Adobe. Întrebarea „cum rămân datele în siguranță” e pentru el una de zi cu zi.  Programa e aici:
+La curs, lecția 4 e despre asta și o ține Mihai, care a creat Singularity, cel mai folosit agent AI intern de la Adobe. Întrebarea „cum rămân datele în siguranță” e pentru el una de zi cu zi. Programa e aici:
 
 {{link_programa}}
 
@@ -638,7 +638,7 @@ Dacă ai o situație anume și nu știi dacă e în regulă, descrie-mi-o, făr�
 - **Timing:** day 11, 09:00
 - **Segment:** Leads not bought (`marketing = true`)
 - **Subject:** Cine suntem și ce te învață fiecare
-- **Preview:** Cine suntem, ce am construit și de ce cursul se termină cu două drumuri.
+- **Preview:** Ce am construit și de ce cursul se termină cu două drumuri.
 
 ```text
 Salut, {{prenume}},
@@ -982,7 +982,7 @@ Pot primi factură pe firmă?
 Da. Alegi factura pe firmă la înscriere sau ceri o proformă. La final, dacă îți predai proiectul, primești certificatul AI la lucru.
 
 Și dacă nu mi se potrivește?
-Ca persoană fizică, ai 14 zile de la plată ca să te retragi, fără să spui de ce. Dacă ai cerut să începi înainte să treacă cele 14 zile și sesiunile au început deja, plătești doar sesiunile ținute până atunci, câte 219 lei pe sesiune. După aceste 14 zile, plata nu se mai returnează. Dreptul ăsta e pentru persoane fizice; la factura pe firmă nu se aplică. Tocmai de aceea, întreabă-ne înainte: răspunde-mi aici sau alege 15 minute cu unul dintre noi. Îți spunem sincer dacă e cursul potrivit.
+Ca persoană fizică, ai 14 zile de la înscriere ca să te retragi, fără să spui de ce. Dacă ai cerut să începi înainte să treacă cele 14 zile și sesiunile au început deja, plătești doar sesiunile ținute până atunci, câte 219 lei pe sesiune. După aceste 14 zile, plata nu se mai returnează. Dreptul ăsta e pentru persoane fizice; la factura pe firmă nu se aplică. Tocmai de aceea, întreabă-ne înainte: răspunde-mi aici sau alege 15 minute cu unul dintre noi. Îți spunem sincer dacă e cursul potrivit.
 
 [DACĂ platitor = firma]
 Dacă trebuie să-i ceri aprobarea șefului, ai aici un e-mail gata scris pentru șef sau pentru HR: {{link_firma}}
@@ -1376,7 +1376,7 @@ Factura e emisă pe {{nume_firma}}. Dacă firma are nevoie de programă sau de a
 
 
 Dreptul de retragere.
-[DACĂ nu plata_firma] Ca persoană fizică, te poți retrage până pe {{data_limita_retragere}} (14 zile de la plată), fără să spui de ce. Ne scrii la {{email_contact}} sau ne trimiți formularul atașat. Îți returnăm plata în cel mult 14 zile, pe același card sau în același cont. [/DACĂ]
+[DACĂ nu plata_firma] Ca persoană fizică, te poți retrage până pe {{data_limita_retragere}} (14 zile de la înscriere), fără să spui de ce. Ne scrii la {{email_contact}} sau ne trimiți formularul atașat. Îți returnăm plata în cel mult 14 zile, pe același card sau în același cont. [/DACĂ]
 [DACĂ nu plata_firma ȘI cerere_incepere] Ai cerut să începi cursul înainte de această dată. Dacă te retragi după ce au început sesiunile, păstrăm 219 lei pentru fiecare sesiune live ținută până atunci și îți returnăm restul. [/DACĂ]
 [DACĂ nu plata_firma ȘI plan_rate] Dacă te retragi în acest termen, a doua rată nu se mai încasează. [/DACĂ]
 [DACĂ plata_firma] Factura e pe firmă, așa că dreptul de retragere de 14 zile nu se aplică. Detaliile sunt în Termenii și condițiile atașate. [/DACĂ]
@@ -1471,7 +1471,7 @@ Răspunsurile le citim amândoi și schimbăm sesiunile următoare în funcție 
 
 Dacă ai rămas în urmă cu o temă, nu-i nimic. Spune-mi unde te-ai blocat și găsim o variantă mai mică, pe care s-o termini până joi.
 
-Și încă ceva: dacă ceva nu merge, spune-mi acum. Prefer să aflu azi și să reparăm, decât în martie.
+Și încă un lucru: dacă ceva nu merge, spune-mi acum. Prefer să aflu azi și să reparăm, decât în martie.
 
 Înregistrările și temele sunt, ca de obicei, aici:
 
