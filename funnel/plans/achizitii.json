@@ -1,0 +1,67 @@
+{
+  "of": "achiziții",
+  "promise": "Cinci sarcini din munca ta de achiziții: cererea de ofertă, confirmările, reclamația, livrările și stocul. Tu decizi, AI-ul pregătește.",
+  "today": {
+    "title": "Încearcă azi: cererea de ofertă către furnizori",
+    "why": "Ai oricum o achiziție în lucru. În 10 minute ai e-mailul, lista de date cerute și întrebările care îți lipseau.",
+    "prompt": "Ești specialist în achiziții într-o firmă din România. Pregătești cererea de ofertă pentru [produsul sau serviciul], către [număr] furnizori. Mai jos sunt cerințele mele: cantitate, specificații, termen de livrare dorit, locul livrării.\n1. E-mail de cerere de ofertă, sub 150 de cuvinte, la [dumneavoastră / tu], cu termen de răspuns [data].\n2. Lista informațiilor pe care furnizorul trebuie să le trimită, ca ofertele să se poată compara: preț unitar, TVA separat, transport, termen de livrare, condiții de plată, valabilitatea ofertei, garanție.\n3. Întrebările la care cerințele mele nu răspund și care ar face ofertele greu de comparat.\nNu inventa cantități, specificații, termene sau condiții de plată: scrie „DE COMPLETAT”. Nu da prețuri de referință. Marchează ce nu e clar.\n\nCerințe: [lipește aici, fără numele furnizorilor]"
+  },
+  "tasks": [
+    {
+      "title": "Cererea de ofertă, ca ofertele să se poată compara",
+      "pain": "Fiecare furnizor răspunde altfel: unul cu TVA, altul fără, unul fără transport, și le compari abia după trei telefoane.",
+      "give": "Ce cumperi: cantitate, specificații, termen dorit, locul livrării, plus data limită pentru răspuns",
+      "get": "E-mail către furnizori, lista datelor obligatorii în ofertă și întrebările care îți lipseau",
+      "prompt": "Ești specialist în achiziții într-o firmă din România. Pregătești cererea de ofertă pentru [produsul sau serviciul], către [număr] furnizori. Mai jos sunt cerințele mele: cantitate, specificații, termen de livrare dorit, locul livrării.\n1. E-mail de cerere de ofertă, sub 150 de cuvinte, la [dumneavoastră / tu], cu termen de răspuns [data].\n2. Lista informațiilor pe care furnizorul trebuie să le trimită, ca ofertele să se poată compara: preț unitar, TVA separat, transport, termen de livrare, condiții de plată, valabilitatea ofertei, garanție.\n3. Întrebările la care cerințele mele nu răspund și care ar face ofertele greu de comparat.\nNu inventa cantități, specificații, termene sau condiții de plată: scrie „DE COMPLETAT”. Nu da prețuri de referință. Marchează ce nu e clar.\n\nCerințe: [lipește aici, fără numele furnizorilor]",
+      "check": "Verifică cantitățile, specificațiile și termenele din e-mail cu cererea colegului care are nevoie de marfă; șterge orice nu ai spus tu.",
+      "saves": "Estimare: cam 30 de minute la fiecare cerere de ofertă",
+      "lesson": 3,
+      "course": "La curs, felul tău de a cere oferte devine o rețetă pe care o rulezi la fiecare achiziție nouă."
+    },
+    {
+      "title": "Confirmările de comandă, verificate față de comandă",
+      "pain": "Furnizorul confirmă alt preț, altă cantitate sau alt termen, iar diferența iese abia când marfa nu vine sau factura e mai mare.",
+      "give": "Comenzile trimise și confirmările primite, cu Furnizor A, B etc., câte 10–20 o dată",
+      "get": "Tabel cu diferențe pe cantitate, preț, termen și plată, totalul fiecărei comenzi și câte o propoziție pentru furnizor",
+      "prompt": "Ești specialist în achiziții și verifici confirmările de comandă primite de la furnizori. Mai jos ai [număr] comenzi trimise și confirmările lor, cu Furnizor A, B etc.: produs, cantitate, preț unitar, termen de livrare, condiții de plată.\n1. Tabel: furnizor | produs | ce am comandat | ce a confirmat furnizorul | diferența (cantitate, preț, termen, plată) sau „ok”.\n2. Pentru fiecare diferență, o propoziție pe care o pot trimite furnizorului.\n3. Totalul fiecărei comenzi, din cantitate și preț unitar, cu calculul arătat.\nCompară doar ce scrie în text. Nu presupune termene sau prețuri care lipsesc: scrie „lipsește”. Nu inventa nimic și marchează ce nu e clar.\n\nComenzi: [lipește aici]\nConfirmări: [lipește aici]",
+      "check": "Compară fiecare diferență cu documentul original și refă totalul a 2–3 comenzi cu calculatorul, înainte să scrii furnizorului.",
+      "saves": "Estimare: cam 1 oră la fiecare lot de 20 de comenzi",
+      "lesson": 2,
+      "course": "La curs, agentul citește toate comenzile și confirmările din fișiere, iar tu primești doar diferențele."
+    },
+    {
+      "title": "Reclamația către furnizor, din comandă și recepție",
+      "pain": "Marfa vine incompletă sau deteriorată, iar reclamația o scrii în grabă, fără să ai la îndemână ce ai comandat și ce scrie pe aviz.",
+      "give": "Comanda, avizul de livrare și ce ai găsit la recepție, cu furnizorul scris Furnizor A",
+      "get": "E-mail ferm și politicos cu ce ceri și până când, lista dovezilor de atașat și un rezumat de două rânduri pentru șef",
+      "prompt": "Ești specialist în achiziții și pregătești o reclamație către un furnizor. Mai jos ai comanda, ce scrie pe avizul de livrare și ce am găsit la recepție: [cantitate lipsă / marfă deteriorată / produs greșit]. Furnizorul apare ca Furnizor A.\n1. E-mail către furnizor, sub 150 de cuvinte, ferm și politicos, la [dumneavoastră / tu]: ce am comandat, ce a venit, diferența, ce cerem (completare, înlocuire sau credit) și până când.\n2. Lista dovezilor de atașat (comandă, aviz, notă de recepție, fotografii).\n3. Rezumat de două rânduri pentru șeful meu.\nFolosește doar faptele de mai jos. Nu inventa sume, date, clauze din contract sau penalități: scrie „DE COMPLETAT”. Nu amenința. Marchează ce nu e clar.\n\nComanda: [lipește aici]\nAviz: [lipește aici]\nRecepție: [descrie ce ai găsit]",
+      "check": "Compară cantitățile și datele din e-mail cu comanda, avizul și nota de recepție; clauzele din contract le verifici tu, nu AI-ul.",
+      "saves": "Estimare: cam 20 de minute la fiecare reclamație",
+      "lesson": 1,
+      "course": "La curs, asistentul știe cum scrii furnizorilor și ce ceri de obicei, așa că îi dai doar faptele de la recepție."
+    },
+    {
+      "title": "Livrările săptămânii: ce întârzie și ce scrii furnizorilor",
+      "pain": "Comenzile deschise sunt într-un tabel, mesajele într-un e-mail și colegii te întreabă zilnic unde e marfa.",
+      "give": "Lista comenzilor deschise cu termenul confirmat și cine așteaptă marfa, fără numele furnizorilor, plus data de azi",
+      "get": "Tabel cu zilele de întârziere, e-mailurile de urmărire pentru furnizori și mesajul scurt pentru colegul care așteaptă",
+      "prompt": "Ești specialist în achiziții și urmărești livrările săptămânii. Mai jos ai lista comenzilor deschise (Furnizor A, B etc.): produs, termen confirmat, cine așteaptă marfa în firmă. Data de azi: [data].\n1. Tabel: comandă | termen confirmat | zile de întârziere sau rămase | grup (întârziată / în această săptămână / mai târziu).\n2. Pentru comenzile întârziate, un e-mail de urmărire către furnizor, sub 80 de cuvinte, cu întrebarea la care am nevoie de răspuns.\n3. Un mesaj de două rânduri pentru colegul care așteaptă marfa.\nCalculează zilele doar din datele de mai jos, cu calculul arătat. Nu inventa date de livrare sau motive de întârziere. Marchează ce lipsește.\n\nComenzi deschise: [lipește aici, fără nume de furnizori]",
+      "check": "Verifică zilele de întârziere pe calendar pentru 2–3 comenzi și termenele confirmate în e-mailurile primite de la furnizori.",
+      "saves": "Estimare: cam 45 de minute în fiecare săptămână",
+      "lesson": 6,
+      "course": "La curs, lista pornește singură în fiecare luni dimineața, iar tu primești doar comenzile întârziate și mesajele gata de aprobat."
+    },
+    {
+      "title": "Reaprovizionarea: ce comanzi și până când",
+      "pain": "Stocul pare în regulă până când un furnizor are termen de livrare de trei săptămâni și produsul se termină înainte să ajungă comanda.",
+      "give": "Pe produs: stocul actual, consumul lunar, termenul de livrare al furnizorului și cantitatea minimă de comandă",
+      "get": "Tabel cu acoperirea în zile, data limită de comandă și cantitatea propusă, cu calculul arătat pe fiecare rând",
+      "prompt": "Ești specialist în achiziții și pregătești reaprovizionarea. Mai jos ai, pentru fiecare produs: stocul actual, consumul pe lună, termenul de livrare al furnizorului în zile, cantitatea minimă de comandă. Data de azi: [data].\n1. Tabel: produs | acoperire în zile (stocul împărțit la consumul zilnic = consumul lunar / 30) | data la care se termină stocul | data limită de comandă | cantitate propusă.\n2. Calculul arătat pe fiecare rând și lista produselor care se termină înainte să ajungă o comandă nouă.\n3. Două întrebări pentru mine, acolo unde datele nu ajung.\nFolosește doar cifrele de mai jos. Nu estima vânzări viitoare, sezon sau prețuri. Marchează ce nu poți calcula.\n\nProduse: [lipește tabelul, fără nume de furnizori]",
+      "check": "Refă în Excel calculul a 3 produse (stoc împărțit la consumul zilnic) și compară datele limită cu termenele din contractele cu furnizorii.",
+      "saves": "Estimare: cam 1 oră la fiecare rundă de comenzi",
+      "lesson": 5,
+      "course": "La curs măsori cât de des greșește AI-ul la calcule și înveți cum îl pui să-și arate calculul, ca să le prinzi."
+    }
+  ],
+  "rule": "Nu lipi în chat contracte, prețuri negociate, IBAN-uri, CUI-uri sau nume de persoane de contact. Scrie Furnizor A, Furnizor B. În ChatGPT și Claude, oprește din setări antrenarea pe conversațiile tale."
+}

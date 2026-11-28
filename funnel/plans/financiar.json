@@ -1,0 +1,67 @@
+{
+  "of": "analist financiar",
+  "promise": "Cinci sarcini din munca ta în financiar: abateri, bugete, cash-flow, scenarii și nota pentru conducere. AI-ul pregătește, tu decizi.",
+  "today": {
+    "title": "Încearcă azi: comentariul la abaterile lunii",
+    "why": "Tabelul realizat – buget îl ai deja, iar în 10 minute ai abaterile calculate și comentariul pentru conducere.",
+    "prompt": "Ești controller într-o firmă din România și pregătești comentariul la raportul lunar de management pentru [luna]. Mai jos e tabelul cu realizat, buget și, dacă îl am, aceeași lună din anul trecut, pe linii (venituri, costuri, marjă), plus ce știu eu despre lună.\n1. Tabel: linie | realizat | buget | abatere în lei | abatere în % | favorabilă / nefavorabilă. Arată formula pentru fiecare procent.\n2. Primele 3 abateri ca mărime, fiecare cu un comentariu de maximum 2 propoziții, doar din explicațiile mele; unde nu am dat o cauză, scrie „CAUZĂ LIPSĂ”.\n3. Cinci întrebări pe care le-ar pune directorul general, pornite din cifre.\nNu inventa cauze, cifre sau comparații cu piața. Marchează ce nu e clar.\n\nTabelul: [lipește, fără nume de clienți sau furnizori]\nExplicațiile mele: [lipește]"
+  },
+  "tasks": [
+    {
+      "title": "Comentariul la abaterile lunii, din tabelul realizat – buget",
+      "pain": "Închizi luna, iar tabelul are 40 de linii; comentariul pentru conducere se scrie în grabă și, de multe ori, procentele nu se bat.",
+      "give": "Tabelul cu realizat, buget și anul trecut pe linii, plus explicațiile tale scurte despre lună",
+      "get": "Abaterile în lei și %, cu formula, comentariul la primele 3 și întrebările probabile ale directorului",
+      "prompt": "Ești controller într-o firmă din România și pregătești comentariul la raportul lunar de management pentru [luna]. Mai jos e tabelul cu realizat, buget și, dacă îl am, aceeași lună din anul trecut, pe linii (venituri, costuri, marjă), plus ce știu eu despre lună.\n1. Tabel: linie | realizat | buget | abatere în lei | abatere în % | favorabilă / nefavorabilă. Arată formula pentru fiecare procent.\n2. Primele 3 abateri ca mărime, fiecare cu un comentariu de maximum 2 propoziții, doar din explicațiile mele; unde nu am dat o cauză, scrie „CAUZĂ LIPSĂ”.\n3. Cinci întrebări pe care le-ar pune directorul general, pornite din cifre.\nNu inventa cauze, cifre sau comparații cu piața. Marchează ce nu e clar.\n\nTabelul: [lipește, fără nume de clienți sau furnizori]\nExplicațiile mele: [lipește]",
+      "check": "Refă în Excel 3 abateri (realizat − buget, apoi împărțit la buget) și confirmă fiecare cauză cu cine a produs-o.",
+      "saves": "Estimare: cam 1–2 ore la fiecare închidere de lună",
+      "lesson": 3,
+      "course": "La curs, felul tău de a comenta abaterile devine o rețetă pe care o rulezi în fiecare lună, pe tabelul nou."
+    },
+    {
+      "title": "Bugetele departamentelor, consolidate și verificate",
+      "pain": "Primești 8 fișiere Excel, fiecare cu alt format; totalurile nu se adună, iar o linie dispare între ani.",
+      "give": "Tabelele departamentelor, realizatul anului trecut și plafonul stabilit de conducere",
+      "get": "Totalul recalculat pe departament, liniile lipsă sau peste plafon și o întrebare pentru fiecare șef",
+      "prompt": "Ești analist FP&A și consolidezi bugetele pe [anul] primite de la departamente (Departament 1, 2 etc.). Mai jos ai tabelele lor (linie, sumă pe an, fără TVA), realizatul din anul trecut, dacă îl am, și plafonul total fixat de conducere: [sumă] lei.\n1. Tabel: departament | total recalculat de tine | total scris de ei | diferență. Arată adunarea.\n2. Departamentele cu linii care lipsesc față de anul trecut sau cu totalul peste plafonul propriu, cu rândul exact.\n3. Pentru fiecare problemă, o întrebare scurtă către șeful departamentului.\n4. Totalul pe firmă și cât lipsește sau rămâne față de plafon.\nFolosește doar cifrele lipite. Nu corecta nimic singur și nu propune tăieri. Marchează ce nu se poate verifica.\n\nBugete: [lipește, fără nume de angajați]",
+      "check": "Compară în Excel totalul recalculat pentru 2 departamente și deschide fișierele pentru fiecare problemă marcată.",
+      "saves": "Estimare: cam 2–3 ore la fiecare rundă de buget",
+      "lesson": 2,
+      "course": "La curs, agentul citește direct toate fișierele departamentelor și îți pregătește tabelul consolidat."
+    },
+    {
+      "title": "Cash-flow pe 13 săptămâni din scadențe și plăți fixe",
+      "pain": "Soldul bancar arată bine azi, dar nu vezi că peste șase săptămâni salariile și o rată cad înaintea încasărilor.",
+      "give": "Soldul, încasările așteptate cu scadențe, plățile către furnizori și plățile fixe, cu date, fără nume și IBAN",
+      "get": "Tabel pe săptămâni, săptămânile cu sold sub prag și trei mutări de discutat, cu ce e presupus marcat",
+      "prompt": "Ești analist financiar și construiești prognoza de cash-flow pe [13] săptămâni pentru o firmă din România, de la [data]. Mai jos: soldul de azi [sumă] lei, încasările așteptate (Client A, sumă, scadență), plățile către furnizori cu scadențe și plățile fixe (salarii, rate, chirii, taxe), fiecare cu data dată de mine. Sumele sunt [cu / fără] TVA; nu schimba asta.\n1. Tabel pe săptămâni: sold inițial | încasări | plăți | sold final. Arată adunările.\n2. Săptămânile cu sold sub [prag] lei și ce plăți le produc.\n3. Trei mutări de discutat (o plată amânată, un client de urmărit), fără să alegi tu.\nFolosește doar datele lipite: nu inventa încasări sau date de plată. Scrie „PRESUPUS” la ce ai estimat.\n\nDate: [lipește, fără nume și IBAN]",
+      "check": "Compară soldul din prima săptămână cu extrasul și adună singur o săptămână; verifică fiecare dată marcată „PRESUPUS”.",
+      "saves": "Estimare: cam 1–2 ore la fiecare actualizare",
+      "lesson": 6,
+      "course": "La curs, prognoza se actualizează singură în fiecare luni, din exporturile tale, iar tu citești doar săptămânile strânse."
+    },
+    {
+      "title": "Scenarii pentru buget sau previziune, cu ipotezele la vedere",
+      "pain": "Conducerea întreabă „și dacă vânzările scad cu 10%?”, iar răspunsul durează o zi, pentru că refaci tot Excelul.",
+      "give": "Cifrele de bază (venituri, costuri variabile și fixe) și ipotezele tale pentru scenariul prudent și cel optimist",
+      "get": "Trei scenarii cu profit și marjă, formula fiecărui rând, sensibilitatea la 1% din venituri și lista ipotezelor",
+      "prompt": "Ești analist FP&A și pregătești trei scenarii (de bază, prudent, optimist) pentru [luna / trimestrul / anul]. Date de bază, fără TVA: venituri [sumă] lei, costuri variabile [% din venituri], costuri fixe [sumă] lei. Ipotezele mele: prudent [ex.: venituri −10%], optimist [ex.: venituri +8%]; alte schimbări: [ex.: o chirie nouă].\n1. Tabel: scenariu | venituri | costuri variabile | costuri fixe | profit operațional | marjă %. Arată formula pentru fiecare rând.\n2. Cu cât se schimbă profitul la fiecare 1% de modificare a veniturilor, cu calculul.\n3. Ipotezele fiecărui scenariu, listate separat, ca să le pot contesta.\nFolosește doar cifrele și ipotezele de mai sus. Nu inventa tendințe, inflație sau cifre de piață și nu da sfaturi de investiții. Marchează ce lipsește.\n\nDatele mele: [lipește, fără nume de clienți]",
+      "check": "Refă în Excel totalul și marja pentru un scenariu; ipotezele trebuie să fie ale tale, nu ale AI-ului.",
+      "saves": "Estimare: cam 1 oră la fiecare scenariu cerut",
+      "lesson": 5,
+      "course": "La curs, măsori pe cifrele tale unde greșește AI-ul la calcule și cum prinzi greșeala înainte să ajungă la conducere."
+    },
+    {
+      "title": "Nota de o pagină pentru conducere, din cifrele lunii",
+      "pain": "Conducerea citește o pagină, nu 12 tabele, iar tu rescrii nota de fiecare dată, cu alt ton și alte cifre.",
+      "give": "Cifrele lunii și comentariul tău brut, fără nume de clienți, plus pentru cine scrii",
+      "get": "Nota sub 200 de cuvinte, cinci întrebări probabile cu răspuns din cifre și tabelul cu sursa fiecărei cifre",
+      "prompt": "Ești director financiar și pregătești nota de o pagină pentru [directorul general / conducere] despre rezultatele lunii [luna]. Cititorul nu citește tabele mari. Mai jos ai cifrele și comentariul meu brut.\n1. Nota, sub 200 de cuvinte, fără jargon: titlu cu concluzia, 3 mesaje principale cu câte o cifră, apoi „Ce propun” și „Ce am nevoie de la voi”.\n2. Cinci întrebări probabile ale cititorului, fiecare cu răspunsul din cifrele date sau „NU AM DATE”.\n3. Tabel: cifra din notă | unde o găsesc în datele mele, ca s-o pot verifica.\nNu inventa cifre, cauze sau comparații. Arată calculele. Marchează ce ai dedus, nu citit.\n\nCifre: [lipește, fără nume de clienți]\nComentariu brut: [lipește]",
+      "check": "Verifică fiecare cifră din notă în tabelul-sursă și șterge orice cauză pe care n-ai dat-o tu.",
+      "saves": "Estimare: cam 45 de minute la fiecare notă",
+      "lesson": 1,
+      "course": "La curs, asistentul cunoaște indicatorii firmei și felul tău de a scrie, așa că lipești doar cifrele lunii."
+    }
+  ],
+  "rule": "Nu lipi în chat cifre nepublicate fără acordul firmei, IBAN-uri sau salarii pe nume. Scrie Client A, Furnizor 1, Departament 1. În ChatGPT și Claude, oprește din setări antrenarea pe conversațiile tale."
+}

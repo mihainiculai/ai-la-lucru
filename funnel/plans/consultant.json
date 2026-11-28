@@ -1,0 +1,67 @@
+{
+  "of": "consultant",
+  "promise": "Cinci sarcini din munca ta de consultant: propunerea, interviurile, cifrele, rezumatul și raportul de progres. AI-ul pregătește, tu decizi.",
+  "today": {
+    "title": "Încearcă azi: propunerea comercială din brief",
+    "why": "Ai oricum o propunere de scris. În 15 minute ai structura, etapele și ipotezele, toate din notițele tale.",
+    "prompt": "Ești consultant de management în România și scrii propunerea comercială pentru un proiect la [Client A, domeniu, mărime]. Mai jos sunt notițele mele din discuția cu clientul și brief-ul lui, în cuvintele lui.\n1. Rezumat al problemei clientului, în maximum 5 rânduri, cu formulările lui.\n2. Abordare în 3–4 etape: ce facem, ce livrăm, câte săptămâni, ce ne trebuie de la client.\n3. Ce NU include propunerea (maximum 5 puncte) și ipotezele pe care se sprijină.\n4. Structura de onorariu: doar etapele și unitatea (zile-om / sumă fixă), cu „DE COMPLETAT” unde pun eu cifra.\nNu inventa cifre, referințe, rezultate promise sau experiența firmei mele. Folosește doar ce e mai jos. Marchează ce nu e clar în brief.\n\nNotițe și brief (Client A, Firma B, fără nume reale): [lipește aici]"
+  },
+  "tasks": [
+    {
+      "title": "Propunerea comercială, pornită din brief-ul clientului",
+      "pain": "Ai brief-ul într-un e-mail și notițe din două apeluri, iar propunerea o scrii de la zero, deși structura se repetă de la un client la altul.",
+      "give": "Notițele din discuție și brief-ul clientului, codate (Client A, Firma B), plus ce știi despre buget și termen",
+      "get": "Rezumatul problemei, etapele cu livrabile, ce nu include propunerea, ipotezele și structura onorariului, cu „DE COMPLETAT”",
+      "prompt": "Ești consultant de management în România și scrii propunerea comercială pentru un proiect la [Client A, domeniu, mărime]. Mai jos sunt notițele mele din discuția cu clientul și brief-ul lui, în cuvintele lui.\n1. Rezumat al problemei clientului, în maximum 5 rânduri, cu formulările lui.\n2. Abordare în 3–4 etape: ce facem, ce livrăm, câte săptămâni, ce ne trebuie de la client.\n3. Ce NU include propunerea (maximum 5 puncte) și ipotezele pe care se sprijină.\n4. Structura de onorariu: doar etapele și unitatea (zile-om / sumă fixă), cu „DE COMPLETAT” unde pun eu cifra.\nNu inventa cifre, referințe, rezultate promise sau experiența firmei mele. Folosește doar ce e mai jos. Marchează ce nu e clar în brief.\n\nNotițe și brief (Client A, Firma B, fără nume reale): [lipește aici]",
+      "check": "Citește rezumatul cu brief-ul alături și șterge orice promisiune sau referință pe care n-ai spus-o tu. Cifrele de onorariu le pui tu.",
+      "saves": "Estimare: cam 2–3 ore la fiecare propunere",
+      "lesson": 3,
+      "course": "La curs, structura ta de propunere devine o rețetă: lipești brief-ul și primești prima versiune în formatul firmei tale."
+    },
+    {
+      "title": "Interviurile cu clienții, sintetizate pe teme și citate",
+      "pain": "Ai opt transcrieri de câte o oră, iar la a șasea nu mai ții minte cine a spus ce și ce teme au apărut de mai multe ori.",
+      "give": "Transcrierile fără nume (Interviu A, B etc.) și ghidul de interviu cu temele pe care voiai să le acoperi",
+      "get": "Tabel cu temele, câți respondenți le-au ridicat, citatul exact pentru fiecare și interviurile care nu au acoperit tema",
+      "prompt": "Ești consultant care sintetizează interviuri cu clienții unei firme [domeniu]. Mai jos ai ghidul de interviu (temele) și [număr] transcrieri anonimizate: Interviu A, B etc., fără nume de persoane sau firme.\n1. Tabel: temă | câte interviuri o ridică (cu literele) | un citat exact, cu litera interviului.\n2. Teme apărute care nu erau în ghid, cu citat.\n3. Interviurile în care o temă din ghid n-a fost acoperită.\n4. Cele mai mari 3 contraste între respondenți, cu citate.\nCitează doar fraze care apar în text, între ghilimele. Nu inventa citate, procente sau concluzii; dacă ceva e doar din 1–2 interviuri, scrie asta. Marchează ce nu e clar.\n\nGhid: [lipește aici]\nTranscrieri: [lipește, fără nume]",
+      "check": "Caută în transcrierea originală fiecare citat și verifică litera interviului; numără singur câte interviuri ridică 2 teme din tabel.",
+      "saves": "Estimare: cam 3–4 ore la 8–10 interviuri",
+      "lesson": 2,
+      "course": "La curs, agentul citește toate transcrierile din fișiere, iar tu primești tabelul și lista interviurilor de completat."
+    },
+    {
+      "title": "Cifrele din analiză, refăcute înainte să ajungă la client",
+      "pain": "O singură cifră greșită într-un raport, găsită de client în ședință, îți costă mai mult credibilitate decât toată analiza.",
+      "give": "Raportul sau slide-urile cu cifre și tabelul din care provin, codate (Client A), fără date personale",
+      "get": "Lista afirmațiilor cu număr, cu calculul refăcut, sursa din tabel și ce nu se potrivește, plus întrebările pentru tine",
+      "prompt": "Ești analist care verifică un raport pentru [Client A] înainte de trimitere. Mai jos ai textul raportului și tabelul cu datele din care provine.\n1. Tabel: afirmația cu cifră (citată din raport) | cum ar trebui calculată din tabel, pas cu pas | rezultatul | se potrivește cu raportul (da / nu / nu pot verifica).\n2. Ce nu se poate verifica din datele date.\n3. Date calendaristice, procente, sume și totaluri care nu se leagă între slide-uri.\nFolosește doar datele de mai jos. Nu corecta raportul și nu inventa cifre sau surse; unde calculul e ambiguu, scrie ambele variante. Arată fiecare calcul.\n\nRaport: [lipește aici]\nDate: [lipește tabelul, fără nume]",
+      "check": "Refă în Excel 3–4 calcule, mai ales procentele și totalurile din sumar, și verifică datele din calendar înainte să trimiți raportul.",
+      "saves": "Estimare: cam 1 oră la fiecare raport",
+      "lesson": 5,
+      "course": "La curs, măsori cât de des greșește AI-ul pe cifre și construiești verificarea care prinde ce a scăpat."
+    },
+    {
+      "title": "Raportul de 40 de pagini, în rezumat de o pagină",
+      "pain": "Directorul clientului citește prima pagină și o ascultă pe a doua, dar rezumatul executiv se scrie la final, în grabă.",
+      "give": "Constatările și recomandările din raport, fără date confidențiale, și ce decizie trebuie să ia clientul",
+      "get": "Rezumat de o pagină, firul prezentării în 7 slide-uri și 5 întrebări pe care le poate pune clientul, cu răspunsurile din raport",
+      "prompt": "Ești consultant și pregătești prezentarea finală pentru conducerea [Client A]. Decizia pe care trebuie s-o ia ei: [decizia]. Mai jos sunt constatările și recomandările din raport.\n1. Rezumat executiv de maximum 180 de cuvinte: situația, ce am găsit, ce recomandăm, ce decizie cerem.\n2. Firul prezentării în 7 slide-uri: titlul fiecărui slide ca o afirmație, plus o propoziție despre ce arată.\n3. 5 întrebări dificile pe care le poate pune clientul, fiecare cu răspunsul, doar din raport.\nTonul meu: [direct, fără jargon]. Nu inventa cifre, comparații sau exemple de la alți clienți. Unde raportul nu răspunde, scrie „NU E ÎN RAPORT”. Marchează ce e slab susținut.\n\nConstatări și recomandări: [lipește aici]",
+      "check": "Compară fiecare cifră din rezumat cu raportul și șterge orice comparație care nu apare în el. Întrebările dificile le completezi tu.",
+      "saves": "Estimare: cam 1 oră la fiecare prezentare",
+      "lesson": 1,
+      "course": "La curs, asistentul îți știe stilul de prezentare și clienții, așa că lipești doar constatările."
+    },
+    {
+      "title": "Raportul săptămânal de progres pentru client",
+      "pain": "În fiecare vineri strângi ce s-a făcut din trei locuri și îl scrii într-un e-mail, iar riscurile apar abia când clientul întreabă.",
+      "give": "Notițele echipei din săptămână, planul cu etapele și termenele, fără nume de persoane sau date confidențiale",
+      "get": "E-mail de sub 200 de cuvinte: ce s-a făcut, ce urmează, riscuri și ce ai nevoie de la client, plus tabel cu etapele",
+      "prompt": "Ești consultant și scrii raportul săptămânal de progres pentru [Client A], proiectul [nume codat]. Azi e [data]. Mai jos sunt planul (etape, termene) și notițele echipei din săptămână, cu persoanele înlocuite prin roluri.\n1. E-mail de maximum 200 de cuvinte, la [dumneavoastră / tu]: ce s-a făcut, ce urmează, riscuri, ce avem nevoie de la client până la ce dată.\n2. Tabel: etapă | termen din plan | stare | întârziere în zile.\n3. Riscurile apărute, fiecare cu un motiv din notițe.\nNu inventa progres, procente de realizare sau termene. Calculează întârzierile doar din datele date și arată calculul. Marchează ce lipsește din notițe.\n\nPlan: [lipește aici]\nNotițe: [lipește aici]",
+      "check": "Verifică termenele și întârzierile cu planul și calendarul, apoi șterge progresul neconfirmat de echipă. Doar tu trimiți e-mailul.",
+      "saves": "Estimare: cam 45 de minute în fiecare săptămână",
+      "lesson": 6,
+      "course": "La curs, raportul se pregătește singur vineri la prânz, din notițele săptămânii, iar tu doar îl citești și îl trimiți."
+    }
+  ],
+  "rule": "Codează clienții (Client A, Firma B) și șterge numele, contactele și cifrele confidențiale din documente. Nu lipi date din NDA fără acordul clientului. În ChatGPT și Claude, oprește din setări antrenarea pe conversații."
+}

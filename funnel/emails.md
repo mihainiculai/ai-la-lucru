@@ -45,7 +45,7 @@ Written 27 November 2026 and revised the same day after funnel review 1 (`review
 
 ## Segmentation notes per profession
 
-The lab gives us `meserie`. The hr, vanzari and manager blocks were added on 28 November 2026, after funnel review 1, and have not been through a native-speaker or domain review yet. The four optional one-tap questions in the research (hours per week, what to take off your plate, who pays, prior AI use) add the `platitor` and `ore_saptamana` fields when they exist. Where an email changes per profession, the variants are written out in full.
+The lab gives us `meserie`. The hr, vanzari and manager blocks were added on 28 November 2026, after funnel review 1, and have not been through a native-speaker or domain review yet. The consultant, achizitii, financiar and imobiliare blocks were added the same day, also unreviewed. The four optional one-tap questions in the research (hours per week, what to take off your plate, who pays, prior AI use) add the `platitor` and `ore_saptamana` fields when they exist. Where an email changes per profession, the variants are written out in full.
 
 | Segment | What matters most to them | Where it shows up |
 |---|---|---|
@@ -56,6 +56,10 @@ The lab gives us `meserie`. The hr, vanzari and manager blocks were added on 28 
 | **hr** | Candidate and employee personal data (CVs, timesheets, medical papers, salaries). Decisions about people stay with a human, and screening criteria must not discriminate. | A0, A1, A2, A3, A5, H1, B2 |
 | **vanzari** | Numbers in offers (discounts, VAT, margin). Client contacts and special prices in CRM exports. Nothing promised in the firm's name that was not agreed. | A0, A1, A2, A3, A5, H1, B2 |
 | **manager** | Usually employed, so the firm's AI policy comes first and the employer often pays. Team names, salaries and reviews stay out of the chat. | A0, A1, A2, A3, A5 (ask about the approved account), H1, B2, A7/A8 (the company pack) |
+| **consultant** | Client data covered by NDAs and confidentiality clauses; figures in reports must be re-checked before they reach the client. Recommendations stay with the consultant. | A0, A1, A2, A3, A5, H1, B2 |
+| **achizitii** | Negotiated prices, contract terms and supplier IBANs/CUIs are commercial data. Totals and delivery dates must be checked by hand. The buyer decides who to order from. | A0, A1, A2, A3, A5, H1, B2 |
+| **financiar** | Non-public company figures (budgets, forecasts, cash positions, salaries by name). Every number that reaches management is checked by a human, and AI calculations must show their formulas. | A0, A1, A2, A3, A5, H1, B2 |
+| **imobiliare** | Owner and buyer personal data (names, phones, exact addresses, financial situation). Listings must never claim features the agent did not provide, and prices come only from the owner's confirmed figures. | A0, A1, A2, A3, A5, H1, B2 |
 | **altceva** | Usually employed, so often the employer pays. Needs permission from the company's AI policy. | A0, A5 (ask about the firm's policy), A7/A8 (the company pack) |
 | **platitor = firma** (any profession) | Needs a document to forward to the manager or HR. | A7, A8, B4, C2: P.S. with `{{link_firma}}` |
 
@@ -265,6 +269,105 @@ Celelalte patru sarcini din plan:
 5. Bugetul proiectului: abaterile, explicate pentru financiar
 [/DACĂ]
 
+[DACĂ meserie = consultant]
+Planul are cinci sarcini din munca ta de consultant: propunerea, interviurile, cifrele, rezumatul și raportul de progres. AI-ul pregătește, tu decizi.
+
+Dacă ai timp pentru una singură azi, începe cu prima: propunerea comercială din brief. Ai oricum o propunere de scris. În 15 minute ai structura, etapele și ipotezele, toate din notițele tale.
+
+Copiază textul de mai jos într-o conversație nouă:
+
+---
+Ești consultant de management în România și scrii propunerea comercială pentru un proiect la [Client A, domeniu, mărime]. Mai jos sunt notițele mele din discuția cu clientul și brief-ul lui, în cuvintele lui.
+1. Rezumat al problemei clientului, în maximum 5 rânduri, cu formulările lui.
+2. Abordare în 3–4 etape: ce facem, ce livrăm, câte săptămâni, ce ne trebuie de la client.
+3. Ce NU include propunerea (maximum 5 puncte) și ipotezele pe care se sprijină.
+4. Structura de onorariu: doar etapele și unitatea (zile-om / sumă fixă), cu „DE COMPLETAT” unde pun eu cifra.
+Nu inventa cifre, referințe, rezultate promise sau experiența firmei mele. Folosește doar ce e mai jos. Marchează ce nu e clar în brief.
+
+Notițe și brief (Client A, Firma B, fără nume reale): [lipește aici]
+---
+
+Celelalte patru sarcini din plan:
+2. Interviurile cu clienții, sintetizate pe teme și citate
+3. Cifrele din analiză, refăcute înainte să ajungă la client
+4. Raportul de 40 de pagini, în rezumat de o pagină
+5. Raportul săptămânal de progres pentru client
+[/DACĂ]
+
+[DACĂ meserie = achizitii]
+Planul are cinci sarcini din munca ta de achiziții: cererea de ofertă, confirmările, reclamația, livrările și stocul. Tu decizi, AI-ul pregătește.
+
+Dacă ai timp pentru una singură azi, începe cu prima: cererea de ofertă către furnizori. Ai oricum o achiziție în lucru. În 10 minute ai e-mailul, lista de date cerute și întrebările care îți lipseau.
+
+Copiază textul de mai jos într-o conversație nouă:
+
+---
+Ești specialist în achiziții într-o firmă din România. Pregătești cererea de ofertă pentru [produsul sau serviciul], către [număr] furnizori. Mai jos sunt cerințele mele: cantitate, specificații, termen de livrare dorit, locul livrării.
+1. E-mail de cerere de ofertă, sub 150 de cuvinte, la [dumneavoastră / tu], cu termen de răspuns [data].
+2. Lista informațiilor pe care furnizorul trebuie să le trimită, ca ofertele să se poată compara: preț unitar, TVA separat, transport, termen de livrare, condiții de plată, valabilitatea ofertei, garanție.
+3. Întrebările la care cerințele mele nu răspund și care ar face ofertele greu de comparat.
+Nu inventa cantități, specificații, termene sau condiții de plată: scrie „DE COMPLETAT”. Nu da prețuri de referință. Marchează ce nu e clar.
+
+Cerințe: [lipește aici, fără numele furnizorilor]
+---
+
+Celelalte patru sarcini din plan:
+2. Confirmările de comandă, verificate față de comandă
+3. Reclamația către furnizor, din comandă și recepție
+4. Livrările săptămânii: ce întârzie și ce scrii furnizorilor
+5. Reaprovizionarea: ce comanzi și până când
+[/DACĂ]
+
+[DACĂ meserie = financiar]
+Planul are cinci sarcini din munca ta în financiar: abateri, bugete, cash-flow, scenarii și nota pentru conducere. AI-ul pregătește, tu decizi.
+
+Dacă ai timp pentru una singură azi, începe cu prima: comentariul la abaterile lunii. Tabelul realizat – buget îl ai deja, iar în 10 minute ai abaterile calculate și comentariul pentru conducere.
+
+Copiază textul de mai jos într-o conversație nouă:
+
+---
+Ești controller într-o firmă din România și pregătești comentariul la raportul lunar de management pentru [luna]. Mai jos e tabelul cu realizat, buget și, dacă îl am, aceeași lună din anul trecut, pe linii (venituri, costuri, marjă), plus ce știu eu despre lună.
+1. Tabel: linie | realizat | buget | abatere în lei | abatere în % | favorabilă / nefavorabilă. Arată formula pentru fiecare procent.
+2. Primele 3 abateri ca mărime, fiecare cu un comentariu de maximum 2 propoziții, doar din explicațiile mele; unde nu am dat o cauză, scrie „CAUZĂ LIPSĂ”.
+3. Cinci întrebări pe care le-ar pune directorul general, pornite din cifre.
+Nu inventa cauze, cifre sau comparații cu piața. Marchează ce nu e clar.
+
+Tabelul: [lipește, fără nume de clienți sau furnizori]
+Explicațiile mele: [lipește]
+---
+
+Celelalte patru sarcini din plan:
+2. Bugetele departamentelor, consolidate și verificate
+3. Cash-flow pe 13 săptămâni din scadențe și plăți fixe
+4. Scenarii pentru buget sau previziune, cu ipotezele la vedere
+5. Nota de o pagină pentru conducere, din cifrele lunii
+[/DACĂ]
+
+[DACĂ meserie = imobiliare]
+Planul are cinci sarcini din munca ta de agent imobiliar: anunțul, cererile, potrivirea clienților, follow-up-ul și raportul pentru proprietar.
+
+Dacă ai timp pentru una singură azi, începe cu prima: anunțul scris doar din datele proprietății. Ai oricum o proprietate de listat. În 10 minute ai titlul, descrierea și lista de confirmat cu proprietarul, fără nimic inventat.
+
+Copiază textul de mai jos într-o conversație nouă:
+
+---
+Ești agent imobiliar în România și scrii anunțul pentru [apartament / casă / teren], de [vânzare / închiriere], pentru [portalul pe care publici sau pagina agenției]. Mai jos sunt datele verificate ale proprietății: [tip, camere, suprafață utilă, etaj, zonă, dotări, preț cerut, ce spune Proprietar A].
+1. Titlu de maximum 70 de caractere.
+2. Descriere de maximum 150 de cuvinte, cu avantajele reale în ordinea importanței pentru un cumpărător.
+3. Lista „Detalii”: câte un rând pentru fiecare dată de mai jos.
+4. Lista „De confirmat cu proprietarul”: ce lipsește din date.
+Descrie doar ce scrie mai jos. Nu adăuga dotări, vecinătăți, distanțe, vedere, orientare, an sau stare pe care nu ți le-am dat. Nu inventa prețuri, suprafețe sau adrese: scrie „DE COMPLETAT”. Marchează ce nu e clar.
+
+Datele proprietății: [lipește aici, fără adresa exactă, telefon sau numele proprietarului]
+---
+
+Celelalte patru sarcini din plan:
+2. Răspunsul la cererea primită de pe portal
+3. Clientul și portofoliul: ce proprietăți i se potrivesc
+4. După vizionare: follow-up pentru client și pentru proprietar
+5. Raportul lunar pentru proprietar, cu cifrele la vedere
+[/DACĂ]
+
 [DACĂ meserie = altceva]
 [DACĂ meserie_text există] Ne-ai spus că lucrezi ca {{meserie_text}}. Am ales sarcinile de birou pe care le are aproape oricine. [/DACĂ]
 
@@ -409,6 +512,54 @@ Apoi află ce s-a întâmplat, ce vrei să se schimbe și cum vorbești tu. Acel
 „Modulul de raportare a ajuns la test pe 14, nu pe 7 cum stabilisem, a doua oară în două luni. Pentru livrarea următoare, hai să punem o verificare la jumătatea drumului, miercuri.”
 [/DACĂ]
 
+[DACĂ meserie = consultant]
+Pe site, în primul exemplu, AI-ului i se cere un mesaj pentru un director care așteaptă propunerea ta. Prima variantă sună așa:
+
+„Vă trimitem propunerea noastră pentru proiectul discutat. Sperăm că răspunde nevoilor dumneavoastră. Rămânem la dispoziția dumneavoastră pentru orice clarificări.”
+
+E mesajul pe care îl trimite orice firmă de consultanță, iar clientul nu află nimic din el.
+
+Apoi primește brief-ul clientului, ce poți face și cum scrii tu. Același AI scrie:
+
+„Ai spus că retururile din depozit sunt cea mai mare problemă și vrei să scazi de la 14% la sub 8% din comenzi până în septembrie. Propunerea are trei etape, în opt săptămâni. Ne vedem joi, treizeci de minute, să o parcurgem și să ajustăm ce nu se potrivește?”
+[/DACĂ]
+
+[DACĂ meserie = achizitii]
+Pe site, în primul exemplu, AI-ului i se cere un mesaj pentru un furnizor a cărui livrare a întârziat. Prima variantă sună așa:
+
+„Vă informăm că livrarea comenzii a întârziat și vă rugăm să luați măsurile necesare. Așteptăm un răspuns cât mai curând.”
+
+E mesajul pe care îl primește orice furnizor, iar el nu află din el ce comandă, ce termen și ce ai nevoie.
+
+Apoi află ce comandă e, ce termen a confirmat furnizorul și cum scrii tu. Același AI scrie:
+
+„Comanda pentru 400 de saci de adeziv trebuia să ajungă pe 10 noiembrie, iar în confirmarea ta scria același termen. Nu a ajuns. Linia noastră rămâne fără material de luni. Ne spui azi data exactă? Dacă nu ajunge toată cantitatea, preferăm să primim mâine măcar jumătate.”
+[/DACĂ]
+
+[DACĂ meserie = financiar]
+Pe site, în primul exemplu, AI-ului i se cere comentariul la abaterile lunii, pentru directorul general. Prima variantă sună așa:
+
+„Vă prezentăm situația financiară a lunii, care evidențiază abateri față de buget. Rămânem la dispoziție pentru orice clarificări.”
+
+Nu are nicio cifră și nu răspunde la ce întreabă conducerea.
+
+Apoi află cifrele lunii, ce s-a întâmplat și cum scrii tu. Același AI scrie:
+
+„Transportul a ajuns la 58.400 de lei, cu 18.400 peste buget: două livrări urgente pentru un client mare. Pe celelalte linii mari suntem în buget. Îți trimit mâine două variante pentru noiembrie, ca să alegi vineri.”
+[/DACĂ]
+
+[DACĂ meserie = imobiliare]
+Pe site, în primul exemplu, AI-ului i se cere un mesaj pentru un client care a fost la vizionare și nu a mai dat niciun semn. Prima variantă sună așa:
+
+„Vă mulțumesc pentru timpul acordat vizionării. Ce părere aveți despre apartament? Rămân la dispoziția dumneavoastră pentru orice întrebări.”
+
+Clientul nu află nimic nou și nu are la ce să răspundă.
+
+Apoi primește notele de la vizionare și află ce acceptă proprietarul și cum scrii tu. Același AI scrie:
+
+„Ai văzut apartamentul cu 3 camere sâmbătă și ai întrebat de zgomotul dinspre stradă și de locul de parcare. Proprietarul acceptă să includă un loc de parcare în preț. Vii joi la 18:00, cu soția, să-l vedeți și seara?”
+[/DACĂ]
+
 [DACĂ meserie = altceva]
 Pe site, în primul exemplu, AI-ului i se cere un răspuns pentru un coleg care întreabă când e gata raportul. Prima variantă sună așa:
 
@@ -451,6 +602,10 @@ Dacă scrii des același fel de mesaj, nu porni de la zero de fiecare dată. Și
 [DACĂ meserie = hr] anunțul de angajare și grila de evaluare. [/DACĂ]
 [DACĂ meserie = vanzari] follow-up pe ofertele rămase fără răspuns. [/DACĂ]
 [DACĂ meserie = manager] raportul de status al proiectului. [/DACĂ]
+[DACĂ meserie = consultant] propunerea comercială pornită din brief-ul clientului. [/DACĂ]
+[DACĂ meserie = achizitii] cererea de ofertă către furnizori, ca ofertele să se poată compara. [/DACĂ]
+[DACĂ meserie = financiar] comentariul la abaterile lunii din raportul de management. [/DACĂ]
+[DACĂ meserie = imobiliare] anunțul de proprietate, scris doar din datele verificate. [/DACĂ]
 [DACĂ meserie = altceva] firul de e-mailuri pe care trebuie să-l închizi. [/DACĂ]
 
 Deschide o conversație nouă, lipește textul din plan și adaugă la final:
@@ -527,6 +682,30 @@ A pus lansarea pe „joi, 30 februarie”. Februarie are cel mult 29 de zile.
 A mai scris că 18 sarcini închise din 24 înseamnă 65% din proiect. Înseamnă 75%.
 [/DACĂ]
 
+[DACĂ meserie = consultant]
+A scris că prezentarea finală e programată „joi, 31 septembrie”. Septembrie are 30 de zile, iar clientul ar fi primit o invitație pentru o zi care nu există.
+
+A mai scris că 10% din costurile de 240.000 de lei înseamnă 28.000 de lei pe an. Înseamnă 24.000.
+[/DACĂ]
+
+[DACĂ meserie = achizitii]
+A scris că 120 de baxuri la 18 lei bucata fac 2.060 de lei. Fac 2.160 de lei: diferența de 100 de lei ar fi trecut neobservată într-o comandă.
+
+A mai programat livrarea pe „29 februarie 2027”. Februarie 2027 are 28 de zile, deci furnizorul ar fi primit un termen pentru o zi care nu există.
+[/DACĂ]
+
+[DACĂ meserie = financiar]
+A scris că venitul a crescut de la 400.000 la 450.000 de lei, adică cu 15%. Creșterea e de 12,5%: 50.000 : 400.000 = 0,125.
+
+A mai scris că 120.000, 135.000 și 148.000 de lei fac în total 393.000. Fac 403.000: raportul ar fi ajuns la conducere cu 10.000 de lei în minus la costuri.
+[/DACĂ]
+
+[DACĂ meserie = imobiliare]
+A scris în anunț că 97.200 de euro pentru 54 de mp înseamnă 1.900 de euro pe metru pătrat. Înseamnă 1.800.
+
+A mai scris că un comision de 2% din 85.000 de euro înseamnă 2.100 de euro. Înseamnă 1.700.
+[/DACĂ]
+
 [DACĂ meserie = altceva]
 A pus ședința de buget pe „marți, 31 iunie”. Iunie are 30 de zile.
 
@@ -582,6 +761,22 @@ Sarcina 5 din plan, cererea de reducere, e construită exact pe asta: AI-ul îț
 
 [DACĂ meserie = manager]
 Sarcina 3 din plan, ofertele de la furnizori, e construită exact pe asta: AI-ul îți arată calculul costului total și scrie „NU SE MENȚIONEAZĂ” acolo unde oferta nu spune nimic.
+[/DACĂ]
+
+[DACĂ meserie = consultant]
+Sarcina 3 din plan, cifrele din analiză refăcute înainte de client, e construită exact pe asta: AI-ul îți arată fiecare calcul pas cu pas, iar tu refaci în Excel procentele și totalurile din sumar înainte să trimiți raportul.
+[/DACĂ]
+
+[DACĂ meserie = achizitii]
+Sarcina 5 din plan, reaprovizionarea, e construită exact pe asta: AI-ul își arată calculul pe fiecare rând, iar tu refaci în Excel cifrele a trei produse înainte să comanzi.
+[/DACĂ]
+
+[DACĂ meserie = financiar]
+Sarcina 4 din plan, scenariile pentru buget, e construită exact pe asta: AI-ul îți arată formula fiecărui rând, iar tu refaci în Excel totalul și marja pentru un scenariu înainte să pleci cu cifrele.
+[/DACĂ]
+
+[DACĂ meserie = imobiliare]
+Sarcina 5 din plan, raportul lunar pentru proprietar, e construită exact pe asta: AI-ul îți arată calculul prețului pe metru pătrat, iar tu refaci cifra cu calculatorul și numeri vizionările în agendă înainte să trimiți raportul.
 [/DACĂ]
 
 [DACĂ meserie = altceva]
@@ -649,6 +844,22 @@ A citit opt oferte deschise și a verificat în CRM ultimul contact și termenel
 A citit opt actualizări de la echipă și a comparat termenele cu planul proiectului. Șase sarcini erau pe plan. A marcat două: testarea, cu termen pe 18 decembrie, după lansarea din 15, și instruirea, fără niciun termen.
 [/DACĂ]
 
+[DACĂ meserie = consultant]
+A citit opt interviuri cu clienți și a verificat dacă au acoperit temele din ghid. Șase au acoperit toate cele șase teme. A marcat două: Interviul C, oprit după 20 de minute, cu doar 3 din 6 teme acoperite, și Interviul F, a cărui transcriere lipsește.
+[/DACĂ]
+
+[DACĂ meserie = achizitii]
+A citit opt confirmări de comandă și le-a comparat cu comenzile trimise. Șase corespundeau. A marcat două: Furnizor C, cu prețul de 9,80 lei în loc de 8,90, și Furnizor F, cu 60 de bucăți în loc de 100.
+[/DACĂ]
+
+[DACĂ meserie = financiar]
+A citit opt linii din raportul lunii și le-a comparat cu bugetul. Șase erau în buget. A marcat două: transportul, cu 58.400 de lei față de 40.000 bugetați, adică 18.400 peste buget, și mentenanța, la care valoarea realizată lipsește.
+[/DACĂ]
+
+[DACĂ meserie = imobiliare]
+A citit opt proprietăți și le-a comparat cu cerințele lui Client B: minimum 3 camere și un buget de maximum 110.000 de euro. Șase se potriveau. A marcat două: Proprietatea C, la 129.000 de euro, peste buget, și Proprietatea F, cu 2 camere în loc de minimum 3.
+[/DACĂ]
+
 [DACĂ meserie = altceva]
 A citit opt e-mailuri, a găsit cererile de întâlnire și le-a verificat în calendarul tău. A marcat două: întâlnirea cu un coleg, care se suprapunea cu o ședință, și cererea unei colege, fără nicio oră. Celelalte șase erau gata de confirmat.
 [/DACĂ]
@@ -671,6 +882,10 @@ Cum recunoști o sarcină bună pentru un agent? Bifează trei lucruri:
 [DACĂ meserie = hr] Sarcina 2, prima triere a CV-urilor. Acum o faci în chat, cu câte 10–20 de CV-uri anonimizate. La curs, agentul citește tot dosarul de CV-uri din fișiere. [/DACĂ]
 [DACĂ meserie = vanzari] Sarcina 3, raportul de pipeline. Acum o faci în chat, cu exportul din CRM lipit de mână. La curs, agentul lucrează direct pe export. [/DACĂ]
 [DACĂ meserie = manager] Sarcina 5, abaterile de buget. Acum o faci în chat, cu tabelul lipit. La curs, agentul lucrează direct pe fișierul Excel al bugetului. [/DACĂ]
+[DACĂ meserie = consultant] Sarcina 2, interviurile cu clienții, sintetizate pe teme și citate. Acum o faci în chat, cu transcrierile anonimizate lipite de mână. La curs, agentul citește toate transcrierile din fișiere. [/DACĂ]
+[DACĂ meserie = achizitii] Sarcina 2, confirmările de comandă față de comanda trimisă. Acum o faci în chat, cu câte 10–20 de comenzi anonimizate. La curs, agentul citește toate comenzile și confirmările din fișiere. [/DACĂ]
+[DACĂ meserie = financiar] Sarcina 2, consolidarea bugetelor primite de la departamente. Acum o faci în chat, cu tabelele lipite pe rând. La curs, agentul citește direct toate fișierele Excel ale departamentelor. [/DACĂ]
+[DACĂ meserie = imobiliare] Sarcina 3, potrivirea clienților cu proprietăți. Acum o faci în chat, cu 10–15 proprietăți lipite, fără adrese exacte. La curs, agentul citește tot portofoliul și toate cererile din fișiere. [/DACĂ]
 [DACĂ meserie = altceva] Sarcina 5, exportul încâlcit din Excel. Acum o faci în chat, pe un eșantion. La curs, agentul lucrează pe tot fișierul. [/DACĂ]
 
 Și o regulă care nu se negociază: agentul marchează, tu decizi. Nimic nu pleacă la un client fără acordul tău. La curs vorbim în lecția 4 despre ce are voie să facă singur și ce nu.
@@ -789,6 +1004,22 @@ Exporturile din CRM au nume, telefoane și CUI-uri, iar ofertele au prețuri spe
 
 [DACĂ meserie = manager]
 Începe cu punctul 4: întreabă dacă firma are deja un cont de AI aprobat și ce date ai voie să pui în el. Până afli, numele din echipă devin roluri, iar salariile, evaluările și ofertele confidențiale de la furnizori rămân în afara chatului.
+[/DACĂ]
+
+[DACĂ meserie = consultant]
+Brief-urile, interviurile și datele clienților intră de obicei sub clauze de confidențialitate sau NDA. Înainte să lipești ceva, codezi clienții (Client A, Firma B) și ștergi numele, contactele și cifrele confidențiale. Datele acoperite de NDA nu intră în chat fără acordul clientului. Iar AI-ul doar pregătește: ce recomanzi clientului hotărăști tu.
+[/DACĂ]
+
+[DACĂ meserie = achizitii]
+Contractele, prețurile negociate și condițiile de plată sunt informații comerciale ale firmei, iar facturile au IBAN-uri, CUI-uri și contactele unor oameni. Înainte să lipești ceva, scrii Furnizor A, Furnizor B și ștergi IBAN-urile, CUI-urile și numele persoanelor de contact. Prețurile negociate le folosești doar cu acordul firmei. Iar AI-ul pregătește: de la cine comanzi hotărăști tu.
+[/DACĂ]
+
+[DACĂ meserie = financiar]
+Rapoartele de management, bugetele și prognozele de cash-flow sunt cifre ale firmei, adesea nepublicate. Înainte să lipești ceva, scoți numele clienților, ale furnizorilor și ale angajaților, precum și IBAN-urile, și scrii Client A, Furnizor 1, Departament 1. Salariile pe nume și cifrele nepublicate nu intră în chat fără acordul firmei. Iar AI-ul doar calculează și propune: cifrele care ajung la conducere le verifici și le confirmi tu.
+[/DACĂ]
+
+[DACĂ meserie = imobiliare]
+Proprietarii și clienții au nume, telefoane, adrese exacte, uneori și date despre bani (avans, credit). Pentru AI scrii Proprietar A, Client B și zona, nu adresa. Telefoanele, actele de proprietate și situația financiară a clientului nu ajung în chat. Iar anunțul îl publici doar cu acordul proprietarului și doar cu ce ai verificat tu.
 [/DACĂ]
 
 [DACĂ meserie = altceva]
@@ -964,6 +1195,22 @@ Sarcina 3, raportul de pipeline. Rulează-l pe exportul de la sfârșit de an: v
 Sarcina 4, planul proiectului. Dacă ai un proiect care pornește în ianuarie, fă-i acum etapele, dependențele și riscurile. Duratele rămân ipoteze, pe care le corectezi cu echipa când se întoarce.
 [/DACĂ]
 
+[DACĂ meserie = consultant]
+Sarcina 3, cifrele din analiză, refăcute înainte de client. Rulează-o pe ultimul raport trimis înainte de sărbători: vezi repede dacă erau date sau procente care nu se legau și ce ai fi prins înainte de ședința din ianuarie.
+[/DACĂ]
+
+[DACĂ meserie = achizitii]
+Sarcina 5, reaprovizionarea. Rulează-o pe stocul de la sfârșit de an: vezi ce produse se termină înainte să ajungă o comandă nouă și ce trebuie comandat înainte ca furnizorii să intre în pauza de sărbători.
+[/DACĂ]
+
+[DACĂ meserie = financiar]
+Sarcina 3, cash-flow-ul pe 13 săptămâni. Rulează-l pe soldul de la sfârșit de an și pe plățile din ianuarie: vezi din timp ce săptămâni sunt strânse și ce încasări merită urmărite înainte de prima plată mare.
+[/DACĂ]
+
+[DACĂ meserie = imobiliare]
+Sarcina 5, raportul lunar pentru proprietar. Rulează-l pentru fiecare proprietate rămasă în vânzare sau în închiriere: vezi câte vizionări au fost, ce obiecții s-au repetat și ce poți propune proprietarului în ianuarie, cu cifrele în față.
+[/DACĂ]
+
 [DACĂ meserie = altceva]
 Sarcina 4, aceleași întrebări de la colegi, același răspuns corect. Alege procedura despre care ești întrebat cel mai des și pregătește-ți acum răspunsurile. În prima săptămână din ianuarie te vor întreba mulți aceleași lucruri.
 [/DACĂ]
@@ -1031,6 +1278,10 @@ Dacă ai o întrebare înainte să te hotărăști, răspunde-mi direct aici.
   - hr: Ce poți construi în HR în 5 săptămâni
   - vanzari: Ce poți construi în vânzări în 5 săptămâni
   - manager: Ce poate construi un manager în 5 săptămâni
+  - consultant: Ce poate construi un consultant în 5 săptămâni
+  - achizitii: Ce poți construi în achiziții în 5 săptămâni
+  - financiar: Ce poți construi în financiar în 5 săptămâni
+  - imobiliare: Ce poate construi un agent imobiliar în 5 săptămâni
   - altceva: Ce poți construi în 5 săptămâni, din munca ta
 - **Preview:** Un proiect final pornit de la o sarcină pe care o faci deja în fiecare săptămână.
 
@@ -1102,6 +1353,42 @@ Raportul de status al proiectului tău.
 - Lecția 5: verificarea termenelor și a cifrelor, ca raportul să nu spună „în grafic” când două etape întârzie.
 - Lecția 6: raportul se pregătește singur, în aceeași zi a săptămânii.
 - La final: raportul săptămânal cu ce e livrat, ce întârzie și ce ai nevoie de la conducere, în câteva minute de verificat.
+[/DACĂ]
+
+[DACĂ meserie = consultant]
+Un proiect de consultanță, de la brief la raportul de progres.
+- Lecția 1: un asistent care știe cum scrii propunerile și prezentările și cum vorbești cu clienții.
+- Lecția 2: un agent care citește transcrierile interviurilor și le compară cu ghidul tău.
+- Lecția 3: rețeta ta de propunere, aceeași la fiecare brief nou.
+- Lecția 4: regulile pentru datele clienților, adică ce intră în chat și ce rămâne sub NDA.
+- La final: sinteza interviurilor, cu citatul la fiecare temă, și raportul de progres, gata de verificat. Ce recomanzi clientului hotărăști tu.
+[/DACĂ]
+
+[DACĂ meserie = achizitii]
+Comenzile de la cererea de ofertă la livrare.
+- Lecția 1: un asistent care știe cum scrii furnizorilor și ce ceri de obicei.
+- Lecția 2: un agent care citește confirmările de comandă și le compară cu comenzile trimise.
+- Lecția 4: regulile pentru datele din contracte și facturi, adică ce intră în chat și ce nu.
+- Lecția 6: lista livrărilor întârziate pornește singură în fiecare luni dimineața.
+- La final: confirmările verificate, comenzile întârziate marcate și mesajele către furnizori, gata de aprobat. Cu cine comanzi hotărăști tu.
+[/DACĂ]
+
+[DACĂ meserie = financiar]
+Raportul lunar de management, de la export la nota pentru conducere.
+- Lecția 1: un asistent care știe indicatorii firmei și cum scrii tu comentariile.
+- Lecția 2: un agent care citește exportul și bugetele din fișiere și calculează abaterile, cu formula arătată.
+- Lecția 5: măsurarea cât de des greșește AI-ul la calcule, ca să nu ajungă o cifră inventată în raport.
+- Lecția 6: raportul se pregătește singur, în prima zi lucrătoare după închidere.
+- La final: tabelul de abateri cu comentarii și nota de o pagină, gata de verificat. Cifrele care ajung la conducere le confirmi tu.
+[/DACĂ]
+
+[DACĂ meserie = imobiliare]
+Portofoliul și clienții tăi, de la cerere la vizionare.
+- Lecția 1: un asistent care știe cum scrii anunțurile și cum răspunzi clienților.
+- Lecția 2: un agent care citește portofoliul și cererile clienților și le potrivește.
+- Lecția 4: mesajele pleacă doar după ce le aprobi, iar datele proprietarilor rămân protejate.
+- Lecția 6: după fiecare vizionare din calendar, follow-up-ul e pregătit singur.
+- La final: în fiecare dimineață, clienții potriviți cu proprietățile noi și mesajele de după vizionări, gata de aprobat. Ce propui fiecărui client hotărăști tu.
 [/DACĂ]
 
 [DACĂ meserie = altceva]
@@ -1777,7 +2064,7 @@ Dacă ai o problemă cu plata sau ai nevoie de câteva zile în plus, răspunde-
 **Contact fields**
 
 - `prenume` (fallback: none; write "Salut," without the name)
-- `meserie`: avocat, contabil, marketing, antreprenor, hr, vanzari, manager, altceva. Plus `meserie_text` for what an "altceva" visitor typed. `{{meserie}}` in the A0 subject shows "avocat", "contabil", "marketing", "antreprenor", "HR" (for hr), "vânzări" (for vanzari) or "manager"; altceva has its own subject ("munca de birou", matching the plan title). `meserie_text` appears only in the altceva block of A0, as typed, never lowercased.
+- `meserie`: avocat, contabil, marketing, antreprenor, hr, vanzari, manager, consultant, achizitii, financiar, imobiliare, altceva. Plus `meserie_text` for what an "altceva" visitor typed. `{{meserie}}` in the A0 subject shows "avocat", "contabil", "marketing", "antreprenor", "HR" (for hr), "vânzări" (for vanzari), "manager", "consultant", "achiziții" (for achizitii), "analist financiar" (for financiar) or "agent imobiliar" (for imobiliare); altceva has its own subject ("munca de birou", matching the plan title). `meserie_text` appears only in the altceva block of A0, as typed, never lowercased.
 - `marketing` (true / false), from the dialog tick or the later opt-in on plan.html, stored with the consent text version, the source (lab / price / closing / plan) and the timestamp
 - Optional, from the plan-page questions: `platitor` (eu / firma), `ore_saptamana`, `foloseste_ai`
 - Buyers: `plan` (integral / rate), `nume_firma`, `data_rata_2` (payment date + 1 month, capped at the last day of that month, exactly as the checkout shows it; the Stripe schedule uses the same date), `prezenta_sesiuni`, `data_limita_retragere` (payment date + 14 days), `cerere_incepere` (true / false, the checkout's express request to start early)

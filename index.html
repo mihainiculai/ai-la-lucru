@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
-<script>if (/[?&]pentru=(avocat|contabil|marketing|antreprenor|hr|vanzari|manager)\b/.test(location.search)) document.documentElement.classList.add("ad-variant");</script>
+<script>if (/[?&]pentru=(avocat|contabil|marketing|antreprenor|hr|vanzari|manager|consultant|achizitii|financiar|imobiliare)\b/.test(location.search)) document.documentElement.classList.add("ad-variant");</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"AI la lucru","description":"Curs live de AI în română pentru profesioniști: 10 sesiuni în 5 săptămâni, teme cu feedback scris și un proiect din munca ta.","inLanguage":"ro","provider":{"@type":"Organization","name":"LUCID LABS S.R.L."},"offers":{"@type":"Offer","price":"2190","priceCurrency":"RON","availability":"https://schema.org/InStock","validThrough":"2027-01-31T23:59:00+02:00","category":"Paid"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","startDate":"2027-02-02","endDate":"2027-03-04","courseSchedule":{"@type":"Schedule","repeatFrequency":"P1W","byDay":["https://schema.org/Tuesday","https://schema.org/Thursday"],"startTime":"19:00","endTime":"20:30","duration":"PT1H30M","repeatCount":5},"instructor":[{"@type":"Person","name":"Ștefan Uifalean"},{"@type":"Person","name":"Mihai Niculai"}]}}</script>
 <style>
 /* =========================================================
@@ -358,18 +358,7 @@ html { scrollbar-gutter: stable; }
 .opt b { display: block; font-size: var(--fs-m); font-weight: 650; }
 .opt small { display: block; font-size: var(--fs-s); color: var(--text-2); line-height: 1.35; }
 .opt.wide { grid-column: 1 / -1; min-height: 60px; }
-.other-row { display: none; gap: var(--sp-3); margin-top: var(--sp-3); padding: var(--sp-4); border-radius: var(--r-m); background: var(--card); box-shadow: inset 0 0 0 2px var(--accent); }
-.other-row.show { display: grid; animation: show-in var(--d-panel) var(--ease-decelerate) both; }
 @keyframes show-in { from { opacity: 0; transform: translateY(-4px); } }
-.other-row label { display: block; font-size: var(--fs-m); font-weight: 650; }
-.other-field { display: flex; align-items: center; gap: var(--sp-2); padding: 6px 6px 6px var(--sp-4); border-radius: var(--r-pill); background: var(--sec-bg); box-shadow: inset 0 0 0 1.5px var(--control-line); transition: box-shadow var(--d-hover) var(--ease-standard); }
-.other-field:focus-within { box-shadow: inset 0 0 0 2px var(--accent); }
-.other-field input { flex: 1; min-width: 0; min-height: 40px; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: var(--fs-m); }
-.other-field input::placeholder { color: var(--text-2); opacity: 1; }
-.other-field .btn { flex: none; }
-.other-hint { margin-top: 2px; font-size: var(--fs-s); line-height: 1.4; color: var(--text-2); text-wrap: pretty; }
-@media (min-width: 900px) { .other-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: var(--sp-8); margin-top: var(--sp-4); padding: var(--sp-5) var(--sp-6); border-radius: var(--r-l); } }
-@media (max-width: 599px) { .other-field { flex-direction: column; align-items: stretch; padding: 6px; border-radius: var(--r-l); } .other-field input { padding: 0 var(--sp-3); min-height: 44px; } }
 @media (max-width: 899px) { .opt { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: var(--sp-2); row-gap: 2px; align-content: start; min-height: 0; padding: var(--sp-3); } .opt > span:not(.dot) { display: contents; } .opt small { grid-column: 1 / -1; } }
 @media (min-width: 900px) { .picker { grid-template-columns: repeat(4, minmax(0, 1fr)); } .opt.wide { grid-column: auto; min-height: 76px; } }
 
@@ -923,9 +912,12 @@ a { text-underline-offset: 3px; }
           <button class="opt" aria-pressed="false" data-prof="hr"><span class="dot" aria-hidden="true"></span><span><b>HR</b><small>Recrutare, angajați, pontaj</small></span></button>
           <button class="opt" aria-pressed="false" data-prof="vanzari"><span class="dot" aria-hidden="true"></span><span><b>Vânzări</b><small>Oferte, follow-up, pipeline</small></span></button>
           <button class="opt" aria-pressed="false" data-prof="manager"><span class="dot" aria-hidden="true"></span><span><b>Manager</b><small>Echipă, proiecte, rapoarte</small></span></button>
-          <button class="opt" aria-pressed="false" data-prof="altceva" id="optOther"><span class="dot" aria-hidden="true"></span><span><b>Altceva</b><small>Scrie tu ce faci</small></span></button>
+          <button class="opt" aria-pressed="false" data-prof="consultant"><span class="dot" aria-hidden="true"></span><span><b>Consultant</b><small>Propuneri, analize, prezentări</small></span></button>
+          <button class="opt" aria-pressed="false" data-prof="achizitii"><span class="dot" aria-hidden="true"></span><span><b>Achiziții</b><small>Furnizori, oferte, comenzi</small></span></button>
+          <button class="opt" aria-pressed="false" data-prof="financiar"><span class="dot" aria-hidden="true"></span><span><b>Financiar</b><small>Bugete, rapoarte, cash-flow</small></span></button>
+          <button class="opt" aria-pressed="false" data-prof="imobiliare"><span class="dot" aria-hidden="true"></span><span><b>Imobiliare</b><small>Anunțuri, clienți, vizionări</small></span></button>
+          <button class="opt" aria-pressed="false" data-prof="altceva" id="optOther"><span class="dot" aria-hidden="true"></span><span><b>Altceva</b><small>Exemple generale de birou</small></span></button>
         </div>
-        <div class="other-row" id="otherRow"><div class="other-text"><label for="otherInput">Cu ce te ocupi?</label><p class="other-hint">Scrie meseria ta și îți alegem exemplele cele mai apropiate. Dacă lași gol, vezi exemplele generale de birou.</p></div><div class="other-field"><input id="otherInput" type="text" maxlength="40" autocomplete="organization-title" placeholder="De exemplu: medic, arhitect, profesor"><button class="btn sm" id="otherGo">Vezi exemplele</button></div></div>
       </div>
 
       <div class="demo-body" id="carouselStep" hidden>
@@ -933,7 +925,7 @@ a { text-underline-offset: 3px; }
           <h2 id="demoTitle">Trei exemple din munca de birou</h2>
           <button class="change" id="changeProf">Schimbă<span class="wide-only"> meseria</span></button>
         </div>
-        <p class="demo-note" id="demoNote" hidden></p>
+        <p class="demo-note" id="demoNote" hidden>Nu e meseria ta în listă? La curs lucrezi pe cazuri din munca ta.</p>
         <div class="carousel-top">
           <div class="tabs" role="tablist" aria-label="Exemple">
             <button class="tab" role="tab" aria-selected="true" aria-controls="s0" id="t0">1. Contextul</button>
@@ -1011,13 +1003,14 @@ a { text-underline-offset: 3px; }
     </div>
     <form class="plan-form" id="planForm" novalidate>
       <fieldset class="dlg-prof" id="dlgProf" hidden aria-describedby="dlgProf-err"><legend>Cu ce te ocupi?</legend><div class="dlg-chips">
-        <label><input type="radio" name="dprof" value="avocat">Avocat</label><label><input type="radio" name="dprof" value="contabil">Contabil</label><label><input type="radio" name="dprof" value="marketing">Marketing</label><label><input type="radio" name="dprof" value="antreprenor">Antreprenor</label><label><input type="radio" name="dprof" value="hr">HR</label><label><input type="radio" name="dprof" value="vanzari">Vânzări</label><label><input type="radio" name="dprof" value="manager">Manager</label><label><input type="radio" name="dprof" value="altceva">Altceva</label>
+        <label><input type="radio" name="dprof" value="avocat">Avocat</label><label><input type="radio" name="dprof" value="contabil">Contabil</label><label><input type="radio" name="dprof" value="marketing">Marketing</label><label><input type="radio" name="dprof" value="antreprenor">Antreprenor</label><label><input type="radio" name="dprof" value="hr">HR</label><label><input type="radio" name="dprof" value="vanzari">Vânzări</label><label><input type="radio" name="dprof" value="manager">Manager</label><label><input type="radio" name="dprof" value="consultant">Consultant</label><label><input type="radio" name="dprof" value="achizitii">Achiziții</label><label><input type="radio" name="dprof" value="financiar">Financiar</label><label><input type="radio" name="dprof" value="imobiliare">Imobiliare</label><label><input type="radio" name="dprof" value="altceva">Altceva</label>
       </div><span class="dlg-err" id="dlgProf-err" aria-live="polite"></span></fieldset>
       <div class="dlg-field"><label for="leadEmail">E-mail</label><input class="dlg-input" id="leadEmail" name="email" type="email" inputmode="email" autocomplete="email" enterkeyhint="next" required aria-describedby="leadEmail-err"><span class="dlg-err" aria-live="polite" id="leadEmail-err"></span></div>
       <div class="dlg-row">
         <div class="dlg-field"><label for="leadName">Prenume</label><input class="dlg-input" id="leadName" name="name" autocomplete="given-name" enterkeyhint="next" required aria-describedby="leadName-err"><span class="dlg-err" aria-live="polite" id="leadName-err"></span></div>
         <div class="dlg-field"><label for="leadPhone">Telefon <span class="dlg-opt">(opțional)</span></label><input class="dlg-input" id="leadPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="send" placeholder="07xx xxx xxx" aria-describedby="leadPhone-err"><span class="dlg-err" id="leadPhone-err" aria-live="polite"></span></div>
       </div>
+      <div class="dlg-field" id="leadJobField" hidden><label for="leadJob">Meseria ta <span class="dlg-opt">(opțional)</span></label><input class="dlg-input" id="leadJob" name="job" maxlength="40" autocomplete="organization-title" enterkeyhint="next" placeholder="De exemplu: medic, arhitect, profesor"></div>
       <label class="dlg-tick" id="phoneTick" hidden><input type="checkbox" id="leadCall"><span>Vreau să vorbim despre curs la telefon sau pe WhatsApp. Pot renunța oricând.</span></label>
       <label class="dlg-tick"><input type="checkbox" id="leadConsent"><span id="leadConsentText">Vreau și e-mailurile despre curs: exemple din munca mea, programa și data de start.</span></label>
       <button class="btn" type="submit" id="planSubmit">Trimite-mi planul</button>
@@ -1145,8 +1138,8 @@ a { text-underline-offset: 3px; }
   <a class="btn sm" href="inscriere.html" data-cta="bar">Rezervă-ți locul</a>
 </aside>
 
-<script src="demos.js?v=20261128d"></script>
-<script src="funnel.js?v=20261128d"></script>
+<script src="demos.js?v=202611281900"></script>
+<script src="funnel.js?v=202611281900"></script>
 <script>
 (() => {
   const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1246,11 +1239,12 @@ a { text-underline-offset: 3px; }
   if ('ResizeObserver' in window) { const ro = new ResizeObserver(() => fitTrack()); slides.forEach(s => ro.observe(s)); }
 
   /* ---------- Demos: profession step ---------- */
-  const opts = $$('.opt'), otherRow = $('#otherRow'), otherInput = $('#otherInput');
+  const opts = $$('.opt');
   async function openCarousel(key) {
     await swapView(() => {
       $('#pickStep').hidden = true; $('#carouselStep').hidden = false;
       renderProf(key);
+      $('#demoNote').hidden = key !== 'altceva';
       goTo(0, false);
       const top = $('#demo').getBoundingClientRect().top;
       if (top < -8 || top > innerHeight * 0.25) window.scrollTo({ top: scrollY + top - (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0), behavior: 'instant' });
@@ -1260,32 +1254,8 @@ a { text-underline-offset: 3px; }
   }
   opts.forEach(o => o.addEventListener('click', () => {
     opts.forEach(x => x.setAttribute('aria-pressed', String(x === o)));
-    if (o.id === 'optOther') { otherRow.classList.add('show'); otherInput.focus(); return; }
-    otherRow.classList.remove('show'); $('#demoNote').hidden = true;
     openCarousel(o.dataset.prof);
   }));
-  // What people type under "Altceva" often is one of the listed jobs in other words; the specific jobs
-  // come before "manager", so "manager de vânzări" lands on sales and "HR manager" on HR.
-  const JOB_WORDS = [
-    ['avocat', /\b(avoca|juris|juridic|notar|legal|executor judec)/],
-    ['contabil', /\b(contab|audit|fiscal|salariz)/],
-    ['hr', /\b(hr|resurse umane|recrut|talent|people)\b|\brecrut/],
-    ['marketing', /\b(marketing|marketer|social media|copywrit|publicit|seo|ppc|pr|comunicare|brand)\b|\b(marketing|copywrit|publicit)/],
-    ['vanzari', /\b(vanzari|vanzator|sales|comercial|account manager|key account|business development|imobiliar|broker)/],
-    ['antreprenor', /\b(antreprenor|patron|fondator|founder|freelanc|pfa|proprietar|administrator de firma|magazin online)/],
-    ['manager', /\b(manager|team lead|director|sef|coordonator|product owner|scrum|pm)\b|\bmanager/],
-  ];
-  const matchJob = v => { const s = v.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); const hit = JOB_WORDS.find(([, re]) => re.test(s)); return hit ? hit[0] : 'altceva'; };
-  const goOther = () => {
-    const v = otherInput.value.trim(), note = $('#demoNote'), key = v ? matchJob(v) : 'altceva';
-    note.hidden = !v;
-    note.textContent = !v ? '' : key === 'altceva'
-      ? `Ai scris: ${v}. Exemplele de mai jos sunt generale; la curs lucrezi cu cazuri din munca ta.`
-      : `Ai scris: ${v}. Ți-am ales exemplele cele mai apropiate de munca ta.`;
-    openCarousel(key);
-  };
-  $('#otherGo').addEventListener('click', goOther);
-  otherInput.addEventListener('keydown', e => { if (e.key === 'Enter') goOther(); });
   $('#changeProf').addEventListener('click', async () => {
     await swapView(() => { $('#pickStep').hidden = false; $('#carouselStep').hidden = true; });
     (opts.find(o => o.getAttribute('aria-pressed') === 'true') || opts[0]).focus({ preventScroll: true });
@@ -1409,11 +1379,14 @@ a { text-underline-offset: 3px; }
   /* ---------- Lab capture: the plan for your job, by e-mail ---------- */
   const F = window.Funnel;
   const dlg = $('#planDialog'), labCta = $('#labCta');
-  const ofJob = () => { if (curKey !== 'altceva') return (F && F.PROFS[curKey] ? F.PROFS[curKey].of : curKey); const v = otherInput.value.trim(); return v ? v.replace(/^\p{Lu}(?!\p{Lu})/u, c => c.toLowerCase()) : 'birou'; };
+  const ofJob = () => (F && F.PROFS[curKey] ? F.PROFS[curKey].of : curKey);
+  // People who chose "Altceva" can say what they do; it is optional and only personalises the plan page and the first e-mail.
+  const syncJobField = () => { const pf = $('#dlgProf'); $('#leadJobField').hidden = !(curKey === 'altceva' && (pf.hidden || !!pf.querySelector('input:checked'))); };
   function openPlan(fromOutside) {
     const pf = $('#dlgProf'); pf.hidden = !fromOutside;
     if (fromOutside) { const picked = opts.find(o => o.getAttribute('aria-pressed') === 'true'); pf.querySelectorAll('input').forEach(r => { r.checked = !!picked && r.value === picked.dataset.prof; }); $('#dlgProf-err').textContent = ''; }
     { const noJob = !pf.hidden && !pf.querySelector('input:checked'); const pl = !noJob && curKey !== 'altceva' && F && F.PROFS[curKey] ? F.PROFS[curKey].plural : ''; $('#leadConsentText').textContent = pl ? `Vreau și e-mailurile pentru ${pl}: în primele două săptămâni, câte un exemplu la două zile, apoi programa și data de start.` : 'Vreau și e-mailurile despre curs: în primele două săptămâni, câte un exemplu la două zile, apoi programa și data de start.'; }
+    syncJobField();
     $('#planDlgTitle').textContent = fromOutside ? 'Planul pentru munca ta' : `Planul tău pentru munca de ${ofJob()}`;
     const lead = F ? F.store.get('lead') : null;
     if (lead) { if (lead.name && !$('#leadName').value) $('#leadName').value = lead.name; if (lead.email && !$('#leadEmail').value) $('#leadEmail').value = lead.email; }
@@ -1427,7 +1400,7 @@ a { text-underline-offset: 3px; }
   let planSource = 'lab';
   $$('[data-plan-open]').forEach(b => b.addEventListener('click', () => { planSource = b.closest('#pret') ? 'pret' : 'closing'; openPlan(true); }));
   $('#planOpen').addEventListener('click', () => { planSource = 'lab'; });
-  $('#dlgProf').addEventListener('change', e => { curKey = e.target.value; const pl = curKey !== 'altceva' && F && F.PROFS[curKey] ? F.PROFS[curKey].plural : ''; $('#leadConsentText').textContent = pl ? `Vreau și e-mailurile pentru ${pl}: în primele două săptămâni, câte un exemplu la două zile, apoi programa și data de start.` : 'Vreau și e-mailurile despre curs: în primele două săptămâni, câte un exemplu la două zile, apoi programa și data de start.'; });
+  $('#dlgProf').addEventListener('change', e => { curKey = e.target.value; syncJobField(); const pl = curKey !== 'altceva' && F && F.PROFS[curKey] ? F.PROFS[curKey].plural : ''; $('#leadConsentText').textContent = pl ? `Vreau și e-mailurile pentru ${pl}: în primele două săptămâni, câte un exemplu la două zile, apoi programa și data de start.` : 'Vreau și e-mailurile despre curs: în primele două săptămâni, câte un exemplu la două zile, apoi programa și data de start.'; });
   function closePlan() {
     if (reduced() || !dlg.open) { dlg.close(); return; }
     dlg.classList.add('is-closing');
@@ -1458,7 +1431,7 @@ a { text-underline-offset: 3px; }
     if (ph.value.trim() && phv.replace(/[^0-9]/g, '').length < 9) { $('#leadPhone-err').textContent = 'Numărul pare incomplet. Îl poți și lăsa gol.'; ph.setAttribute('aria-invalid', 'true'); ph.focus(); return; }
     $('#leadPhone-err').textContent = ''; ph.removeAttribute('aria-invalid');
     const btn = $('#planSubmit'); if (btn.getAttribute('aria-disabled') === 'true') return; btn.setAttribute('aria-disabled', 'true'); btn.textContent = 'Se trimite…';
-    if (F) { F.store.set('lead', { name: name.value.trim(), email: email.value.trim(), prof: curKey, job: curKey === 'altceva' ? otherInput.value.trim() : '', marketing: $('#leadConsent').checked, phone: $('#leadCall').checked ? $('#leadPhone').value.trim() : '', call: !!$('#leadPhone').value.trim() && $('#leadCall').checked, at: Date.now() }); F.track('lead', { prof: curKey, source: planSource, marketing: $('#leadConsent').checked }); }
+    if (F) { F.store.set('lead', { name: name.value.trim(), email: email.value.trim(), prof: curKey, job: curKey === 'altceva' ? $('#leadJob').value.trim() : '', marketing: $('#leadConsent').checked, phone: $('#leadCall').checked ? $('#leadPhone').value.trim() : '', call: !!$('#leadPhone').value.trim() && $('#leadCall').checked, at: Date.now() }); F.track('lead', { prof: curKey, source: planSource, marketing: $('#leadConsent').checked }); }
     setTimeout(() => { location.href = 'plan.html?p=' + encodeURIComponent(curKey) + '&nou=1'; }, 500);
   });
 
@@ -1646,6 +1619,10 @@ a { text-underline-offset: 3px; }
     hr: 'Zece sesiuni live în 5 săptămâni, pentru oameni de HR: anunțuri, CV-uri și întrebările angajaților, cu un AI pe care înveți să-l verifici. Nu trebuie să fii din IT.',
     vanzari: 'Zece sesiuni live în 5 săptămâni, pentru oameni de vânzări: oferte, follow-up și pipeline, cu un AI pe care înveți să-l verifici. Nu trebuie să fii din IT.',
     manager: 'Zece sesiuni live în 5 săptămâni, pentru manageri: rapoarte, planuri și feedback pentru echipă, cu un AI pe care înveți să-l verifici. Nu trebuie să fii din IT.',
+    consultant: 'Zece sesiuni live în 5 săptămâni, pentru consultanți: propuneri, interviuri și rapoarte pentru client, cu un AI pe care înveți să-l verifici. Nu trebuie să fii din IT.',
+    achizitii: 'Zece sesiuni live în 5 săptămâni, pentru oameni de achiziții: cereri de ofertă, comenzi și livrări, cu un AI pe care înveți să-l verifici. Nu trebuie să fii din IT.',
+    financiar: 'Zece sesiuni live în 5 săptămâni, pentru oameni din financiar: abateri, bugete și cash-flow, cu un AI pe care înveți să-l verifici. Nu trebuie să fii din IT.',
+    imobiliare: 'Zece sesiuni live în 5 săptămâni, pentru agenți imobiliari: anunțuri, cereri și vizionări, cu un AI pe care înveți să-l verifici. Nu trebuie să fii din IT.',
   };
   if (LEDE[pentru]) {
     $('#top .lede').textContent = LEDE[pentru];

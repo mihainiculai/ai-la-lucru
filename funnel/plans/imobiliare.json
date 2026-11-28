@@ -1,0 +1,67 @@
+{
+  "of": "agent imobiliar",
+  "promise": "Cinci sarcini din munca ta de agent imobiliar: anunțul, cererile, potrivirea clienților, follow-up-ul și raportul pentru proprietar.",
+  "today": {
+    "title": "Încearcă azi: anunțul scris doar din datele proprietății",
+    "why": "Ai oricum o proprietate de listat. În 10 minute ai titlul, descrierea și lista de confirmat cu proprietarul, fără nimic inventat.",
+    "prompt": "Ești agent imobiliar în România și scrii anunțul pentru [apartament / casă / teren], de [vânzare / închiriere], pentru [portalul pe care publici sau pagina agenției]. Mai jos sunt datele verificate ale proprietății: [tip, camere, suprafață utilă, etaj, zonă, dotări, preț cerut, ce spune Proprietar A].\n1. Titlu de maximum 70 de caractere.\n2. Descriere de maximum 150 de cuvinte, cu avantajele reale în ordinea importanței pentru un cumpărător.\n3. Lista „Detalii”: câte un rând pentru fiecare dată de mai jos.\n4. Lista „De confirmat cu proprietarul”: ce lipsește din date.\nDescrie doar ce scrie mai jos. Nu adăuga dotări, vecinătăți, distanțe, vedere, orientare, an sau stare pe care nu ți le-am dat. Nu inventa prețuri, suprafețe sau adrese: scrie „DE COMPLETAT”. Marchează ce nu e clar.\n\nDatele proprietății: [lipește aici, fără adresa exactă, telefon sau numele proprietarului]"
+  },
+  "tasks": [
+    {
+      "title": "Anunțul de proprietate, doar din datele verificate",
+      "pain": "Scrii anunțuri după formule care seamănă toate, iar când te grăbești ajunge în text câte o dotare sau o distanță pe care n-ai verificat-o.",
+      "give": "Datele proprietății: camere, suprafață, etaj, zonă, dotări, preț, ce spune proprietarul, fără adresă exactă sau telefon",
+      "get": "Titlu, descriere sub 150 de cuvinte, lista „Detalii” și lista „De confirmat cu proprietarul”",
+      "prompt": "Ești agent imobiliar în România și scrii anunțul pentru [apartament / casă / teren], de [vânzare / închiriere], pentru [portalul pe care publici sau pagina agenției]. Mai jos sunt datele verificate ale proprietății: [tip, camere, suprafață utilă, etaj, zonă, dotări, preț cerut, ce spune Proprietar A].\n1. Titlu de maximum 70 de caractere.\n2. Descriere de maximum 150 de cuvinte, cu avantajele reale în ordinea importanței pentru un cumpărător.\n3. Lista „Detalii”: câte un rând pentru fiecare dată de mai jos.\n4. Lista „De confirmat cu proprietarul”: ce lipsește din date.\nDescrie doar ce scrie mai jos. Nu adăuga dotări, vecinătăți, distanțe, vedere, orientare, an sau stare pe care nu ți le-am dat. Nu inventa prețuri, suprafețe sau adrese: scrie „DE COMPLETAT”. Marchează ce nu e clar.\n\nDatele proprietății: [lipește aici, fără adresa exactă, telefon sau numele proprietarului]",
+      "check": "Compară fiecare rând cu datele și actele proprietății; șterge orice dotare sau distanță care nu e acolo. Publici cu acordul proprietarului.",
+      "saves": "Estimare: cam 30–40 de minute la fiecare anunț nou",
+      "lesson": 3,
+      "course": "La curs, felul tău de a scrie anunțuri devine o rețetă pe care o rulezi la fiecare proprietate nouă."
+    },
+    {
+      "title": "Răspunsul la cererea primită de pe portal",
+      "pain": "Același „Mai este disponibil?” vine de zeci de ori, iar răspunsul grăbit uită prețul, intervalul de vizionare sau ce nu știi încă.",
+      "give": "Datele confirmate ale proprietății, intervalele tale libere și mesajul clientului, fără nume sau telefon",
+      "get": "Un răspuns sub 90 de cuvinte cu două intervale de vizionare și „DE VERIFICAT CU PROPRIETARUL” unde nu știi",
+      "prompt": "Ești agent imobiliar în România și răspunzi unei cereri primite pe [portal] pentru proprietatea de mai jos. Datele ei confirmate: [lipește aici]. Intervalele mele libere pentru vizionare: [zile și ore]. Mesajul clientului: [Client B, fără nume sau telefon].\nScrie răspunsul: maximum 90 de cuvinte, la [tu / dumneavoastră], în ordinea: răspunsul la întrebarea clientului, o informație utilă din date, două intervale pentru vizionare, un singur pas următor.\nRăspunde doar din datele date. Dacă întreabă ceva ce nu e în ele (preț negociabil, cheltuieli, acte, vecini), scrie „DE VERIFICAT CU PROPRIETARUL”, nu răspunde din memorie. Nu promite reduceri sau disponibilitate. La final, listează ce ai presupus.",
+      "check": "Verifică prețul și intervalele față de agendă și datele proprietății. Unde scrie „DE VERIFICAT CU PROPRIETARUL”, răspunzi tu după ce afli.",
+      "saves": "Estimare: cam 5–10 minute la fiecare cerere nouă",
+      "lesson": 1,
+      "course": "La curs, asistentul cunoaște deja portofoliul și felul tău de a răspunde, așa că lipești doar mesajul clientului."
+    },
+    {
+      "title": "Clientul și portofoliul: ce proprietăți i se potrivesc",
+      "pain": "Clientul vrea trei camere sub un buget, iar tu răsfoiești lista de la zero, cu riscul să-i arăți ceva peste buget sau cu o cameră în minus.",
+      "give": "Cerințele clientului (obligatorii și dorite) și 10–15 proprietăți din portofoliu, cu preț, camere, suprafață și zonă",
+      "get": "Tabel pe cerințe cu prețul pe mp, ordinea de prezentare și mesajul cu primele 3 propuneri",
+      "prompt": "Ești agent imobiliar în România. Mai jos ai cerințele lui Client B (buget maxim, camere, zonă, ce e obligatoriu și ce e dorit) și [număr] proprietăți din portofoliul meu: Proprietatea A, B etc., cu preț, camere, suprafață utilă, zonă, dotări.\n1. Tabel: proprietate | fiecare cerință obligatorie (da / nu / neclar) | prețul pe metru pătrat, cu calculul (preț ÷ suprafață).\n2. Ordinea în care i le prezint, cu motivul într-o propoziție, din cerințele lui.\n3. Pentru fiecare, ce dorințe nu se potrivesc, ca să i le spun cinstit.\n4. Mesaj de maximum 100 de cuvinte, cu primele 3 propuneri.\nCompară doar cu datele de mai jos. Nu inventa dotări, distanțe sau prețuri și nu compara cu piața. Unde lipsesc date, scrie „neclar”.\n\nCerințe: [lipește aici]\nProprietăți: [lipește, fără adrese exacte]",
+      "check": "Deschide în portofoliu cel puțin trei proprietăți marcate „da” și refă prețul pe mp. Ce e „neclar” întrebi tu proprietarul.",
+      "saves": "Estimare: cam 30 de minute la fiecare client nou",
+      "lesson": 2,
+      "course": "La curs, agentul citește tot portofoliul și toate cererile din fișiere, iar tu primești potrivirile și mesajele de verificat."
+    },
+    {
+      "title": "După vizionare: follow-up pentru client și pentru proprietar",
+      "pain": "După trei vizionări pe zi, notițele sunt rupte, clientul așteaptă ce i-ai promis, iar proprietarul află abia târziu ce a spus lumea.",
+      "give": "Notițele tale brute după vizionare: întrebări, reacții, ce ai promis să afli, ce a acceptat proprietarul",
+      "get": "Tabel de întrebări cu răspunsul din notițe, mesaj pentru client cu un pas următor și mesaj pentru proprietar",
+      "prompt": "Ești agent imobiliar în România. Azi e [data]. Mai jos sunt notițele mele după vizionarea la Proprietatea A cu Client B: ce a întrebat, ce i-a plăcut, ce l-a deranjat, ce am promis să aflu, ce a acceptat până acum Proprietar A.\n1. Tabel: întrebarea clientului | răspunsul din notițe | „DE AFLAT”, dacă lipsește.\n2. Mesaj de follow-up pentru client, maximum 90 de cuvinte, la [tu / dumneavoastră]: ce a spus el, ce am aflat, un pas următor cu dată, nu „revin”.\n3. Mesaj pentru proprietar, maximum 60 de cuvinte, cu reacția clientului, fără bugetul lui.\nNu inventa ce a acceptat proprietarul, prețuri, reduceri sau termene. Calculează datele din [data]. Marchează ce presupui.\n\nNotițele: [lipește aici, fără nume, telefoane sau adrese]",
+      "check": "Caută în notițe fiecare răspuns și promisiune, verifică datele în calendar. Mesajul pentru proprietar să nu conțină bugetul clientului.",
+      "saves": "Estimare: cam 15 minute după fiecare vizionare",
+      "lesson": 6,
+      "course": "La curs, după fiecare vizionare din calendar, mesajele sunt pregătite singure și îți ajung la aprobare."
+    },
+    {
+      "title": "Raportul lunar pentru proprietar, cu cifrele la vedere",
+      "pain": "Proprietarul sună să întrebe de ce nu se vinde, iar tu aduni din memorie vizionările, obiecțiile și ce a spus fiecare.",
+      "give": "Cererile primite, vizionările cu data și reacția, schimbările de preț, suprafața și prețul cerut, toate anonimizate",
+      "get": "Tabel cu cereri, vizionări și oferte, obiecțiile care se repetă, prețul pe mp și trei variante de propus",
+      "prompt": "Ești agent imobiliar în România și pregătești raportul lunii [luna] pentru Proprietar A. Proprietatea: [tip, zonă], suprafața [mp], preț cerut [sumă], listată din [data]. Mai jos: cererile primite pe portal, vizionările (data, Client B, C etc., ce a spus fiecare) și schimbările de preț.\n1. Tabel: cereri | vizionări | oferte primite, doar din datele date.\n2. Obiecțiile care se repetă, grupate, cu câte persoane le-au avut.\n3. Prețul cerut pe metru pătrat, cu calculul.\n4. Trei variante de propus (păstrăm prețul, ajustăm prețul, schimbăm prezentarea), fiecare cu argumentul din date.\n5. Raport de maximum 150 de cuvinte, calm, pentru proprietar.\nNu compara cu alte proprietăți sau cu piața, nu estima în cât timp se vinde și nu inventa cifre. Marchează ce nu e clar.\n\nDatele: [lipește aici, fără nume, telefoane sau adrese]",
+      "check": "Numără vizionările în agendă și refă prețul pe mp cu calculatorul. Nu trimite varianta de preț fără să fi vorbit cu proprietarul.",
+      "saves": "Estimare: cam 45 de minute la fiecare raport",
+      "lesson": 5,
+      "course": "La curs, măsori pe cifrele tale unde greșește AI-ul la calcule și cum prinzi greșelile înainte să trimiți raportul."
+    }
+  ],
+  "rule": "Scrie Proprietar A, Client B. Nu lipi în chat adrese exacte, telefoane, acte de proprietate sau situația financiară a clientului. Publici doar cu acordul proprietarului. Oprește antrenarea pe conversații din setări."
+}

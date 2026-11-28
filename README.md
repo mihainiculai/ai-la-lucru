@@ -23,7 +23,7 @@ Then open http://127.0.0.1:5180/.
 | `firma.html` | Pack for when the company pays: an email to the boss and a proforma | The "pe firmă" link next to the price, or the checkout |
 | `board.html` | The original design board where the owners picked sections | Direct link only |
 
-`<job>` is one of `avocat`, `contabil`, `marketing`, `antreprenor`, `hr`, `vanzari`, `manager` or `altceva`.
+`<job>` is one of `avocat`, `contabil`, `marketing`, `antreprenor`, `hr`, `vanzari`, `manager`, `consultant`, `achizitii`, `financiar`, `imobiliare` or `altceva`.
 
 To add a job: write `funnel/plans/<job>.json` (see `funnel/plans/SPEC.md`), add its entry to `demos.js` and to `PROFS` in `funnel.js`, add it to the picker, the dialog chips, the `?pentru=` check and `LEDE` in `index.html` and to the key list in `tools/embed_plans.py`, then run `embed_plans.py` and `bump_assets.py`. Then write its blocks in `funnel/emails.md` (A0, A1, A2, A3, A5, H1, B2), each one right before the matching `altceva` block; the A0 block is copied from the plan file.
 

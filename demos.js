@@ -207,6 +207,118 @@ window.DEMOS = {
     },
   },
 
+  consultant: {
+    title: 'Trei exemple pentru consultanți',
+    how0: 'Ceri un mesaj pentru un client',
+    ctx: {
+      ask: '„Scrie-i directorului care așteaptă propunerea noastră.”',
+      chips: ['Brief-ul lui', 'Ce putem face', 'Cum scriu eu'],
+      a: ['Bună ziua,', 'Salut, Andrei,'],
+      b: ['Vă trimitem propunerea noastră pentru proiectul discutat. Sperăm că răspunde nevoilor dumneavoastră.', 'Ai spus că retururile din depozit sunt cea mai mare problemă și vrei să scazi de la 14% la sub 8% din comenzi până în septembrie.'],
+      c: ['Rămânem la dispoziția dumneavoastră pentru orice clarificări.', 'Propunerea are trei etape, în opt săptămâni. Ne vedem joi, treizeci de minute, să o parcurgem și să ajustăm ce nu se potrivește?'],
+      d: [['Cu stimă,'], ['Toate cele bune,', 'Irina, consultant']],
+    },
+    lie: {
+      parts: ['Prezentarea finală e programată ', { bad: 'joi, 31 septembrie', why: 0 }, '. Iar o economie de 10% din costurile de 240.000 de lei înseamnă ', { bad: '28.000 de lei', why: 1 }, ' pe an.'],
+      why: [
+        ['Dată care nu există', 'Septembrie are 30 de zile. AI-ul nu se uită în calendar: scrie ce sună bine, iar clientul primește o invitație pentru o zi inexistentă.'],
+        ['Calcul greșit', '10% din 240.000 înseamnă 24.000, nu 28.000. Fără un instrument de calcul, AI-ul ghicește o cifră care arată plauzibil, iar clientul ți-o cere înapoi.'],
+      ],
+    },
+    agent: {
+      title: 'Opt interviuri cu clienți, verificate față de ghidul tău.',
+      steps: ['Citește transcrierile', 'Extrage temele', 'Compară cu ghidul', 'Marchează ce lipsește'],
+      noun: 'interviuri citite', caption: 'sinteza_interviuri.xlsx',
+      head: ['Interviu', 'Durată', 'Teme', 'Stare'], okLabel: 'Toate temele acoperite',
+      rows: [['Interviu A', '48 min', '6 din 6', 'ok'], ['Interviu B', '52 min', '6 din 6', 'ok'], ['Interviu C', '20 min', '3 din 6', 'Doar 3 din 6 teme acoperite'], ['Interviu D', '45 min', '6 din 6', 'ok'], ['Interviu E', '55 min', '6 din 6', 'ok'], ['Interviu F', '40 min', '—', 'Transcrierea lipsește'], ['Interviu G', '50 min', '6 din 6', 'ok'], ['Interviu H', '47 min', '6 din 6', 'ok']],
+      sum: 'Celelalte 6 interviuri: toate temele acoperite',
+      result: ['Două interviuri de completat', ', găsite în 40 de secunde. De mână, ai fi aflat abia când scriai sinteza, după trei ore de citit.'],
+    },
+  },
+  achizitii: {
+    title: 'Trei exemple pentru oameni de achiziții',
+    how0: 'Ceri un mesaj pentru un furnizor',
+    ctx: {
+      ask: '„Scrie-i furnizorului că livrarea a întârziat.”',
+      chips: ['Comanda lui', 'Termenul confirmat', 'Cum scriu eu'],
+      a: ['Bună ziua,', 'Bună, Radu,'],
+      b: ['Vă informăm că livrarea comenzii a întârziat și vă rugăm să luați măsurile necesare.', 'Comanda pentru 400 de saci de adeziv trebuia să ajungă pe 10 noiembrie, iar în confirmarea ta scria același termen. Nu a ajuns.'],
+      c: ['Așteptăm un răspuns cât mai curând.', 'Linia noastră rămâne fără material de luni. Ne spui azi data exactă? Dacă nu ajunge toată cantitatea, preferăm să primim mâine măcar jumătate.'],
+      d: [['Cu stimă,'], ['Mulțumesc,', 'Ioana, Achiziții']],
+    },
+    lie: {
+      parts: ['Am comparat oferta: 120 de baxuri la 18 lei bucata fac ', { bad: '2.060 de lei', why: 0 }, ', fără TVA. Livrarea ajunge pe ', { bad: '29 februarie 2027', why: 1 }, '.'],
+      why: [
+        ['Calcul greșit', '120 × 18 = 2.160 de lei, nu 2.060. Fără un instrument de calcul, AI-ul ghicește o cifră care arată plauzibil, iar diferența de 100 de lei trece neobservată.'],
+        ['Dată care nu există', 'Februarie 2027 are 28 de zile. AI-ul nu se uită în calendar: scrie ce sună bine, iar furnizorul primește un termen pentru o zi inexistentă.'],
+      ],
+    },
+    agent: {
+      title: 'Opt confirmări de comandă, verificate față de comenzile trimise.',
+      steps: ['Citește confirmările', 'Extrage comenzile', 'Compară cu comanda', 'Marchează diferențele'],
+      noun: 'confirmări citite', caption: 'verificare_comenzi.xlsx',
+      head: ['Furnizor', 'Cantitate', 'Preț/buc', 'Stare'], okLabel: 'Confirmare conformă',
+      rows: [['Furnizor A', '200', '12,50 lei', 'ok'], ['Furnizor B', '50', '84,00 lei', 'ok'], ['Furnizor C', '300', '9,80 lei', 'Preț: 9,80 lei (comandat: 8,90)'], ['Furnizor D', '120', '15,00 lei', 'ok'], ['Furnizor E', '80', '22,40 lei', 'ok'], ['Furnizor F', '60', '3,10 lei', 'Cantitate: 60 (comandat: 100)'], ['Furnizor G', '500', '1,25 lei', 'ok'], ['Furnizor H', '40', '47,00 lei', 'ok']],
+      sum: 'Ceilalți 6 furnizori: confirmarea corespunde comenzii',
+      result: ['Două confirmări de lămurit', ', găsite în 40 de secunde. De mână, cam o oră de comparat; la zeci de comenzi pe săptămână, mult mai mult.'],
+    },
+  },
+  financiar: {
+    title: 'Trei exemple pentru oameni din financiar',
+    how0: 'Ceri comentariul la abaterile lunii',
+    ctx: {
+      ask: '„Scrie-i directorului general comentariul la abaterile din raportul lunii.”',
+      chips: ['Cifrele lunii', 'Ce s-a întâmplat', 'Cum scriu eu'],
+      a: ['Bună ziua,', 'Salut, Andrei,'],
+      b: ['Vă prezentăm situația financiară a lunii, care evidențiază abateri față de buget.', 'Transportul a ajuns la 58.400 de lei, cu 18.400 peste buget: două livrări urgente pentru un client mare.'],
+      c: ['Rămânem la dispoziție pentru orice clarificări.', 'Pe celelalte linii mari suntem în buget. Îți trimit mâine două variante pentru noiembrie, ca să alegi vineri.'],
+      d: [['Cu considerație,'], ['Mulțumesc,', 'Elena, financiar']],
+    },
+    lie: {
+      parts: ['Venitul a crescut de la 400.000 la 450.000 de lei, adică ', { bad: 'cu 15%', why: 0 }, '. Costurile lunare au fost 120.000, 135.000 și 148.000 de lei, ', { bad: 'în total 393.000 de lei', why: 1 }, '.'],
+      why: [
+        ['Procent greșit', 'Creșterea e de 50.000 de lei: 50.000 : 400.000 = 0,125, adică 12,5%, nu 15%. Fără un instrument de calcul, AI-ul ghicește un procent care arată plauzibil.'],
+        ['Sumă greșită', '120.000 + 135.000 + 148.000 = 403.000, nu 393.000. Cu 10.000 de lei în minus, raportul de costuri ajunge la conducere greșit. Refă adunările cu un instrument de calcul.'],
+      ],
+    },
+    agent: {
+      title: 'Opt linii din raportul lunii, verificate față de buget.',
+      steps: ['Citește raportul', 'Extrage bugetul', 'Compară linie cu linie', 'Marchează abaterile'],
+      noun: 'linii citite', caption: 'abateri_octombrie.xlsx',
+      head: ['Linie', 'Realizat', 'Buget', 'Stare'], okLabel: 'În buget',
+      rows: [['Personal', '212.000 lei', '215.000 lei', 'ok'], ['Chirii', '38.000 lei', '38.000 lei', 'ok'], ['Transport', '58.400 lei', '40.000 lei', 'Peste buget cu 18.400 lei'], ['Marketing', '24.500 lei', '25.000 lei', 'ok'], ['Utilități', '9.200 lei', '10.000 lei', 'ok'], ['Mentenanță', '—', '12.000 lei', 'Valoarea realizată lipsește'], ['Servicii externe', '27.800 lei', '30.000 lei', 'ok'], ['Asigurări', '6.400 lei', '6.500 lei', 'ok']],
+      sum: 'Celelalte 6 linii: în buget',
+      result: ['Două linii de lămurit', ', găsite în 40 de secunde. Abaterea de 18.400 de lei ai fi aflat-o abia în ședința cu conducerea.'],
+    },
+  },
+  imobiliare: {
+    title: 'Trei exemple pentru agenți imobiliari',
+    how0: 'Ceri un mesaj pentru client',
+    ctx: {
+      ask: '„Scrie-i clientului care a fost la vizionare și nu a mai dat niciun semn.”',
+      chips: ['Notele de la vizionare', 'Ce acceptă proprietarul', 'Cum scriu eu'],
+      a: ['Bună ziua,', 'Bună, Andrei,'],
+      b: ['Vă mulțumesc pentru timpul acordat vizionării. Ce părere aveți despre apartament?', 'Ai văzut apartamentul cu 3 camere sâmbătă și ai întrebat de zgomotul dinspre stradă și de locul de parcare.'],
+      c: ['Rămân la dispoziția dumneavoastră pentru orice întrebări.', 'Proprietarul acceptă să includă un loc de parcare în preț. Vii joi la 18:00, cu soția, să-l vedeți și seara?'],
+      d: [['Cu stimă,'], ['Toate cele bune,', 'Ioana, agent imobiliar']],
+    },
+    lie: {
+      parts: ['În anunțul pentru Proprietar A: ', { bad: '97.200 de euro pentru 54 de mp înseamnă 1.900 de euro pe metru pătrat', why: 0 }, '. Iar la un preț de vânzare de 85.000 de euro, ', { bad: 'un comision de 2% înseamnă 2.100 de euro', why: 1 }, '.'],
+      why: [
+        ['Calcul greșit', '97.200 împărțit la 54 înseamnă 1.800 de euro pe mp, nu 1.900. Un cumpărător reface împărțirea pe telefon, iar anunțul tău pare nepregătit. AI-ul ghicește cifre care par plauzibile.'],
+        ['Calcul greșit', '2% din 85.000 înseamnă 1.700 de euro, nu 2.100. Cu cifra greșită, proprietarul îți cere explicații la prima factură. Refă calculele cu un instrument de calcul.'],
+      ],
+    },
+    agent: {
+      title: 'Opt proprietăți, comparate cu cerințele clientului.',
+      steps: ['Citește portofoliul', 'Extrage cerințele', 'Compară cu fiecare proprietate', 'Marchează ce nu se potrivește'],
+      noun: 'proprietăți citite', caption: 'potrivire_client_B.xlsx',
+      head: ['Proprietate', 'Preț', 'Camere', 'Stare'], okLabel: 'Se potrivește cu cerințele',
+      rows: [['Proprietatea A', '98.000 euro', '3', 'ok'], ['Proprietatea B', '104.500 euro', '3', 'ok'], ['Proprietatea C', '129.000 euro', '3', 'Peste buget: 129.000 (maximum 110.000)'], ['Proprietatea D', '89.900 euro', '3', 'ok'], ['Proprietatea E', '107.000 euro', '4', 'ok'], ['Proprietatea F', '95.000 euro', '2', 'Are 2 camere (cerut: minimum 3)'], ['Proprietatea G', '109.000 euro', '3', 'ok'], ['Proprietatea H', '101.000 euro', '3', 'ok']],
+      sum: 'Celelalte 6 proprietăți: se potrivesc cu cerințele',
+      result: ['Două proprietăți de scos din listă', ', găsite în 40 de secunde. De mână, cam o oră de comparat; cu tot portofoliul, o după-amiază.'],
+    },
+  },
   altceva: {
     title: 'Trei exemple din munca de birou',
     how0: 'Ceri un răspuns pentru un coleg',

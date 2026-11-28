@@ -36,6 +36,10 @@
     hr: { label: 'HR', of: 'HR', plural: 'oameni de HR' },
     vanzari: { label: 'Vânzări', of: 'vânzări', plural: 'oameni de vânzări' },
     manager: { label: 'Manager', of: 'manager', plural: 'manageri' },
+    consultant: { label: 'Consultant', of: 'consultant', plural: 'consultanți' },
+    achizitii: { label: 'Achiziții', of: 'achiziții', plural: 'oameni de achiziții' },
+    financiar: { label: 'Financiar', of: 'analist financiar', plural: 'oameni din financiar' },
+    imobiliare: { label: 'Imobiliare', of: 'agent imobiliar', plural: 'agenți imobiliari' },
     altceva: { label: 'Altceva', of: 'birou', plural: 'profesioniști' },
   };
 
