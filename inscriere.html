@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="funnel.css">
+<link rel="stylesheet" href="funnel.css?v=20261128a">
 <style>
 .co { display: grid; gap: var(--sp-6); padding-block: var(--sp-6) var(--sp-12); }
 .co-head { display: flex; flex-direction: column; gap: var(--sp-2); }
@@ -156,7 +156,7 @@
             <span class="err" id="cui-err"></span>
             <div class="field"><label for="firm">Denumirea firmei sau a cabinetului</label><input class="input" id="firm" name="firm" autocapitalize="words" enterkeyhint="next" autocomplete="organization" aria-describedby="firm-err"><span class="err" id="firm-err"></span></div>
             <div class="field"><label for="faddr">Sediul social</label><input class="input" id="faddr" name="faddr" autocapitalize="words" enterkeyhint="next" aria-describedby="faddr-err"><span class="err" id="faddr-err"></span></div>
-            <p class="muted tiny">Firmele pot plăti și prin transfer bancar: îți trimitem proforma pe e‑mail. Ai nevoie de aprobarea șefului? În <a class="link" href="firma.html">Pachetul pentru firmă</a> găsești un e‑mail gata scris.</p>
+            <p class="muted tiny">Firmele pot plăti și prin transfer bancar: proforma ajunge pe e‑mail în cel mult o zi lucrătoare. Ai nevoie de aprobarea șefului? În <a class="link" href="firma.html">Pachetul pentru firmă</a> găsești un e‑mail gata scris.</p>
           </div>
             <button class="btn step-next" type="button" data-next="2">Continuă</button>
           </div></div>
@@ -167,7 +167,7 @@
           <div class="step-body"><div class="step-inner">
           <div class="choices" role="radiogroup" aria-labelledby="h-pay">
             <label class="choice"><input type="radio" name="method" value="card" checked><span class="dot" aria-hidden="true"></span><span><b>Card</b><small>Visa, Mastercard, Apple Pay sau Google Pay, pe pagina securizată Stripe</small></span></label>
-            <label class="choice"><input type="radio" name="method" value="transfer"><span class="dot" aria-hidden="true"></span><span><b>Transfer bancar</b><small>Îți trimitem proforma pe e‑mail și îți păstrăm locul 3 zile lucrătoare, dar nu mai târziu de 31 ianuarie.</small></span></label>
+            <label class="choice"><input type="radio" name="method" value="transfer"><span class="dot" aria-hidden="true"></span><span><b>Transfer bancar</b><small>Proforma ajunge pe e‑mail în cel mult o zi lucrătoare, iar noi îți păstrăm locul 3 zile lucrătoare, dar nu mai târziu de 31 ianuarie.</small></span></label>
           </div>
           <label class="tick"><input type="checkbox" id="terms" name="terms" required aria-describedby="terms-err terms-links"><span>Accept termenii și condițiile și confirm că am citit informațiile despre dreptul de retragere.</span></label>
           <p class="tiny muted" id="terms-links" style="margin-top: calc(-1 * var(--sp-2)); padding-left: calc(20px + var(--sp-3))"><a class="link" href="#" data-stub="Prototip: aici se deschid Termenii și condițiile.">Termenii și condițiile</a> · <a class="link" href="#" data-stub="Prototip: aici se deschide pagina despre dreptul de retragere.">Dreptul de retragere</a></p>
@@ -221,7 +221,7 @@
   </div>
 </footer>
 
-<script src="funnel.js"></script>
+<script src="funnel.js?v=20261128a"></script>
 <script>
 (function () {
   const F = window.Funnel, C = F.COHORT, { $, $$ } = F;
@@ -351,7 +351,7 @@
     const check = (id, ok) => { const good = setErr(id, ok ? '' : MSG[id] || 'Câmp obligatoriu.'); if (!good && !first) first = $('#' + id); };
     if (k === 0) {
       check('email', F.emailOk($('#email').value));
-      check('name', $('#name').value.trim().length > 2);
+      check('name', /\S{2,}\s+\S{2,}/.test($('#name').value.trim()));
       if ($('#whatsapp').checked && $('#phone').value.replace(/[^0-9]/g, '').length < 9) { setErr('phone', 'Pentru mementouri pe WhatsApp, scrie numărul de telefon.'); if (!first) first = $('#phone'); } else setErr('phone', '');
     }
     if (k === 2) ['addr', 'city', 'county', 'cui', 'firm', 'faddr'].forEach(id => { const el = $('#' + id); if (!el.required) { setErr(id, ''); return; } if (id === 'cui') { const ok = F.cuiOk(el.value); setErr(id, ok ? '' : el.value.trim() ? 'CUI-ul nu pare corect. Verifică cifrele.' : MSG.cui); if (!ok && !first) first = el; return; } check(id, el.value.trim().length > 1); });

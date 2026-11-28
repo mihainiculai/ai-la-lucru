@@ -14,3 +14,4 @@ Thumbs.db
 funnel/research/owner_real_cases.md
 !tools/make_og.py
 !tools/apply_edits.py
+!tools/bump_assets.py
