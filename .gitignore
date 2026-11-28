@@ -17,3 +17,4 @@ funnel/research/owner_real_cases.md
 !tools/bump_assets.py
 !tools/_qa_checkout.html
 !tools/_qa_lead.html
+!tools/check_scripts.py

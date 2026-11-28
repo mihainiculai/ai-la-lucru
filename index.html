@@ -22,6 +22,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..700&family=Newsreader:opsz,wght@6..72,400..600&display=swap" rel="stylesheet">
+<script>if (/[?&]pentru=(avocat|contabil|marketing|antreprenor)\b/.test(location.search)) document.documentElement.classList.add("ad-variant");</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Course","name":"AI la lucru","description":"Curs live de AI în română pentru profesioniști: 10 sesiuni în 5 săptămâni, teme cu feedback scris și un proiect din munca ta.","inLanguage":"ro","provider":{"@type":"Organization","name":"LUCID LABS S.R.L."},"offers":{"@type":"Offer","price":"2190","priceCurrency":"RON","availability":"https://schema.org/InStock","validThrough":"2027-01-31T23:59:00+02:00","category":"Paid"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"Online","startDate":"2027-02-02","endDate":"2027-03-04","courseSchedule":{"@type":"Schedule","repeatFrequency":"P1W","byDay":["https://schema.org/Tuesday","https://schema.org/Thursday"],"startTime":"19:00","endTime":"20:30","duration":"PT1H30M","repeatCount":5},"instructor":[{"@type":"Person","name":"Ștefan Uifalean"},{"@type":"Person","name":"Mihai Niculai"}]}}</script>
 <style>
 /* =========================================================
    Tokens
@@ -79,6 +81,7 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 [tabindex="-1"]:focus { outline: none; }
 .sticky-bar :focus-visible { outline-color: var(--main); }
+.ad-variant #top .lede, .ad-variant #heroDemo { visibility: hidden; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .skip { position: fixed; top: var(--sp-2); left: var(--sp-2); z-index: 60; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-m); background: var(--accent); color: var(--on-accent); transform: translateY(-200%); transition: transform var(--d-hover) var(--ease-standard); }
 .skip:focus { transform: none; }
@@ -1574,7 +1577,8 @@ html[data-prog="b"] #program .prep svg { background: #E3B566; color: #0F1C24; }
     container.prepend(el);
     const place = () => {
       const sel = [...container.children].find(isSel);
-      if (!sel || !sel.offsetWidth) { el.style.opacity = '0'; return; }
+      if (!sel || !sel.offsetWidth) { el.style.opacity = '0'; el.dataset.hidden = '1'; return; }
+      if (el.dataset.hidden) { delete el.dataset.hidden; el.classList.remove('ready'); requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('ready'))); }
       el.style.opacity = '';
       el.style.width = sel.offsetWidth + 'px'; el.style.height = sel.offsetHeight + 'px';
       el.style.borderRadius = getComputedStyle(sel).borderRadius;
@@ -1624,11 +1628,13 @@ html[data-prog="b"] #program .prep svg { background: #E3B566; color: #0F1C24; }
   if (LEDE[pentru]) {
     $('#top .lede').textContent = LEDE[pentru];
     $('#heroDemo').textContent = `Vezi 3 exemple pentru ${F.PROFS[pentru].plural}`;
+    document.documentElement.classList.remove('ad-variant');
     const o = opts.find(x => x.dataset.prof === pentru); if (o) o.setAttribute('aria-pressed', 'true');
     $('#pickStep').hidden = true; $('#carouselStep').hidden = false; renderProf(pentru);
     requestAnimationFrame(() => goTo(0, false));
   }
 
+  document.documentElement.classList.remove('ad-variant'); // safety net: never leave the hero text hidden
   glue(document.body);
 
   /* ---------- Screenshot hooks (prototype only): ?prof=X&demo=N&run ---------- */
